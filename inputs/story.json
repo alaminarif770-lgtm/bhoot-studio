@@ -1,0 +1,76 @@
+{
+  "title": "শেষ খেয়া",
+  "speakers": {
+    "Speaker 1": "Charon",
+    "Speaker 2": "Algenib",
+    "Speaker 3": "Sulafat"
+  },
+  "styles": {
+    "মূল": "Read in Bengali as a young man quietly recalling a chilling true memory late at night. Low, calm, slow, suspenseful.",
+    "মাঝি": "A kind but tired old boatman, gravelly low voice, slow and serious, gently warning.",
+    "মাঝি ফিসফিস": "The old boatman whispering urgently and firmly, breathy, very close, protective and afraid.",
+    "নকল মা": "A mother's loving voice made cold, distant and echoing from fog, slow, sweetly luring, unsettling."
+  },
+  "blocks": [
+    {
+      "id": "ব্লক ০১",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "মাঝনদীতে, ঘন কুয়াশার ভেতর, কেউ আমার নাম ধরে ডাকল। <short pause> গলাটা আমার মায়ের। অথচ মা তখন চল্লিশ মাইল দূরে, বাড়িতে ঘুমোচ্ছে।"
+    },
+    {
+      "id": "ব্লক ০২",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "সেই পৌষের রাতে মামাবাড়ি থেকে ফিরতে দেরি হয়ে গিয়েছিল, শেষ খেয়াটা আর ধরতে পারিনি। ঘাট একদম ফাঁকা, শুধু একটা হারিকেন জ্বলছে। <breath> তার নিচে বসে এক বুড়ো মাঝি, গায়ে ভেজা চাদর, অথচ সারাদিন একফোঁটা বৃষ্টি হয়নি।"
+    },
+    {
+      "id": "ব্লক ০৩",
+      "speaker": "Speaker 2",
+      "style": "মাঝি",
+      "text": "ওপারে যাবে, বাবা? <cough> নিয়ে যাব। কিন্তু একটা কথা মনে রেখো… মাঝনদীতে কেউ নাম ধরে ডাকলে সাড়া দেবে না। কিছুতেই না।"
+    },
+    {
+      "id": "ব্লক ০৪",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "নৌকা ছাড়ল। চারদিকে শুধু সাদা কুয়াশা আর বৈঠার ছপছপ শব্দ। হারিকেনের আলোয় দেখলাম, মাঝির কোনো ছায়া পড়ছে না জলে। <long pause> তারপর… সেই ডাক।"
+    },
+    {
+      "id": "ব্লক ০৫",
+      "speaker": "Speaker 3",
+      "style": "নকল মা",
+      "text": "খোকা… ও খোকা… <short pause> এদিকে আয় বাবা। আমি এখানে… জলের ধারে।"
+    },
+    {
+      "id": "ব্লক ০৬",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "আমার ঠোঁট নিজে থেকেই খুলে যাচ্ছিল। <gasp> ঠিক তখন মাঝি তার বরফের মতো ঠান্ডা, ভেজা হাতটা আমার মুখে চেপে ধরল।"
+    },
+    {
+      "id": "ব্লক ০৭",
+      "speaker": "Speaker 2",
+      "style": "মাঝি ফিসফিস",
+      "text": "চুপ! <short pause> ও তোমার মা নয়।"
+    },
+    {
+      "id": "ব্লক ০৮",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "ওপারে নেমে ভাড়া দিতে পেছনে ঘুরলাম। <long pause> নৌকা নেই। মাঝি নেই। বৈঠার শব্দও নেই। শুধু কালো জলের ওপর একটা নেভা হারিকেন ধীরে ধীরে ভাসছে।"
+    },
+    {
+      "id": "ব্লক ০৯",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "ঘাটের চা-ওয়ালা কাঁপা গলায় বলল, তিরিশ বছর আগে এমনই এক পৌষের রাতে এক মাঝি একটা ছেলেকে বাঁচাতে গিয়ে নিজে ডুবে গিয়েছিল। <sigh> সেই থেকে তার চাদর আর কোনোদিন শুকোয়নি।"
+    },
+    {
+      "id": "ব্লক ১০",
+      "speaker": "Speaker 1",
+      "style": "মূল",
+      "text": "আজও কুয়াশার রাতে নদীর ধারে গেলে আমি কারও ডাকে সাড়া দিই না। <short pause> আপনি হলে কী করতেন? কমেন্টে লিখে জানাবেন।"
+    }
+  ]
+}
