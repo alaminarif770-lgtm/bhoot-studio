@@ -128,7 +128,7 @@ button,a{font-family:var(--sans);transition:transform .16s var(--ease),backgroun
 .status-dot.failed::after{left:7px;top:7px;width:8px;height:8px;border:0;border-radius:2px;background:#fff;transform:none}
 .status-dot.idle{background:var(--dim)}
 .status-dot.idle::after{display:none}
-@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(229,19,45,.45)}70%{box-shadow:0 0 0 7px rgba(229,19,45,0)}100%{box-shadow:0 0 0 0 rgba(229,19,45,0)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(229,19,45,.45)}70%{box-shadow:0 0 0 7px rgba(229,19,45,0)}100%{box-shadow:0 0 0 0 rgba(229,19,45,.45)}}
 #metricPercent{font-weight:800;font-size:18px}
 .progress-track{background:var(--muted-bg);height:7px;border-radius:999px;overflow:hidden;margin-bottom:10px}
 .progress-bar{background:linear-gradient(90deg,#FB7185,#E5132D);height:100%;width:0%;border-radius:999px;transition:width .45s var(--ease)}
@@ -637,6 +637,7 @@ function fileToB64(file){
 
 function requestStart(){
   if(!picked.zip||!picked.audio) return showToast('অন্তত episode.zip এবং Audio ফাইল দিন!','warning');
+  if(picked.audio && picked.audio.size > 95*1024*1024) return alert('অডিও ফাইল ৯৫ MB-র বেশি! GitHub Blobs API ১০০ MB-র বেশি ফাইল নেয় না। দয়া করে অডিও mp3 ফরম্যাটে দিন (WAV-র বদলে)।');
   if(!picked.srt && !hasSrtInsideZip) return showToast('story.srt সিলেক্ট করুন (অথবা zip-এ রাখুন)!','warning');
   const mode=$('selMode').value;
   openModal({
@@ -784,7 +785,6 @@ async function syncLive(){
     const c=getCfg();
     if(!c.token){ chip.className='chip chip-check'; cTxt.innerText='No Token'; return; }
     const {base}=mustCfg();
-    // Only query preview.yml workflow runs so pages build is completely ignored!
     const data=await gh(`${base}/actions/workflows/preview.yml/runs?per_page=8`);
     allRuns=data.workflow_runs||[];
     const latest=allRuns[0];
@@ -878,7 +878,7 @@ async function loadReleases(){
   el.innerHTML='<div class="empty-state"><div class="spinner"></div>Loading videos...</div>';
   try{
     const {base}=mustCfg();
-    const rels=await gh(`${base}/releases?per_page=10`);
+    const rels=await gh(`${base}/releases?per_page=15`);
     $('videosBadge').innerText=rels.length?String(rels.length):'';
     if(!rels.length){ el.innerHTML=`<div class="empty-state">${ico('video')}এখনো কোনো ভিডিও রিলিজ নেই।<small>Studio থেকে Full Video বানালে এখানে Watch, Download ও Delete পাবেন</small></div>`; return; }
     el.innerHTML='';
