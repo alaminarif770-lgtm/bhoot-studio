@@ -47,9 +47,15 @@ jobs:
           done
 
       - name: Install system packages
+        timeout-minutes: 8
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libraqm0 zip unzip fonts-noto-core
+          # never hang: lock wait + retries + per-try time limit, and a second try if a mirror stalls
+          APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=120"
+          for i in 1 2; do
+            timeout 180 $APT update -qq && timeout 240 $APT install -y -qq --no-install-recommends ffmpeg libraqm0 zip unzip fonts-noto-core && break
+            echo "::warning::apt attempt $i failed or stalled — retrying"; sleep 10
+          done
+          ffmpeg -version | head -1
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
@@ -202,9 +208,15 @@ jobs:
         chunk: ${{ fromJson(needs.prepare.outputs.chunks) }}
     steps:
       - name: Install system packages
+        timeout-minutes: 8
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libraqm0 fonts-noto-core
+          # never hang: lock wait + retries + per-try time limit, and a second try if a mirror stalls
+          APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=120"
+          for i in 1 2; do
+            timeout 180 $APT update -qq && timeout 240 $APT install -y -qq --no-install-recommends ffmpeg libraqm0 fonts-noto-core && break
+            echo "::warning::apt attempt $i failed or stalled — retrying"; sleep 10
+          done
+          ffmpeg -version | head -1
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
@@ -287,9 +299,15 @@ jobs:
         run: test -f render_kit.zip && unzip -o -q render_kit.zip
 
       - name: Install system packages
+        timeout-minutes: 8
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libraqm0 fonts-noto-core
+          # never hang: lock wait + retries + per-try time limit, and a second try if a mirror stalls
+          APT="sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=120"
+          for i in 1 2; do
+            timeout 180 $APT update -qq && timeout 240 $APT install -y -qq --no-install-recommends ffmpeg libraqm0 fonts-noto-core && break
+            echo "::warning::apt attempt $i failed or stalled — retrying"; sleep 10
+          done
+          ffmpeg -version | head -1
 
       - name: Set up Python 3.13
         uses: actions/setup-python@v5
