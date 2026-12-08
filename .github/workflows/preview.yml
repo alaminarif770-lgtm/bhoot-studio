@@ -1,4 +1,4 @@
-name: 1. Preview & Sound Check
+name: Bhoot Studio (1-Min Preview + 10x Parallel Full)
 
 on:
   push:
@@ -7,33 +7,54 @@ on:
       - 'inputs/**'
       - '!inputs/.gitkeep'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview or full'
+        required: false
+        default: 'full'
+        type: choice
+        options:
+          - preview
+          - full
+
+permissions:
+  contents: write
 
 concurrency:
-  group: bhoot-preview
+  group: bhoot-studio
   cancel-in-progress: true
 
 jobs:
-  preview:
+  prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
+    outputs:
+      mode: ${{ steps.prep.outputs.mode }}
+      chunks: ${{ steps.prep.outputs.chunks }}
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Unzip render_kit if needed
+      - name: Unzip render_kit & smart-extract zip inputs
         run: |
           if [ ! -f scripts/ci_episode.sh ] && [ -f render_kit.zip ]; then
-            unzip -o render_kit.zip
+            unzip -o -q render_kit.zip
           fi
-          test -f scripts/ci_episode.sh || { echo "ERROR: render_kit.zip or scripts/ci_episode.sh missing!"; exit 1; }
+          test -f scripts/ci_episode.sh || { echo "ERROR: render_kit.zip missing!"; exit 1; }
+          if [ ! -f inputs/story.srt ] && unzip -l inputs/episode.zip | grep -qE '(^|/)story\.srt$'; then
+            unzip -j -o -q inputs/episode.zip "*story.srt" -d inputs/
+          fi
+          if [ ! -f inputs/story.json ] && unzip -l inputs/episode.zip | grep -qE '(^|/)story\.json$'; then
+            unzip -j -o -q inputs/episode.zip "*story.json" -d inputs/
+          fi
 
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libraqm0 libfribidi0 libharfbuzz0b zip unzip fonts-noto-core
+          sudo apt-get install -y ffmpeg libraqm0 zip unzip fonts-noto-core
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 
@@ -43,10 +64,89 @@ jobs:
           pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
           python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
 
-      - name: Run Preview
-        run: bash scripts/ci_episode.sh preview
+      - name: Timing, Sound Check, Fast Contact Sheet & Split 10 Chunks
+        id: prep
+        run: |
+          set -euo pipefail
+          ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
+          mkdir -p "$OUT" "$W"
+          cp engine/*.py "$W"/; cp -r assets "$W"/assets
+          unzip -o -q inputs/episode.zip -d "$W"
+          VOICE=$(ls inputs/voice.* | head -1)
+          cp "$VOICE" inputs/story.srt "$W"/
+          [ -f inputs/story.json ] && cp inputs/story.json "$W"/
+          FONT=$(ls inputs/font.ttf inputs/font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && cp "$FONT" "$W"/
 
-      - name: Upload preview bundle (zip)
+          cd "$W"
+          FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
+          VOICE=$(ls voice.* | grep -v '^voice.wav$' | head -1 || ls voice.wav)
+          SCRIPT_ARG=""; [ -f story.json ] && SCRIPT_ARG="--script story.json"
+          OFFSET=$(python3 -c "import json;print(json.load(open('meta.json')).get('srt_offset',0))")
+
+          if ! python3 "$ROOT"/scripts/srt_timing.py story.srt "$VOICE" timing/ $SCRIPT_ARG --offset "$OFFSET" 2>&1 | tee "$OUT"/timing_log.txt; then
+            echo "TIMING SCRIPT FAILED"; exit 1
+          fi
+          if grep -q '^PROBLEM' "$OUT"/timing_log.txt; then
+            echo "TIMING PROBLEM"; exit 1
+          fi
+          cp timing/voice.wav voice.wav
+
+          if ! python3 sound.py 2>&1 | tee "$OUT"/sound_log.txt; then
+            echo "SOUND CHECK FAILED"; exit 1
+          fi
+
+          # Fast 10-sec contact sheet (9 evenly spaced stills, no slow sample.mp4)
+          python3 - <<'PY'
+          import glob, math, subprocess, scenes
+          from PIL import Image, ImageDraw
+          sc = scenes.SCENES
+          n = min(9, len(sc))
+          idxs = sorted({round(i * (len(sc) - 1) / max(1, n - 1)) for i in range(n)})
+          args = [f"{sc[i][0]}:{round((sc[i][1] + sc[i][2]) / 2, 2)}" for i in idxs]
+          subprocess.check_call(["python3", "render.py", "still"] + args)
+          imgs = sorted(glob.glob("still_*.png"))[:9]
+          cols = 3; rows = math.ceil(len(imgs) / cols)
+          W, H = 640, 360
+          sheet = Image.new("RGB", (W * cols, H * rows), (18, 20, 26))
+          dr = ImageDraw.Draw(sheet)
+          for k, p in enumerate(imgs):
+              im = Image.open(p).resize((W, H))
+              x, y = (k % cols) * W, (k // cols) * H
+              sheet.paste(im, (x, y))
+              dr.rectangle([x + 6, y + 6, x + 280, y + 32], fill=(0, 0, 0))
+              dr.text((x + 12, y + 12), p.replace("still_", "").replace(".png", ""), fill=(255, 220, 100))
+          sheet.save("../out/contact.jpg", quality=88)
+          for p in imgs:
+              import os; os.remove(p)
+          PY
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ github.event.inputs.mode }}"
+          elif [ -f "$ROOT/inputs/.mode" ]; then
+            MODE=$(tr -d '[:space:]' < "$ROOT/inputs/.mode")
+          else
+            MODE="preview"
+          fi
+          [ "$MODE" = "full" ] || MODE="preview"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+          CHUNKS=$(python3 - <<'PY'
+          import json, scenes
+          sc = [(s[0], max(0.5, float(s[2]) - float(s[1]))) for s in scenes.SCENES]
+          nj = min(10, len(sc))
+          buckets = [{"id": i, "dur": 0.0, "scenes": []} for i in range(nj)]
+          for name, dur in sorted(sc, key=lambda x: -x[1]):
+              b = min(buckets, key=lambda x: x["dur"])
+              b["scenes"].append(name)
+              b["dur"] += dur
+          print(json.dumps([{"id": b["id"], "scenes": b["scenes"]} for b in buckets if b["scenes"]]))
+          PY
+          )
+          echo "chunks=$CHUNKS" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Fast Preview outputs & logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -62,22 +162,6 @@ jobs:
           archive: false
           if-no-files-found: ignore
 
-      - name: Upload sample.mp4
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          path: out/sample.mp4
-          archive: false
-          if-no-files-found: ignore
-
-      - name: Upload timing_log.txt
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          path: out/timing_log.txt
-          archive: false
-          if-no-files-found: ignore
-
       - name: Upload sound_log.txt
         if: always()
         uses: actions/upload-artifact@v7
@@ -85,3 +169,173 @@ jobs:
           path: out/sound_log.txt
           archive: false
           if-no-files-found: ignore
+
+      - name: Upload work bundle for parallel engines
+        if: steps.prep.outputs.mode == 'full'
+        uses: actions/upload-artifact@v7
+        with:
+          name: work-bundle
+          path: work/
+          retention-days: 1
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      max-parallel: 10
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.chunks) }}
+    steps:
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libraqm0 fonts-noto-core
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages
+        run: pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+
+      - name: Download work bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: work-bundle
+          path: work/
+
+      - name: Render assigned scenes (4 workers per engine)
+        env:
+          CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
+        run: |
+          cd work
+          FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && export BHOOT_FONT="$(pwd)/$FONT"
+          sed -i 's/Pool(2,/Pool(4,/' render.py
+          python3 - <<'PY'
+          import os, json, subprocess
+          sc = json.loads(os.environ["CHUNK_SCENES"])
+          print("Rendering scenes:", sc, flush=True)
+          subprocess.check_call(["python3", "render.py", "all"] + sc)
+          PY
+
+      - name: Upload rendered segments
+        uses: actions/upload-artifact@v7
+        with:
+          name: segs-${{ matrix.chunk.id }}
+          path: work/seg_*.mp4
+          retention-days: 1
+
+  finalize:
+    needs: [prepare, render]
+    if: needs.prepare.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Unzip render_kit if needed
+        run: |
+          if [ ! -f scripts/ci_join.py ] && [ -f render_kit.zip ]; then
+            unzip -o -q render_kit.zip
+          fi
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libraqm0 fonts-noto-core
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install Python packages
+        run: pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
+
+      - name: Download work bundle & all parallel segments
+        run: mkdir -p work out
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: work-bundle
+          path: work/
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: segs-*
+          merge-multiple: true
+          path: work/
+
+      - name: Join, Mux, QA, Thumbnail & Short
+        run: |
+          set -euo pipefail
+          ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
+          cd "$W"
+          FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
+          [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
+
+          python3 "$ROOT"/scripts/ci_join.py video.mp4
+          ffmpeg -v error -y -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \
+            -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"/final.mp4
+
+          QA=$(python3 -c "
+          import json; m = json.load(open('meta.json'))
+          eb = ','.join(f'{a}-{b}' for a, b in m.get('expect_black', []))
+          print(f\"--expect-black={eb} --flashes={','.join(map(str, m.get('flashes', [])))} --cuts={','.join(map(str, m.get('cuts', [])))}\")")
+          set +e
+          python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+          set -e
+          [ -f qa_sheet.jpg ] && cp qa_sheet.jpg "$OUT"/
+
+          if [ ! -f thumbA.jpg ] || [ ! -f short_top.png ] || [ ! -f short_end.png ]; then
+            python3 thumbnail.py
+          fi
+          [ -f thumbA.jpg ] && cp thumbA.jpg "$OUT"/
+          [ -f thumbB.jpg ] && cp thumbB.jpg "$OUT"/
+
+          read S D < <(python3 -c "import json;m=json.load(open('meta.json'));print(m['short_start'], m['short_dur'])")
+          bash "$ROOT"/scripts/make_short.sh "$OUT"/final.mp4 mix.wav "$S" "$D" short_top.png short_end.png "$OUT"/short.mp4
+          set +e
+          python3 "$ROOT"/scripts/qa_check.py "$OUT"/short.mp4 2>&1 | tee "$OUT"/qa_short_log.txt; QS_RC=${PIPESTATUS[0]}
+          set -e
+          cp meta.json "$OUT"/
+          echo "QA_RC=$QA_RC QS_RC=$QS_RC"
+
+      - name: Publish Direct Download Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
+          gh release delete latest --cleanup-tag -y 2>/dev/null || true
+          FILES=""
+          for f in out/final.mp4 out/short.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json; do
+            [ -f "$f" ] && FILES="$FILES $f"
+          done
+          gh release create latest $FILES --title "Latest Video ($SLUG)" --notes "10-Engine Parallel Render"
+
+      - name: Upload final artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-out
+          path: out/
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { path: out/final.mp4, archive: false, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { path: out/short.mp4, archive: false, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { path: out/thumbA.jpg, archive: false, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { path: out/thumbB.jpg, archive: false, if-no-files-found: ignore }
