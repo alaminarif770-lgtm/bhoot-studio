@@ -342,19 +342,12 @@ jobs:
           set -e
           [ -f qa_sheet.jpg ] && cp qa_sheet.jpg "$OUT"/
 
-          if [ ! -f thumbA.jpg ] || [ ! -f short_top.png ] || [ ! -f short_end.png ]; then
-            python3 thumbnail.py
-          fi
+          python3 thumbnail.py          # thumbA.jpg + thumbB.jpg (no Shorts — user's rule 8 Dec 2026)
           [ -f thumbA.jpg ] && cp thumbA.jpg "$OUT"/
           [ -f thumbB.jpg ] && cp thumbB.jpg "$OUT"/
-
-          read S D < <(python3 -c "import json;m=json.load(open('meta.json'));print(m['short_start'], m['short_dur'])")
-          bash "$ROOT"/scripts/make_short.sh "$OUT"/final.mp4 mix.wav "$S" "$D" short_top.png short_end.png "$OUT"/short.mp4
-          set +e
-          python3 "$ROOT"/scripts/qa_check.py "$OUT"/short.mp4 2>&1 | tee "$OUT"/qa_short_log.txt; QS_RC=${PIPESTATUS[0]}
-          set -e
           cp meta.json "$OUT"/
-          
+          QS_RC=0
+
           echo "QA_RC=$QA_RC" >> "$GITHUB_ENV"
           echo "QS_RC=$QS_RC" >> "$GITHUB_ENV"
 
@@ -365,7 +358,7 @@ jobs:
           SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
           TAG="v${{ github.run_number }}-${SLUG}"
           FILES=""
-          for f in out/final.mp4 out/short.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt out/qa_short_log.txt; do
+          for f in out/final.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt; do
             [ -f "$f" ] && FILES="$FILES $f"
           done
           NOTE="10-Engine Parallel Render"
