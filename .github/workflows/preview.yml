@@ -220,6 +220,18 @@ jobs:
           name: work-bundle
           path: work/
 
+      # Always use the LATEST render_kit.zip from the repo (so a fixed engine works even on "Re-run failed jobs")
+      - name: Checkout repo (for latest render_kit)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Refresh engine from latest render_kit
+        run: |
+          unzip -o -q repo/render_kit.zip -d kit
+          cp kit/engine/*.py work/
+          grep -c "box entirely outside" work/toon.py || echo "::warning::render_kit.zip in the repo is older than 8 Dec fix"
+
       - name: Restore earlier segments if re-running
         uses: actions/download-artifact@v4
         continue-on-error: true
@@ -299,6 +311,9 @@ jobs:
           pattern: segs-*
           merge-multiple: true
           path: work/
+
+      - name: Refresh engine from latest render_kit
+        run: cp engine/*.py work/
 
       - name: Join, Mux, QA, Thumbnail & Short
         run: |
