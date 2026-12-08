@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'inputs/**'
-      - '!inputs/.gitkeep'
+      - 'inputs/.mode'
   workflow_dispatch:
     inputs:
       mode:
@@ -35,18 +34,18 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Force Unzip Fresh render_kit & Extract Inputs
+      - name: Force Unzip Fresh render_kit & Extract Fresh Inputs
         run: |
           test -f render_kit.zip || { echo "ERROR: render_kit.zip missing!"; exit 1; }
           unzip -o -q render_kit.zip
           test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh missing!"; exit 1; }
           
-          if [ ! -f inputs/story.srt ] && unzip -l inputs/episode.zip 2>/dev/null | grep -qE '(^|/)story\.srt$'; then
-            unzip -j -o -q inputs/episode.zip "*story.srt" -d inputs/
-          fi
-          if [ ! -f inputs/story.json ] && unzip -l inputs/episode.zip 2>/dev/null | grep -qE '(^|/)story\.json$'; then
-            unzip -j -o -q inputs/episode.zip "*story.json" -d inputs/
-          fi
+          # Fix 1: Always extract story.srt & story.json from episode.zip to prevent stale file reuse
+          for f in story.srt story.json; do
+            if unzip -l inputs/episode.zip 2>/dev/null | grep -qE "(^|/)$f\$"; then
+              unzip -j -o -q inputs/episode.zip "*$f" -d inputs/
+            fi
+          done
 
       - name: Install system packages
         run: |
@@ -64,12 +63,15 @@ jobs:
           pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
           python -c "from PIL import features; assert features.check('raqm'), 'RAQM missing!'"
 
-      - name: Timing, Sound Check, Fast Contact Sheet & Split 10 Chunks
+      - name: Timing, Sound Check, Length Guard & Split 10 Chunks
         id: prep
         run: |
           set -euo pipefail
           ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
           mkdir -p "$OUT" "$W"
+          
+          echo "=== Inputs Verification ==="
+          ls -la inputs/
           
           unzip -o -q inputs/episode.zip -d "$W"
           rm -f "$W"/sfx.py "$W"/render.py "$W"/lib.py "$W"/music.py "$W"/toon.py "$W"/text.py
@@ -99,10 +101,24 @@ jobs:
           fi
           cp timing/voice.wav voice.wav
 
+          # Fix 5: Length Guard to prevent silent video truncation
+          python3 - <<'PY'
+          import json, wave, scenes
+          w = wave.open('voice.wav'); vdur = w.getnframes() / w.getframerate()
+          segs = json.load(open('timing/segments.json', encoding='utf-8'))
+          srt_end = max(s['end'] for s in segs)
+          total = max(float(s[2]) for s in scenes.SCENES)
+          print(f"Voice: {vdur:.1f}s | SRT End: {srt_end:.1f}s | Scenes Total: {total:.1f}s", flush=True)
+          if total < srt_end - 1.0 or total < vdur - 3.0:
+              raise SystemExit(f"LENGTH PROBLEM: episode.zip covers only {total:.1f}s but the voice is {vdur:.1f}s! Send the full SRT to Claude to get an updated episode.zip.")
+          PY
+
+          # Auto Voice-Guard sound mix
           if ! python3 sound.py 2>&1 | tee "$OUT"/sound_log.txt; then
             echo "SOUND CHECK FAILED"; exit 1
           fi
 
+          # Fast Contact Sheet
           python3 - <<'PY'
           import glob, math, subprocess, scenes
           from PIL import Image, ImageDraw
@@ -136,6 +152,11 @@ jobs:
           fi
           [ "$MODE" = "full" ] || MODE="preview"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+          # Fix 4: Real 1-min preview clip if in preview mode
+          if [ "$MODE" = "preview" ]; then
+            python3 "$ROOT"/scripts/ci_preview.py "$OUT" || true
+          fi
 
           CHUNKS=$(python3 - <<'PY'
           import json, scenes
@@ -197,6 +218,14 @@ jobs:
           name: work-bundle
           path: work/
 
+      # Fix 3: Restore earlier segments for safe re-runs without starting from zero
+      - name: Restore earlier segments if re-running
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: segs-${{ matrix.chunk.id }}
+          path: work/
+
       - name: Render assigned scenes (Safe 2 workers)
         env:
           CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
@@ -208,7 +237,6 @@ jobs:
           python3 - <<'PY'
           import os, json, subprocess
           sc = json.loads(os.environ["CHUNK_SCENES"])
-          # Skip scenes that are already rendered
           todo = [s for s in sc if not os.path.exists(f"seg_{s}.mp4")]
           print(f"Total scenes: {len(sc)}, To render: {len(todo)}", flush=True)
           if todo:
@@ -226,6 +254,7 @@ jobs:
         with:
           name: segs-${{ matrix.chunk.id }}
           path: work/seg_*.mp4
+          overwrite: true
           if-no-files-found: ignore
           retention-days: 1
 
@@ -277,8 +306,11 @@ jobs:
           [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
 
           python3 "$ROOT"/scripts/ci_join.py video.mp4
+          
+          # Fix 5: Replace -shortest with exact scenes duration -t
+          TOTAL_DUR=$(python3 -c "import scenes; print(max(float(s[2]) for s in scenes.SCENES))")
           ffmpeg -v error -y -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \
-            -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"/final.mp4
+            -c:a aac -b:a 192k -t "$TOTAL_DUR" -movflags +faststart "$OUT"/final.mp4
 
           QA=$(python3 -c "
           import json; m = json.load(open('meta.json'))
@@ -301,6 +333,9 @@ jobs:
           python3 "$ROOT"/scripts/qa_check.py "$OUT"/short.mp4 2>&1 | tee "$OUT"/qa_short_log.txt; QS_RC=${PIPESTATUS[0]}
           set -e
           cp meta.json "$OUT"/
+          
+          echo "QA_RC=$QA_RC" >> "$GITHUB_ENV"
+          echo "QS_RC=$QS_RC" >> "$GITHUB_ENV"
 
       - name: Publish Direct Download Release
         env:
@@ -309,10 +344,14 @@ jobs:
           SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
           gh release delete latest --cleanup-tag -y 2>/dev/null || true
           FILES=""
-          for f in out/final.mp4 out/short.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json; do
+          for f in out/final.mp4 out/short.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt out/qa_short_log.txt; do
             [ -f "$f" ] && FILES="$FILES $f"
           done
-          gh release create latest $FILES --title "Latest Video ($SLUG)" --notes "10-Engine Parallel Render"
+          NOTE="10-Engine Parallel Render"
+          if [ "${QA_RC:-0}" != "0" ] || [ "${QS_RC:-0}" != "0" ]; then
+            NOTE="⚠️ QA PROBLEM DETECTED - check qa_log.txt"
+          fi
+          gh release create latest $FILES --title "Latest Video ($SLUG)" --notes "$NOTE"
 
       - name: Upload final artifacts
         if: always()
