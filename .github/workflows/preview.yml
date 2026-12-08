@@ -142,7 +142,7 @@ jobs:
               import os; os.remove(p)
           PY
 
-          # Fix 1: Read only the FIRST WORD from inputs/.mode
+          # Read only the FIRST word from inputs/.mode
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ github.event.inputs.mode }}"
           elif [ -f "$ROOT/inputs/.mode" ]; then
@@ -153,10 +153,9 @@ jobs:
           [ "$MODE" = "full" ] || MODE="preview"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
-          # Fix 3: 60-second Preview clip with visible warning on failure
+          # 60-second Preview clip with visible warning on failure
           if [ "$MODE" = "preview" ]; then
             export PREVIEW_SEC=60
-            # Auto patch ci_preview.py to 60s if hardcoded to 30s
             sed -i 's/a + 30/a + 60/g' "$ROOT"/scripts/ci_preview.py 2>/dev/null || true
             python3 "$ROOT"/scripts/ci_preview.py "$OUT" || echo "::warning::preview clip failed — see log above"
           fi
@@ -250,7 +249,6 @@ jobs:
         if: always()
         run: dmesg | grep -i -E "killed process|out of memory" || true
 
-      # Minor Fix: Exclude unfinished .tmp.mp4 files
       - name: Upload rendered segments
         if: always()
         uses: actions/upload-artifact@v4
@@ -346,7 +344,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
-          gh release delete latest --cleanup-tag -y 2>/dev/null || true
+          TAG="v${{ github.run_number }}-${SLUG}"
           FILES=""
           for f in out/final.mp4 out/short.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt out/qa_short_log.txt; do
             [ -f "$f" ] && FILES="$FILES $f"
@@ -355,7 +353,7 @@ jobs:
           if [ "${QA_RC:-0}" != "0" ] || [ "${QS_RC:-0}" != "0" ]; then
             NOTE="⚠️ QA PROBLEM DETECTED - check qa_log.txt"
           fi
-          gh release create latest $FILES --title "Latest Video ($SLUG)" --notes "$NOTE"
+          gh release create "$TAG" $FILES --title "$SLUG (#${{ github.run_number }})" --notes "$NOTE"
 
       - name: Upload final artifacts
         if: always()
