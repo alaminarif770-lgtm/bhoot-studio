@@ -33,7 +33,7 @@ jobs:
       chunks: ${{ steps.prep.outputs.chunks }}
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Force Unzip Fresh render_kit & Extract Inputs
         run: |
@@ -54,7 +54,7 @@ jobs:
           sudo apt-get install -y ffmpeg libraqm0 zip unzip fonts-noto-core
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
@@ -153,7 +153,7 @@ jobs:
 
       - name: Upload Fast Preview outputs & logs
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: preview-out
           path: out/
@@ -161,7 +161,7 @@ jobs:
 
       - name: Upload work bundle for parallel engines
         if: steps.prep.outputs.mode == 'full'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: work-bundle
           path: work/
@@ -171,7 +171,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.mode == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -184,7 +184,7 @@ jobs:
           sudo apt-get install -y ffmpeg libraqm0 fonts-noto-core
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
@@ -192,40 +192,51 @@ jobs:
         run: pip install pillow==13.0.0 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.0.0.93
 
       - name: Download work bundle
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v4
         with:
           name: work-bundle
           path: work/
 
-      - name: Render assigned scenes
+      - name: Render assigned scenes (Safe 2 workers)
         env:
           CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
         run: |
           cd work
+          free -m
           FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
           [ -n "$FONT" ] && export BHOOT_FONT="$(pwd)/$FONT"
           python3 - <<'PY'
           import os, json, subprocess
           sc = json.loads(os.environ["CHUNK_SCENES"])
-          print("Rendering scenes:", sc, flush=True)
-          subprocess.check_call(["python3", "render.py", "all"] + sc)
+          # Skip scenes that are already rendered
+          todo = [s for s in sc if not os.path.exists(f"seg_{s}.mp4")]
+          print(f"Total scenes: {len(sc)}, To render: {len(todo)}", flush=True)
+          if todo:
+              subprocess.check_call(["python3", "render.py", "all"] + todo)
           PY
+          free -m
+
+      - name: Check memory logs
+        if: always()
+        run: dmesg | grep -i -E "killed process|out of memory" || true
 
       - name: Upload rendered segments
-        uses: actions/upload-artifact@v7
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: segs-${{ matrix.chunk.id }}
           path: work/seg_*.mp4
+          if-no-files-found: ignore
           retention-days: 1
 
   finalize:
     needs: [prepare, render]
-    if: needs.prepare.outputs.mode == 'full'
+    if: always() && needs.prepare.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Force Unzip render_kit
         run: test -f render_kit.zip && unzip -o -q render_kit.zip
@@ -236,7 +247,7 @@ jobs:
           sudo apt-get install -y ffmpeg libraqm0 fonts-noto-core
 
       - name: Set up Python 3.13
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
@@ -246,12 +257,12 @@ jobs:
       - name: Download work bundle & all parallel segments
         run: mkdir -p work out
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v4
         with:
           name: work-bundle
           path: work/
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v4
         with:
           pattern: segs-*
           merge-multiple: true
@@ -305,7 +316,7 @@ jobs:
 
       - name: Upload final artifacts
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: full-out
           path: out/
