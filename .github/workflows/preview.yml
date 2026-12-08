@@ -35,16 +35,17 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v5
 
-      - name: Unzip render_kit & smart-extract zip inputs
+      - name: Force Unzip Fresh render_kit & Extract Inputs
         run: |
-          if [ ! -f scripts/ci_episode.sh ] && [ -f render_kit.zip ]; then
-            unzip -o -q render_kit.zip
-          fi
-          test -f scripts/ci_episode.sh || { echo "ERROR: render_kit.zip missing!"; exit 1; }
-          if [ ! -f inputs/story.srt ] && unzip -l inputs/episode.zip | grep -qE '(^|/)story\.srt$'; then
+          test -f render_kit.zip || { echo "ERROR: render_kit.zip missing at repo root!"; exit 1; }
+          # Force overwrite everything with fresh render_kit.zip
+          unzip -o -q render_kit.zip
+          test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh not extracted from render_kit.zip!"; exit 1; }
+          
+          if [ ! -f inputs/story.srt ] && unzip -l inputs/episode.zip 2>/dev/null | grep -qE '(^|/)story\.srt$'; then
             unzip -j -o -q inputs/episode.zip "*story.srt" -d inputs/
           fi
-          if [ ! -f inputs/story.json ] && unzip -l inputs/episode.zip | grep -qE '(^|/)story\.json$'; then
+          if [ ! -f inputs/story.json ] && unzip -l inputs/episode.zip 2>/dev/null | grep -qE '(^|/)story\.json$'; then
             unzip -j -o -q inputs/episode.zip "*story.json" -d inputs/
           fi
 
@@ -70,8 +71,17 @@ jobs:
           set -euo pipefail
           ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
           mkdir -p "$OUT" "$W"
-          cp engine/*.py "$W"/; cp -r assets "$W"/assets
+          
+          # 1. Unpack episode files first
           unzip -o -q inputs/episode.zip -d "$W"
+          
+          # 2. Critical Permanent Fix: NEVER let episode.zip bring an old sfx.py or engine file
+          rm -f "$W"/sfx.py "$W"/render.py "$W"/lib.py "$W"/music.py "$W"/toon.py "$W"/text.py
+          
+          # 3. Always copy fresh engine files from the newly extracted render_kit
+          cp engine/*.py "$W"/
+          cp -r assets "$W"/assets
+          
           VOICE=$(ls inputs/voice.* | head -1)
           cp "$VOICE" inputs/story.srt "$W"/
           [ -f inputs/story.json ] && cp inputs/story.json "$W"/
@@ -79,6 +89,10 @@ jobs:
           [ -n "$FONT" ] && cp "$FONT" "$W"/
 
           cd "$W"
+          
+          # Verification Gate: Ensure Voice-Guard actually exists in sfx.py
+          grep -q "voice_guard" sfx.py || { echo "CRITICAL ERROR: OLD sfx.py detected! Please upload the new render_kit.zip from Claude."; exit 1; }
+
           FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
           [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
           VOICE=$(ls voice.* | grep -v '^voice.wav$' | head -1 || ls voice.wav)
@@ -93,11 +107,12 @@ jobs:
           fi
           cp timing/voice.wav voice.wav
 
+          # Sound Generation & Auto Voice-Guard
           if ! python3 sound.py 2>&1 | tee "$OUT"/sound_log.txt; then
             echo "SOUND CHECK FAILED"; exit 1
           fi
 
-          # Fast 10-sec contact sheet (9 evenly spaced stills, no slow sample.mp4)
+          # Fast Contact Sheet (Stills)
           python3 - <<'PY'
           import glob, math, subprocess, scenes
           from PIL import Image, ImageDraw
@@ -239,11 +254,9 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v5
 
-      - name: Unzip render_kit if needed
+      - name: Force Unzip render_kit
         run: |
-          if [ ! -f scripts/ci_join.py ] && [ -f render_kit.zip ]; then
-            unzip -o -q render_kit.zip
-          fi
+          test -f render_kit.zip && unzip -o -q render_kit.zip
 
       - name: Install system packages
         run: |
