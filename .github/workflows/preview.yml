@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   group: bhoot-studio
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   prepare:
@@ -37,10 +37,9 @@ jobs:
 
       - name: Force Unzip Fresh render_kit & Extract Inputs
         run: |
-          test -f render_kit.zip || { echo "ERROR: render_kit.zip missing at repo root!"; exit 1; }
-          # Force overwrite everything with fresh render_kit.zip
+          test -f render_kit.zip || { echo "ERROR: render_kit.zip missing!"; exit 1; }
           unzip -o -q render_kit.zip
-          test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh not extracted from render_kit.zip!"; exit 1; }
+          test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh missing!"; exit 1; }
           
           if [ ! -f inputs/story.srt ] && unzip -l inputs/episode.zip 2>/dev/null | grep -qE '(^|/)story\.srt$'; then
             unzip -j -o -q inputs/episode.zip "*story.srt" -d inputs/
@@ -72,13 +71,8 @@ jobs:
           ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
           mkdir -p "$OUT" "$W"
           
-          # 1. Unpack episode files first
           unzip -o -q inputs/episode.zip -d "$W"
-          
-          # 2. Critical Permanent Fix: NEVER let episode.zip bring an old sfx.py or engine file
           rm -f "$W"/sfx.py "$W"/render.py "$W"/lib.py "$W"/music.py "$W"/toon.py "$W"/text.py
-          
-          # 3. Always copy fresh engine files from the newly extracted render_kit
           cp engine/*.py "$W"/
           cp -r assets "$W"/assets
           
@@ -89,9 +83,7 @@ jobs:
           [ -n "$FONT" ] && cp "$FONT" "$W"/
 
           cd "$W"
-          
-          # Verification Gate: Ensure Voice-Guard actually exists in sfx.py
-          grep -q "voice_guard" sfx.py || { echo "CRITICAL ERROR: OLD sfx.py detected! Please upload the new render_kit.zip from Claude."; exit 1; }
+          grep -q "voice_guard" sfx.py || { echo "CRITICAL: sfx.py missing voice_guard"; exit 1; }
 
           FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
           [ -n "$FONT" ] && export BHOOT_FONT="$W/$FONT"
@@ -107,12 +99,10 @@ jobs:
           fi
           cp timing/voice.wav voice.wav
 
-          # Sound Generation & Auto Voice-Guard
           if ! python3 sound.py 2>&1 | tee "$OUT"/sound_log.txt; then
             echo "SOUND CHECK FAILED"; exit 1
           fi
 
-          # Fast Contact Sheet (Stills)
           python3 - <<'PY'
           import glob, math, subprocess, scenes
           from PIL import Image, ImageDraw
@@ -169,22 +159,6 @@ jobs:
           path: out/
           if-no-files-found: ignore
 
-      - name: Upload contact.jpg
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          path: out/contact.jpg
-          archive: false
-          if-no-files-found: ignore
-
-      - name: Upload sound_log.txt
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          path: out/sound_log.txt
-          archive: false
-          if-no-files-found: ignore
-
       - name: Upload work bundle for parallel engines
         if: steps.prep.outputs.mode == 'full'
         uses: actions/upload-artifact@v7
@@ -199,7 +173,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
-      fail-fast: true
+      fail-fast: false
       max-parallel: 10
       matrix:
         chunk: ${{ fromJson(needs.prepare.outputs.chunks) }}
@@ -223,14 +197,13 @@ jobs:
           name: work-bundle
           path: work/
 
-      - name: Render assigned scenes (4 workers per engine)
+      - name: Render assigned scenes
         env:
           CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
         run: |
           cd work
           FONT=$(ls font.ttf font.otf 2>/dev/null | head -1 || true)
           [ -n "$FONT" ] && export BHOOT_FONT="$(pwd)/$FONT"
-          sed -i 's/Pool(2,/Pool(4,/' render.py
           python3 - <<'PY'
           import os, json, subprocess
           sc = json.loads(os.environ["CHUNK_SCENES"])
@@ -255,8 +228,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Force Unzip render_kit
-        run: |
-          test -f render_kit.zip && unzip -o -q render_kit.zip
+        run: test -f render_kit.zip && unzip -o -q render_kit.zip
 
       - name: Install system packages
         run: |
@@ -318,7 +290,6 @@ jobs:
           python3 "$ROOT"/scripts/qa_check.py "$OUT"/short.mp4 2>&1 | tee "$OUT"/qa_short_log.txt; QS_RC=${PIPESTATUS[0]}
           set -e
           cp meta.json "$OUT"/
-          echo "QA_RC=$QA_RC QS_RC=$QS_RC"
 
       - name: Publish Direct Download Release
         env:
@@ -339,16 +310,3 @@ jobs:
           name: full-out
           path: out/
           if-no-files-found: ignore
-
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with: { path: out/final.mp4, archive: false, if-no-files-found: ignore }
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with: { path: out/short.mp4, archive: false, if-no-files-found: ignore }
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with: { path: out/thumbA.jpg, archive: false, if-no-files-found: ignore }
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with: { path: out/thumbB.jpg, archive: false, if-no-files-found: ignore }
