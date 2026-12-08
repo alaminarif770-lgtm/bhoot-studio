@@ -41,7 +41,7 @@ jobs:
           test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh missing!"; exit 1; }
           
           for f in story.srt story.json; do
-            if unzip -l inputs/episode.zip 2>/dev/null | grep -qE "(^|/)$f\$"; then
+            if unzip -Z1 inputs/episode.zip 2>/dev/null | grep -qE "(^|/)$f\$"; then
               unzip -j -o -q inputs/episode.zip "*$f" -d inputs/
             fi
           done
