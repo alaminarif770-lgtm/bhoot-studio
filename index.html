@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>মনের ভূত — ভিডিও স্টুডিও</title>
+<title>মনের ভূত — ১০x ফাস্ট ভিডিও স্টুডিও</title>
 <style>
-  :root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#f0883e;--grn:#238636;--red:#da3633;--blu:#2f81f7}
+  :root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#f0883e;--grn:#238636;--blu:#2f81f7}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);padding:14px;line-height:1.5}
   .wrap{max-width:620px;margin:0 auto}
@@ -14,14 +14,15 @@
   .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
   label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
   input[type=text],input[type=password]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bd);background:#0b0f14;color:#fff;font-size:14px}
-  input[type=file]{width:100%;padding:9px;border-radius:8px;border:1px dashed var(--bd);background:#0b0f14;color:var(--txt);font-size:13px}
+  .drop{display:block;width:100%;padding:18px 12px;border-radius:10px;border:2px dashed var(--blu);background:#0b1320;color:#fff;text-align:center;font-weight:700;font-size:15px;cursor:pointer}
+  .drop input{display:none}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .btn{width:100%;padding:12px;border:none;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;color:#fff}
+  .btn{width:100%;padding:12px;border:none;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px;color:#fff;display:block;text-align:center;text-decoration:none}
   .btn-blu{background:var(--blu)} .btn-grn{background:var(--grn)} .btn-mut{background:#21262d;border:1px solid var(--bd)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);margin-top:10px}
   .chk input{width:18px;height:18px}
-  .log{font-size:13px;background:#0b0f14;border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+  .log,.flist{font-size:13px;background:#0b0f14;border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
   .run{border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:8px;background:#0b0f14;font-size:13px}
   .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
   .ok{background:#1b4721;color:#56d364} .fail{background:#490202;color:#ff7b72} .wait{background:#3b2e00;color:#e3b341}
@@ -29,64 +30,65 @@
   .cp{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b0f14;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px}
   .cp button{padding:5px 10px;border-radius:6px;border:1px solid var(--bd);background:#21262d;color:#fff;font-size:12px;flex-shrink:0}
   .small{font-size:12px;color:var(--mut)}
+  details summary{cursor:pointer;font-size:14px;font-weight:700;color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>👻 মনের ভূত — অটো ভিডিও স্টুডিও</h1>
+  <h1>👻 মনের ভূত — ১০x অটো স্টুডিও</h1>
 
   <div class="card">
-    <h2>১. গিটহাব কানেকশন (শুধু ফোনে সেভ থাকে)</h2>
-    <div class="row">
-      <div><label>GitHub Username</label><input id="owner" type="text" placeholder="username"></div>
-      <div><label>Repo Name</label><input id="repo" type="text" placeholder="bhoot-studio"></div>
-    </div>
-    <label>GitHub Token (Fine-grained: Contents + Actions Read/Write)</label>
-    <input id="token" type="password" placeholder="github_pat_...">
-    <button class="btn btn-mut" onclick="saveCfg()">সেটিংস সেভ করুন & স্ট্যাটাস দেখুন</button>
-    <div class="small" style="margin-top:6px">নিরাপত্তা: টোকেন শুধু আপনার ফোনের ব্রাউজারে থাকে, GitHub-এ আপলোড হয় না।</div>
+    <details id="cfgBox">
+      <summary>⚙️ গিটহাব সেটিংস (একবার সেভ করলেই হয়)</summary>
+      <div class="row" style="margin-top:8px">
+        <div><label>Username</label><input id="owner" type="text"></div>
+        <div><label>Repo Name</label><input id="repo" type="text"></div>
+      </div>
+      <label>GitHub Token</label>
+      <input id="token" type="password" placeholder="github_pat_...">
+      <button class="btn btn-mut" onclick="saveCfg()">সেভ & রিফ্রেশ</button>
+    </details>
   </div>
 
   <div class="card">
-    <h2>২. নতুন এপিসোড আপলোড ও Preview চালু</h2>
-    <label>ক্লডের episode.zip (বাধ্যতামূলক)</label>
-    <input id="fZip" type="file" accept=".zip">
-    <label>ভয়েস অডিও — mp3 / wav / m4a (বাধ্যতামূলক)</label>
-    <input id="fVoice" type="file" accept="audio/*,.mp3,.wav,.m4a">
-    <label>story.srt (বাধ্যতামূলক)</label>
-    <input id="fSrt" type="file" accept=".srt,.txt">
-    <label>story.json (থাকলে দিন — ঐচ্ছিক)</label>
-    <input id="fJson" type="file" accept=".json">
-    <label>কাস্টম ফন্ট .ttf / .otf (ঐচ্ছিক)</label>
-    <input id="fFont" type="file" accept=".ttf,.otf">
+    <h2>১. সব ফাইল একসাথে দিয়ে কাজ শুরু করুন</h2>
+    <label class="drop">
+      📂 এখানে চাপ দিয়ে সব ফাইল একসাথে সিলেক্ট করুন<br>
+      <span class="small">(episode.zip + voice.mp3 + story.srt)</span>
+      <input id="fAll" type="file" multiple accept=".zip,.mp3,.wav,.m4a,.ogg,.srt,.json,.ttf,.otf,.txt,audio/*">
+    </label>
+    <div id="fList" class="flist" style="display:none"></div>
 
-    <label class="chk"><input id="cleanOld" type="checkbox" checked> আগের এপিসোডের পুরনো inputs ফাইল মুছে নতুনগুলো বসান</label>
-    <button id="btnUp" class="btn btn-blu" onclick="uploadAndPreview()">⬆️ আপলোড করে Preview চালু করুন</button>
+    <label class="chk"><input id="autoFull" type="checkbox" checked> ⚡ সাউন্ড ঠিক থাকলে অটোমেটিক ১০ ইঞ্জিনে Long + Short বানাও</label>
+    <label class="chk"><input id="cleanOld" type="checkbox" checked> পুরনো এপিসোডের inputs মুছে নতুনগুলো বসাও</label>
+
+    <button id="btnUp" class="btn btn-blu" onclick="uploadAndRun()">🚀 আপলোড করে স্টার্ট করুন</button>
+    <button id="btnFullOnly" class="btn btn-grn" onclick="triggerFull()">⚡ আগের ফাইল দিয়েই ১০ ইঞ্জিনে Full বানাও</button>
     <div id="upLog" class="log" style="display:none"></div>
   </div>
 
   <div class="card">
-    <h2>৩. Full Video বানান (Preview ঠিক থাকলে)</h2>
-    <button id="btnFull" class="btn btn-grn" onclick="triggerFull()">🚀 Full Video + Shorts + Thumbnail বানাও</button>
-    <div class="small" style="margin-top:6px">হতে ৪০–৬০ মিনিট লাগবে। নিচের লিস্টে তৈরি হলে ডাউনলোড লিংক পাবেন।</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">২. সরাসরি ডাউনলোড (সর্বশেষ ভিডিও)</h2>
+      <button class="btn btn-mut" style="width:auto;margin:0;padding:6px 12px;font-size:12px" onclick="refreshAll()">🔄 রিফ্রেশ</button>
+    </div>
+    <div id="dlBox"><div class="small" style="margin-top:8px">এখনো কোনো রিলিজ পাওয়া যায়নি।</div></div>
   </div>
 
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h2 style="margin:0">৪. লাইভ কাজের অবস্থা (Runs)</h2>
-      <button class="btn btn-mut" style="width:auto;margin:0;padding:6px 12px;font-size:12px" onclick="loadRuns()">🔄 রিফ্রেশ</button>
-    </div>
-    <div id="runs"><div class="small" style="margin-top:8px">টোকেন দিয়ে সেভ করলে এখানে Preview ও Full ভিডিওর অবস্থা ও ডাউনলোড লিংক দেখাবে।</div></div>
+    <h2>৩. লাইভ কাজের অবস্থা (Runs)</h2>
+    <div id="runs"><div class="small">লোড হচ্ছে...</div></div>
   </div>
 
   <div class="card" id="metaBox" style="display:none">
-    <h2>৫. YouTube টাইটেল, ডেসক্রিপশন ও ট্যাগ (কপি করুন)</h2>
+    <h2>৪. YouTube টাইটেল, ডেসক্রিপশন ও ট্যাগ</h2>
     <div id="metaContent"></div>
   </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+const picked={zip:null,voice:null,srt:null,json:null,font:null};
 
 (function init(){
   const host=location.hostname, path=location.pathname.split('/').filter(Boolean);
@@ -98,30 +100,29 @@ const $=id=>document.getElementById(id);
     $('repo').value=localStorage.getItem('bh_repo')||'';
   }
   $('token').value=localStorage.getItem('bh_token')||'';
-  if($('owner').value && $('repo').value && $('token').value) loadRuns();
-  setInterval(()=>{ if($('token').value) loadRuns(true); }, 15000);
+  if(!$('token').value) $('cfgBox').open=true;
+  else refreshAll();
+  setInterval(()=>{ if($('token').value) refreshAll(true); }, 15000);
 })();
 
 function saveCfg(){
   localStorage.setItem('bh_owner',$('owner').value.trim());
   localStorage.setItem('bh_repo',$('repo').value.trim());
   localStorage.setItem('bh_token',$('token').value.trim());
-  loadRuns();
+  $('cfgBox').open=false;
+  refreshAll();
 }
 
 function cfg(){
   const o=$('owner').value.trim(), r=$('repo').value.trim(), t=$('token').value.trim();
-  if(!o||!r||!t) throw new Error('আগে উপরে Username, Repo এবং Token দিন।');
+  if(!o||!r||!t) throw new Error('আগে ওপরের সেটিংস খুলে GitHub Token দিন।');
   return {o,r,t,base:`https://api.github.com/repos/${o}/${r}`};
 }
 
 async function gh(url, opt={}){
   const {t}=cfg();
   const res=await fetch(url,{...opt,headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json',...(opt.headers||{})}});
-  if(!res.ok){
-    const txt=await res.text();
-    throw new Error(`GitHub ${res.status}: ${txt.slice(0,180)}`);
-  }
+  if(!res.ok){ const txt=await res.text(); throw new Error(`GitHub ${res.status}: ${txt.slice(0,160)}`); }
   return res.status===204?null:res.json();
 }
 
@@ -136,23 +137,44 @@ function fileToB64(file){
 
 function showLog(msg){ const el=$('upLog'); el.style.display='block'; el.textContent=msg; }
 
-$('fZip').addEventListener('change', async (e)=>{
-  const f=e.target.files[0]; if(!f) return;
-  try{
-    const meta=await readMetaFromZip(f);
-    if(meta) renderMeta(meta);
-  }catch(err){ console.log('meta skip:',err); }
+$('fAll').addEventListener('change', async (e)=>{
+  for(const f of e.target.files){
+    const n=f.name.toLowerCase();
+    if(n.endsWith('.zip')) picked.zip=f;
+    else if(n.endsWith('.srt')) picked.srt=f;
+    else if(n.endsWith('.json')) picked.json=f;
+    else if(n.endsWith('.ttf')||n.endsWith('.otf')) picked.font=f;
+    else if(/\.(mp3|wav|m4a|ogg|aac|flac)$/.test(n)||f.type.startsWith('audio/')) picked.voice=f;
+  }
+  let hasSrtInZip=false;
+  if(picked.zip){
+    try{
+      const info=await inspectZip(picked.zip);
+      if(info.meta) renderMeta(info.meta);
+      hasSrtInZip=info.hasSrt;
+    }catch(err){}
+  }
+  const lines=[
+    picked.zip   ? `✅ Zip: ${picked.zip.name}` : '❌ Zip: episode.zip বাকি',
+    picked.voice ? `✅ Audio: ${picked.voice.name}` : '❌ Audio: voice.mp3 বাকি',
+    picked.srt   ? `✅ SRT: ${picked.srt.name}` : (hasSrtInZip ? '✅ SRT: episode.zip-এর ভেতরেই পাওয়া গেছে!' : '❌ SRT: story.srt বাকি'),
+    picked.json  ? `✅ JSON: ${picked.json.name}` : '➖ JSON: ঐচ্ছিক',
+    picked.font  ? `✅ Font: ${picked.font.name}` : '➖ Font: ডিফল্ট ফন্ট ব্যবহার হবে'
+  ];
+  $('fList').style.display='block';
+  $('fList').textContent=lines.join('\n');
 });
 
-async function readMetaFromZip(file){
+async function inspectZip(file){
   const buf=await file.arrayBuffer(), u8=new Uint8Array(buf), dv=new DataView(buf);
   let eocd=-1;
   for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){
     if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; }
   }
-  if(eocd<0) return null;
+  if(eocd<0) return {meta:null,hasSrt:false};
   let off=dv.getUint32(eocd+16,true), cnt=dv.getUint16(eocd+10,true);
   const td=new TextDecoder();
+  let meta=null, hasSrt=false;
   for(let i=0;i<cnt;i++){
     if(dv.getUint32(off,true)!==0x02014b50) break;
     const method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true);
@@ -160,36 +182,28 @@ async function readMetaFromZip(file){
     const lhoff=dv.getUint32(off+42,true);
     const name=td.decode(u8.slice(off+46,off+46+nlen));
     off+=46+nlen+elen+clen;
+    if(name==='story.srt'||name.endsWith('/story.srt')) hasSrt=true;
     if(name==='meta.json'||name.endsWith('/meta.json')){
       const ln=dv.getUint16(lhoff+26,true), le=dv.getUint16(lhoff+28,true);
-      const dataStart=lhoff+30+ln+le;
-      const raw=u8.slice(dataStart,dataStart+csize);
+      const raw=u8.slice(lhoff+30+ln+le,lhoff+30+ln+le+csize);
       let txt='';
       if(method===0) txt=td.decode(raw);
       else if(method===8 && 'DecompressionStream' in window){
         const ds=new DecompressionStream('deflate-raw');
-        const out=await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer();
-        txt=td.decode(out);
+        txt=td.decode(await new Response(new Blob([raw]).stream().pipeThrough(ds)).arrayBuffer());
       }
-      return txt?JSON.parse(txt):null;
+      if(txt) meta=JSON.parse(txt);
     }
   }
-  return null;
+  return {meta,hasSrt};
 }
 
 function renderMeta(m){
   $('metaBox').style.display='block';
   let html='';
-  if(m.title_options?.length){
-    html+='<div class="small">টাইটেল (সেরাটি সবার উপরে):</div>';
-    m.title_options.forEach(t=>html+=cpRow(t));
-  }
-  if(m.description){
-    html+='<div class="small" style="margin-top:10px">ডেসক্রিপশন:</div>'+cpRow(m.description);
-  }
-  if(m.tags?.length){
-    html+='<div class="small" style="margin-top:10px">ট্যাগস:</div>'+cpRow(m.tags.join(', '));
-  }
+  if(m.title_options?.length){ html+='<div class="small">টাইটেল:</div>'; m.title_options.forEach(t=>html+=cpRow(t)); }
+  if(m.description){ html+='<div class="small" style="margin-top:10px">ডেসক্রিপশন:</div>'+cpRow(m.description); }
+  if(m.tags?.length){ html+='<div class="small" style="margin-top:10px">ট্যাগস:</div>'+cpRow(m.tags.join(', ')); }
   $('metaContent').innerHTML=html;
 }
 
@@ -199,16 +213,16 @@ function cpRow(text){
   return `<div class="cp"><span>${safe}</span><button onclick="navigator.clipboard.writeText(decodeURIComponent('${attr}'));this.textContent='কপি হয়েছে!'">কপি</button></div>`;
 }
 
-async function uploadAndPreview(){
+async function uploadAndRun(){
   const btn=$('btnUp');
   try{
     const {base}=cfg();
-    const fZip=$('fZip').files[0], fVoice=$('fVoice').files[0], fSrt=$('fSrt').files[0];
-    const fJson=$('fJson').files[0], fFont=$('fFont').files[0];
-    if(!fZip||!fVoice||!fSrt) return alert('episode.zip, অডিও এবং story.srt — এই ৩টা অবশ্যই দিতে হবে।');
+    if(!picked.zip||!picked.voice) return alert('কমপক্ষে episode.zip এবং voice অডিও দিন।');
+    const info=await inspectZip(picked.zip).catch(()=>({hasSrt:false}));
+    if(!picked.srt && !info.hasSrt) return alert('story.srt সিলেক্ট করুন (অথবা episode.zip-এর ভেতরে রাখুন)।');
 
     btn.disabled=true;
-    showLog('১/৪: ব্রাঞ্চ ও পুরনো ফাইল চেক হচ্ছে...');
+    showLog('১/৪: পুরনো ফাইল চেক হচ্ছে...');
     const repoInfo=await gh(base);
     const branch=repoInfo.default_branch||'main';
     const ref=await gh(`${base}/git/ref/heads/${branch}`);
@@ -226,16 +240,17 @@ async function uploadAndPreview(){
       }
     }
 
-    const vExt=(fVoice.name.split('.').pop()||'mp3').toLowerCase();
+    const vExt=(picked.voice.name.split('.').pop()||'mp3').toLowerCase();
+    const mode=$('autoFull').checked ? 'full' : 'preview';
     const queue=[
-      {path:'inputs/episode.zip', file:fZip},
-      {path:`inputs/voice.${vExt}`, file:fVoice},
-      {path:'inputs/story.srt', file:fSrt}
+      {path:'inputs/episode.zip', file:picked.zip},
+      {path:`inputs/voice.${vExt}`, file:picked.voice}
     ];
-    if(fJson) queue.push({path:'inputs/story.json', file:fJson});
-    if(fFont){
-      const fnExt=(fFont.name.split('.').pop()||'ttf').toLowerCase();
-      queue.push({path:`inputs/font.${fnExt}`, file:fFont});
+    if(picked.srt) queue.push({path:'inputs/story.srt', file:picked.srt});
+    if(picked.json) queue.push({path:'inputs/story.json', file:picked.json});
+    if(picked.font){
+      const fnExt=(picked.font.name.split('.').pop()||'ttf').toLowerCase();
+      queue.push({path:`inputs/font.${fnExt}`, file:picked.font});
     }
 
     for(let i=0;i<queue.length;i++){
@@ -248,13 +263,20 @@ async function uploadAndPreview(){
       treeItems.push({path:q.path,mode:'100644',type:'blob',sha:blob.sha});
     }
 
-    showLog('৩/৪: সব ফাইল একসাথে Commit হচ্ছে...');
+    const modeBlob=await gh(`${base}/git/blobs`,{method:'POST',body:JSON.stringify({content:mode,encoding:'utf-8'})});
+    const mIdx=treeItems.findIndex(x=>x.path==='inputs/.mode');
+    if(mIdx>=0) treeItems.splice(mIdx,1);
+    treeItems.push({path:'inputs/.mode',mode:'100644',type:'blob',sha:modeBlob.sha});
+
+    showLog('৩/৪: সব ফাইল একসাথে পাঠানো হচ্ছে...');
     const newTree=await gh(`${base}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:treeSha,tree:treeItems})});
-    const newCommit=await gh(`${base}/git/commits`,{method:'POST',body:JSON.stringify({message:'Upload episode inputs',tree:newTree.sha,parents:[headSha]})});
+    const newCommit=await gh(`${base}/git/commits`,{method:'POST',body:JSON.stringify({message:'Start episode ('+mode+')',tree:newTree.sha,parents:[headSha]})});
     await gh(`${base}/git/refs/heads/${branch}`,{method:'PATCH',body:JSON.stringify({sha:newCommit.sha})});
 
-    showLog('✅ আপলোড সফল! Preview অটো চালু হয়েছে।\n২–৫ মিনিট পর নিচের "লাইভ কাজের অবস্থা" থেকে contact.jpg ও sample.mp4 ডাউনলোড করে দেখুন।');
-    setTimeout(loadRuns,2500);
+    showLog(mode==='full'
+      ? '✅ আপলোড সফল! ১ মিনিটে সাউন্ড চেক করে অটোমেটিক ১০ ইঞ্জিনে Long + Short বানানো শুরু হবে।\nহয়ে গেলেই নিচে "২. সরাসরি ডাউনলোড" বক্সে বাটন চলে আসবে!'
+      : '✅ আপলোড সফল! ১–১.৫ মিনিটে Preview (contact.jpg ও sound_log.txt) তৈরি হবে।');
+    setTimeout(()=>refreshAll(),2500);
   }catch(e){
     showLog('❌ এরর: '+e.message);
   }finally{
@@ -263,28 +285,47 @@ async function uploadAndPreview(){
 }
 
 async function triggerFull(){
-  const btn=$('btnFull');
+  const btn=$('btnFullOnly');
   try{
     const {base}=cfg();
     btn.disabled=true;
     const repoInfo=await gh(base);
     const branch=repoInfo.default_branch||'main';
-    await gh(`${base}/actions/workflows/full.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:branch})});
-    alert('🚀 Full Video রেন্ডার শুরু হয়েছে! ৪০–৬০ মিনিট পর নিচের লিস্ট থেকে ডাউনলোড করতে পারবেন।');
-    setTimeout(loadRuns,2500);
+    await gh(`${base}/actions/workflows/preview.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:branch,inputs:{mode:'full'}})});
+    alert('⚡ ১০ ইঞ্জিনে Full Video + Shorts রেন্ডার শুরু হয়েছে!');
+    setTimeout(()=>refreshAll(),2500);
+  }catch(e){ alert('এরর: '+e.message); }
+  finally{ btn.disabled=false; }
+}
+
+async function refreshAll(silent){
+  await Promise.all([loadRuns(silent), loadRelease(silent)]);
+}
+
+async function loadRelease(silent){
+  try{
+    const {base}=cfg();
+    const rel=await gh(`${base}/releases/tags/latest`);
+    const assets=rel.assets||[];
+    if(!assets.length){ $('dlBox').innerHTML='<div class="small" style="margin-top:8px">এখনো কোনো ফাইল নেই।</div>'; return; }
+    const icons={'final.mp4':'🎬 লং ভিডিও (final.mp4)','short.mp4':'📱 শর্টস (short.mp4)','thumbA.jpg':'🖼️ থাম্বনেইল A','thumbB.jpg':'🖼️ থাম্বনেইল B','qa_sheet.jpg':'🔍 QA শিট'};
+    $('dlBox').innerHTML=`<div class="small" style="margin:6px 0"><b>${rel.name}</b> • ${new Date(rel.published_at).toLocaleString('bn-BD')}</div>`+
+      assets.filter(a=>a.name!=='meta.json').map(a=>{
+        const mb=(a.size/1048576).toFixed(1)+' MB';
+        const lbl=icons[a.name]||a.name;
+        return `<a class="btn btn-grn" style="margin-top:7px;font-size:14px;padding:10px" href="${a.browser_download_url}">⬇️ ${lbl} (${mb})</a>`;
+      }).join('');
   }catch(e){
-    alert('এরর: '+e.message);
-  }finally{
-    btn.disabled=false;
+    if(!silent && !String(e.message).includes('404')) $('dlBox').innerHTML='<div class="small" style="margin-top:8px">এখনো রিলিজ তৈরি হয়নি।</div>';
   }
 }
 
 async function loadRuns(silent){
   try{
     const {base}=cfg();
-    const data=await gh(`${base}/actions/runs?per_page=8`);
+    const data=await gh(`${base}/actions/runs?per_page=6`);
     const list=data.workflow_runs||[];
-    if(!list.length){ $('runs').innerHTML='<div class="small" style="margin-top:8px">এখনো কোনো কাজ চালু হয়নি।</div>'; return; }
+    if(!list.length){ $('runs').innerHTML='<div class="small">এখনো কোনো কাজ চালু হয়নি।</div>'; return; }
     $('runs').innerHTML=list.map(r=>{
       const st=r.status!=='completed'?'wait':(r.conclusion==='success'?'ok':'fail');
       const txt=r.status!=='completed'?'চলছে...':(r.conclusion==='success'?'সম্পন্ন ✅':'ব্যর্থ ❌ ('+r.conclusion+')');
@@ -294,11 +335,11 @@ async function loadRuns(silent){
           <b>${r.name}</b><span class="badge ${st}">${txt}</span>
         </div>
         <div class="small" style="margin:4px 0">${t}</div>
-        <a href="${r.html_url}" target="_blank">📥 আউটপুট / লগ খুলুন (GitHub) →</a>
+        <a href="${r.html_url}" target="_blank">📥 GitHub বিস্তারিত / লগ খুলুন →</a>
       </div>`;
     }).join('');
   }catch(e){
-    if(!silent) $('runs').innerHTML='<div class="small" style="color:#ff7b72;margin-top:8px">'+e.message+'</div>';
+    if(!silent) $('runs').innerHTML='<div class="small" style="color:#ff7b72">'+e.message+'</div>';
   }
 }
 </script>
