@@ -26,7 +26,7 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     outputs:
       mode: ${{ steps.prep.outputs.mode }}
       chunks: ${{ steps.prep.outputs.chunks }}
@@ -40,7 +40,6 @@ jobs:
           unzip -o -q render_kit.zip
           test -f scripts/ci_episode.sh || { echo "ERROR: scripts/ci_episode.sh missing!"; exit 1; }
           
-          # Fix 1: Always extract story.srt & story.json from episode.zip to prevent stale file reuse
           for f in story.srt story.json; do
             if unzip -l inputs/episode.zip 2>/dev/null | grep -qE "(^|/)$f\$"; then
               unzip -j -o -q inputs/episode.zip "*$f" -d inputs/
@@ -101,7 +100,7 @@ jobs:
           fi
           cp timing/voice.wav voice.wav
 
-          # Fix 5: Length Guard to prevent silent video truncation
+          # Length Guard
           python3 - <<'PY'
           import json, wave, scenes
           w = wave.open('voice.wav'); vdur = w.getnframes() / w.getframerate()
@@ -113,7 +112,7 @@ jobs:
               raise SystemExit(f"LENGTH PROBLEM: episode.zip covers only {total:.1f}s but the voice is {vdur:.1f}s! Send the full SRT to Claude to get an updated episode.zip.")
           PY
 
-          # Auto Voice-Guard sound mix
+          # Auto Voice-Guard
           if ! python3 sound.py 2>&1 | tee "$OUT"/sound_log.txt; then
             echo "SOUND CHECK FAILED"; exit 1
           fi
@@ -143,19 +142,23 @@ jobs:
               import os; os.remove(p)
           PY
 
+          # Fix 1: Read only the FIRST WORD from inputs/.mode
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ github.event.inputs.mode }}"
           elif [ -f "$ROOT/inputs/.mode" ]; then
-            MODE=$(tr -d '[:space:]' < "$ROOT/inputs/.mode")
+            MODE=$(awk 'NF{print tolower($1); exit}' "$ROOT/inputs/.mode")
           else
             MODE="preview"
           fi
           [ "$MODE" = "full" ] || MODE="preview"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
-          # Fix 4: Real 1-min preview clip if in preview mode
+          # Fix 3: 60-second Preview clip with visible warning on failure
           if [ "$MODE" = "preview" ]; then
-            python3 "$ROOT"/scripts/ci_preview.py "$OUT" || true
+            export PREVIEW_SEC=60
+            # Auto patch ci_preview.py to 60s if hardcoded to 30s
+            sed -i 's/a + 30/a + 60/g' "$ROOT"/scripts/ci_preview.py 2>/dev/null || true
+            python3 "$ROOT"/scripts/ci_preview.py "$OUT" || echo "::warning::preview clip failed — see log above"
           fi
 
           CHUNKS=$(python3 - <<'PY'
@@ -218,7 +221,6 @@ jobs:
           name: work-bundle
           path: work/
 
-      # Fix 3: Restore earlier segments for safe re-runs without starting from zero
       - name: Restore earlier segments if re-running
         uses: actions/download-artifact@v4
         continue-on-error: true
@@ -248,12 +250,15 @@ jobs:
         if: always()
         run: dmesg | grep -i -E "killed process|out of memory" || true
 
+      # Minor Fix: Exclude unfinished .tmp.mp4 files
       - name: Upload rendered segments
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: segs-${{ matrix.chunk.id }}
-          path: work/seg_*.mp4
+          path: |
+            work/seg_*.mp4
+            !work/seg_*.tmp.mp4
           overwrite: true
           if-no-files-found: ignore
           retention-days: 1
@@ -307,7 +312,6 @@ jobs:
 
           python3 "$ROOT"/scripts/ci_join.py video.mp4
           
-          # Fix 5: Replace -shortest with exact scenes duration -t
           TOTAL_DUR=$(python3 -c "import scenes; print(max(float(s[2]) for s in scenes.SCENES))")
           ffmpeg -v error -y -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p \
             -c:a aac -b:a 192k -t "$TOTAL_DUR" -movflags +faststart "$OUT"/final.mp4
