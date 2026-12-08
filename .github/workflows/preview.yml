@@ -87,13 +87,14 @@ jobs:
           ls -la inputs/
           
           unzip -o -q inputs/episode.zip -d "$W"
+          chmod -R u+w "$W" inputs   # files from a zip can be read-only (e.g. story.srt) — make them writable
           rm -f "$W"/sfx.py "$W"/render.py "$W"/lib.py "$W"/music.py "$W"/toon.py "$W"/text.py
           cp engine/*.py "$W"/
           cp -r assets "$W"/assets
           
           VOICE=$(ls inputs/voice.* | head -1)
-          cp "$VOICE" inputs/story.srt "$W"/
-          [ -f inputs/story.json ] && cp inputs/story.json "$W"/
+          cp -f "$VOICE" inputs/story.srt "$W"/
+          [ -f inputs/story.json ] && cp -f inputs/story.json "$W"/
           FONT=$(ls inputs/font.ttf inputs/font.otf 2>/dev/null | head -1 || true)
           [ -n "$FONT" ] && cp "$FONT" "$W"/
 
