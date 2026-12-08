@@ -776,7 +776,7 @@ function renderLogs(){
   if(atBot) vp.scrollTop=vp.scrollHeight;
 }
 
-/* Live Sync with GitHub Actions Jobs */
+/* Live Sync with GitHub Actions Jobs - FILTERED TO PREVIEW.YML ONLY */
 async function syncLive(){
   const chip=$('connChip'), cTxt=$('connText');
   let nextMs=12000;
@@ -784,7 +784,8 @@ async function syncLive(){
     const c=getCfg();
     if(!c.token){ chip.className='chip chip-check'; cTxt.innerText='No Token'; return; }
     const {base}=mustCfg();
-    const data=await gh(`${base}/actions/runs?per_page=8`);
+    // Only query preview.yml workflow runs so pages build is completely ignored!
+    const data=await gh(`${base}/actions/workflows/preview.yml/runs?per_page=8`);
     allRuns=data.workflow_runs||[];
     const latest=allRuns[0];
     if(!latest){
@@ -828,7 +829,6 @@ async function syncLive(){
 
     setMonitor(state,label,pct,latest.display_title||latest.name,fmtDT(latest.created_at),prepTxt,renTxt,finTxt);
 
-    // Log step-by-step updates into Console without duplicating
     const snap=`${latest.id}|${latest.status}|${latest.conclusion}|${prep?.status}:${prep?.conclusion}|${rDone}/${rTotal}|${fin?.status}:${fin?.conclusion}`;
     if(snap!==lastSnapshot){
       lastSnapshot=snap;
@@ -945,7 +945,7 @@ function confirmDeleteRelease(relId,tag,name){
   });
 }
 
-/* History */
+/* History - FILTERED TO PREVIEW.YML ONLY */
 function setHistoryFilter(f){
   historyFilter=f;
   ['All','Running','Success','Failed'].forEach(k=>$('hFlt'+k).classList.toggle('active',k.toLowerCase()===f));
@@ -955,7 +955,7 @@ async function loadHistory(){
   $('historyList').innerHTML='<div class="empty-state"><div class="spinner"></div>Loading runs...</div>';
   try{
     const {base}=mustCfg();
-    const d=await gh(`${base}/actions/runs?per_page=20`);
+    const d=await gh(`${base}/actions/workflows/preview.yml/runs?per_page=20`);
     allRuns=d.workflow_runs||[];
     renderHistory();
   }catch(e){ $('historyList').innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
