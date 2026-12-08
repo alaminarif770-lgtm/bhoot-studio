@@ -266,6 +266,7 @@ jobs:
           grep -c "box entirely outside" work/toon.py || echo "::warning::render_kit.zip in the repo is older than 8 Dec fix"
 
       - name: Restore earlier segments if re-running
+        if: github.run_attempt > 1      # only on "Re-run" — first runs have nothing to restore (no red notes)
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
@@ -511,8 +512,8 @@ jobs:
           fi
           gh release create "$TAG" $FILES --title "$SLUG (#${{ github.run_number }})" --notes "$NOTE"
 
-      - name: Upload final artifacts
-        if: always()
+      - name: Upload final artifacts (only if the release could not be published)
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: full-out
