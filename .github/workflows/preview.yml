@@ -18,7 +18,6 @@ on:
 
 permissions:
   contents: write
-  checks: write      # live.html: engines report progress + scene pictures through check runs
 
 concurrency:
   group: bhoot-studio
@@ -79,8 +78,6 @@ jobs:
 
       - name: Timing, Sound Check, Length Guard & Split 10 Chunks
         id: prep
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ROOT=$(pwd); OUT=$ROOT/out; W=$ROOT/work
@@ -192,8 +189,6 @@ jobs:
           PY
           )
           echo "chunks=$CHUNKS" >> "$GITHUB_OUTPUT"
-          # live.html: scene plan (names, times, engine) — best-effort, never fails the run
-          if [ "$MODE" = "full" ]; then python3 "$ROOT"/scripts/live.py plan "$CHUNKS" || true; fi
 
       - name: Upload Fast Preview outputs & logs
         if: always()
@@ -278,19 +273,9 @@ jobs:
           name: segs-${{ matrix.chunk.id }}
           path: work/
 
-      - name: Live progress — open
-        id: live
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 kit/scripts/live.py start ${{ matrix.chunk.id }} >> "$GITHUB_OUTPUT" || true
-
       - name: Render assigned scenes (Safe 2 workers)
         env:
           CHUNK_SCENES: ${{ toJson(matrix.chunk.scenes) }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIVE_CHECK_ID: ${{ steps.live.outputs.id }}
-          LIVE_K: ${{ matrix.chunk.id }}
         run: |
           cd work
           free -m
@@ -313,13 +298,6 @@ jobs:
         run: |
           cd work
           python3 ../kit/scripts/ci_qa_segments.py qa_seg_${{ matrix.chunk.id }}.txt $(python3 -c "import json,os;print(' '.join(json.loads(os.environ['CHUNK_SCENES'])))") || true
-
-      - name: Live progress — close
-        if: always()
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 kit/scripts/live.py finish "${{ steps.live.outputs.id }}" || true
 
       - name: Check memory logs
         if: always()
