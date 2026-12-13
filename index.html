@@ -1013,11 +1013,23 @@ function confirmDeleteRun(id,num){
   });
 }
 
+// সার্ভারে থাকা episode.zip থেকে টাইটেল, ডেসক্রিপশন, ট্যাগ দেখায়
+async function loadServerMeta(){
+  try{
+    const r=await fetch('inputs/episode.zip?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    const info=await inspectZip(await r.blob());
+    if(info.meta && !picked.zip){ localStorage.setItem('bh_last_meta',JSON.stringify(info.meta)); renderMeta(info.meta); }
+  }catch(_){}
+}
+
 (function init(){
   try{ const m=JSON.parse(localStorage.getItem('bh_last_meta')||'null'); if(m) renderMeta(m); }catch(_){}
+  loadServerMeta();
   if(!getCfg().token) openSettingsModal();
   else syncLive();
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden && getCfg().token) syncLive(); });
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadServerMeta(); });
 })();
 </script>
 </body>
