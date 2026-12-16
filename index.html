@@ -570,7 +570,7 @@ function openModal({title,bodyHtml,confirmText,confirmClass='btn-modal-primary',
 }
 function closeModal(){
   $('modalVeil').classList.remove('open');
-  $('modalBody').querySelectorAll('video').forEach(v=>{ v.pause(); v.removeAttribute('src'); v.load(); v.remove(); });
+  $('modalBody').querySelectorAll('video').forEach(v=>{ savePos(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); });
 }
 
 function getCfg(){
@@ -1161,7 +1161,7 @@ async function loadReleases(){
         const thumb={'thumbA.jpg':'Thumbnail 1','thumbB.jpg':'Thumbnail 2'}[a.name]||a.name.replace('.jpg','');
         const label=video?(a.name==='short.mp4'?'Short':'Watch'):thumb;
         const b=document.createElement('button'); b.className='btn-sm'+(video?' btn-sm-success':''); b.innerHTML=ico(video?'eye':'image')+escapeHtml(label);
-        b.onclick=()=>video?watchAsset(a.name,a.browser_download_url):viewImageModal(a.name,a.browser_download_url,a.id);
+        b.onclick=()=>video?watchAsset(a.name,a.browser_download_url,a.id):viewImageModal(a.name,a.browser_download_url,a.id);
         btns.appendChild(b);
       });
       const delRel=document.createElement('button'); delRel.className='btn-sm btn-sm-danger btn-icon'; delRel.title='Delete Release'; delRel.innerHTML=ico('trash');
@@ -1172,13 +1172,30 @@ async function loadReleases(){
   }catch(e){ el.innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
 }
 
-function watchAsset(name,url){
+/* resume: remember where each video was left (keyed by asset id, so a re-rendered file starts fresh) */
+function readPos(){ try{ return JSON.parse(localStorage.getItem('bh_pos')||'{}'); }catch(_){ return {}; } }
+function savePos(v){
+  if(!v.dataset.key || v.readyState<1) return;
+  const all=readPos(), t=v.currentTime, done=v.ended || (v.duration && t>v.duration-3);
+  delete all[v.dataset.key];
+  if(!done && t>1) all[v.dataset.key]=t;
+  try{ localStorage.setItem('bh_pos',JSON.stringify(Object.fromEntries(Object.entries(all).slice(-30)))); }catch(_){}
+}
+function resumeVideo(v,key){
+  v.dataset.key=key;
+  const at=readPos()[key];
+  if(at) v.addEventListener('loadedmetadata',()=>{ v.currentTime=at; },{once:true});
+  ['timeupdate','pause','ended'].forEach(ev=>v.addEventListener(ev,()=>savePos(v)));
+}
+
+function watchAsset(name,url,id){
   openModal({
     title:`Watch — ${name}`,
     bodyHtml:`<video controls playsinline autoplay style="width:100%;max-height:60dvh;border-radius:14px;background:#000" src="${escapeHtml(url)}"></video>`,
     confirmText:'Download MP4',
     onConfirm:()=>{ const a=document.createElement('a'); a.href=url; a.download=name; a.click(); }
   });
+  resumeVideo($('modalBody').querySelector('video'),String(id));
 }
 function viewImageModal(name,url,assetId){
   openModal({
@@ -1281,6 +1298,8 @@ async function loadServerMeta(){
     if(info.meta && !picked.zip){ localStorage.setItem('bh_last_meta',JSON.stringify(info.meta)); renderMeta(info.meta); }
   }catch(_){}
 }
+
+window.addEventListener('pagehide',()=>document.querySelectorAll('#modalBody video').forEach(savePos));
 
 (function init(){
   paintSoundBtn();
