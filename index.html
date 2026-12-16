@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#090A0F">
+<meta name="theme-color" content="#F4F5F9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>BHOOT ENGINE — PRO STUDIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('bh_theme')==='light')document.documentElement.dataset.theme='light'}catch(_){}</script>
+<script>try{if(localStorage.getItem('bh_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}</script>
 <style>
 :root{
 --primary:#F0364F;--primary-hover:#D92640;--primary-ring:rgba(240,54,79,.22);--gold:#E9BC74;
@@ -342,6 +342,7 @@ color-scheme:light;
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
@@ -356,6 +357,7 @@ color-scheme:light;
     </div>
     <button class="dnav-btn active" id="dnavStudio" onclick="navigateTo('studio')">▶ Studio</button>
     <button class="dnav-btn" id="dnavVideos" onclick="navigateTo('videos')">🎬 Videos</button>
+    <button class="dnav-btn" id="dnavMeta" onclick="navigateTo('meta')">🏷️ Metadata</button>
     <button class="dnav-btn" id="dnavHistory" onclick="navigateTo('history')">🕒 History</button>
     <div class="sidebar-note">1-Min Preview &bull; 20x Parallel Engines &bull; Auto Release</div>
   </aside>
@@ -421,13 +423,6 @@ color-scheme:light;
               </div>
             </div>
 
-            <div class="panel" id="metaCard" style="display:none">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <b style="font-size:13.5px">📋 YouTube Metadata (meta.json)</b>
-                <span class="badge-tag" id="metaSlugTag"></span>
-              </div>
-              <div id="metaContent"></div>
-            </div>
           </div>
 
           <div class="studio-col">
@@ -476,6 +471,19 @@ color-scheme:light;
         </div>
       </section>
 
+      <!-- PAGE: YOUTUBE METADATA -->
+      <section class="page-view" id="pageMeta">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-tag"/></svg></div>
+              <div><div class="section-title">YouTube Metadata</div><div class="section-sub">টাইটেল, ডেসক্রিপশন ও ট্যাগ কপি করুন</div></div></div>
+          </div>
+          <span class="badge-tag" id="metaSlugTag" style="display:none"></span>
+        </div>
+        <div class="empty-state" id="metaEmpty"><svg class="icon"><use href="#i-tag"/></svg>এখনো কোনো মেটাডেটা নেই।<small>meta.json সহ episode.zip সিলেক্ট বা আপলোড করলে এখানে দেখা যাবে</small></div>
+        <div class="panel" id="metaCard" style="display:none"><div id="metaContent"></div></div>
+      </section>
+
       <!-- PAGE 2: VIDEOS -->
       <section class="page-view" id="pageVideos">
         <div class="subpage-bar">
@@ -512,6 +520,7 @@ color-scheme:light;
 <nav class="bottom-nav">
   <button class="bnav-btn active" id="bnavStudio" onclick="navigateTo('studio')"><svg class="icon"><use href="#i-play"/></svg><span>Studio</span></button>
   <button class="bnav-btn" id="bnavVideos" onclick="navigateTo('videos')"><svg class="icon"><use href="#i-video"/></svg><span>Videos</span></button>
+  <button class="bnav-btn" id="bnavMeta" onclick="navigateTo('meta')"><svg class="icon"><use href="#i-tag"/></svg><span>Metadata</span></button>
   <button class="bnav-btn" id="bnavHistory" onclick="navigateTo('history')"><svg class="icon"><use href="#i-history"/></svg><span>History</span></button>
 </nav>
 
@@ -559,7 +568,10 @@ function openModal({title,bodyHtml,confirmText,confirmClass='btn-modal-primary',
   if(confirmText){ const o=document.createElement('button'); o.className=`btn-modal ${confirmClass}`; o.innerText=confirmText; o.onclick=()=>onConfirm&&onConfirm(); foot.appendChild(o); }
   $('modalVeil').classList.add('open');
 }
-function closeModal(){ $('modalVeil').classList.remove('open'); }
+function closeModal(){
+  $('modalVeil').classList.remove('open');
+  $('modalBody').querySelectorAll('video').forEach(v=>{ v.pause(); v.removeAttribute('src'); v.load(); v.remove(); });
+}
 
 function getCfg(){
   const host=location.hostname, parts=location.pathname.split('/').filter(Boolean);
@@ -611,7 +623,7 @@ function openSettingsModal(){
 
 function navigateTo(page){
   currentPage=page;
-  ['studio','videos','history'].forEach(p=>{
+  ['studio','videos','meta','history'].forEach(p=>{
     const el=$('page'+p.charAt(0).toUpperCase()+p.slice(1));
     if(el) el.classList.toggle('active',p===page);
     const bn=$('bnav'+p.charAt(0).toUpperCase()+p.slice(1));
@@ -701,6 +713,8 @@ async function inspectZip(file){
 function renderMeta(m){
   if(!m) return;
   $('metaCard').style.display='block';
+  $('metaEmpty').style.display='none';
+  $('metaSlugTag').style.display='';
   $('metaSlugTag').textContent=m.slug||'episode';
   let h='';
   if(m.title_options?.length){
@@ -712,7 +726,7 @@ function renderMeta(m){
   $('metaContent').innerHTML=h;
 }
 function cpRow(text){
-  const attr=encodeURIComponent(text);
+  const attr=encodeURIComponent(text).replace(/'/g,'%27');
   return `<div class="meta-cp"><span>${escapeHtml(text)}</span><button class="btn-sm" onclick="navigator.clipboard.writeText(decodeURIComponent('${attr}'));showToast('কপি হয়েছে!','success')">${ico('copy')}Copy</button></div>`;
 }
 
@@ -1131,7 +1145,7 @@ async function loadReleases(){
     if(!rels.length){ el.innerHTML=`<div class="empty-state">${ico('video')}এখনো কোনো ভিডিও রিলিজ নেই।<small>Studio থেকে Full Video বানালে এখানে Watch, Download ও Delete পাবেন</small></div>`; return; }
     el.innerHTML='';
     rels.forEach(rel=>{
-      const assets=(rel.assets||[]).filter(a=>a.name!=='meta.json');
+      const assets=(rel.assets||[]).filter(a=>a.name!=='meta.json' && !/^qa_/i.test(a.name));
       const card=document.createElement('div'); card.className='item-card';
       card.innerHTML=`
         <div class="item-head">
@@ -1142,15 +1156,13 @@ async function loadReleases(){
         <div class="stat-row">${assets.map(a=>`<span class="stat">${escapeHtml(a.name)} (${fmtMB(a.size)})</span>`).join('')}</div>`;
       const btns=document.createElement('div'); btns.className='item-btns';
       assets.forEach(a=>{
-        if(a.name.endsWith('.mp4')){
-          const wb=document.createElement('button'); wb.className='btn-sm btn-sm-success'; wb.innerHTML=ico('eye')+(a.name==='short.mp4'?'Short':'Watch');
-          wb.onclick=()=>watchAsset(a.name,a.browser_download_url); btns.appendChild(wb);
-        }else if(a.name.endsWith('.jpg')){
-          const ib=document.createElement('button'); ib.className='btn-sm'; ib.innerHTML=ico('image')+a.name.replace('.jpg','');
-          ib.onclick=()=>viewImageModal(a.name,a.browser_download_url,a.id); btns.appendChild(ib);
-        }
-        const dl=document.createElement('a'); dl.className='btn-sm btn-sm-primary'; dl.href=a.browser_download_url; dl.innerHTML=ico('download')+a.name.replace('.mp4','').replace('.jpg','');
-        btns.appendChild(dl);
+        const video=a.name.endsWith('.mp4');
+        if(!video && !a.name.endsWith('.jpg')) return;
+        const thumb={'thumbA.jpg':'Thumbnail 1','thumbB.jpg':'Thumbnail 2'}[a.name]||a.name.replace('.jpg','');
+        const label=video?(a.name==='short.mp4'?'Short':'Watch'):thumb;
+        const b=document.createElement('button'); b.className='btn-sm'+(video?' btn-sm-success':''); b.innerHTML=ico(video?'eye':'image')+escapeHtml(label);
+        b.onclick=()=>video?watchAsset(a.name,a.browser_download_url):viewImageModal(a.name,a.browser_download_url,a.id);
+        btns.appendChild(b);
       });
       const delRel=document.createElement('button'); delRel.className='btn-sm btn-sm-danger btn-icon'; delRel.title='Delete Release'; delRel.innerHTML=ico('trash');
       delRel.onclick=()=>confirmDeleteRelease(rel.id,rel.tag_name,rel.name);
