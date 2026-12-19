@@ -322,6 +322,25 @@ color-scheme:light;
 [data-theme="light"] .terminal-backdrop,[data-theme="light"] .modal-veil{background:rgba(15,23,42,.5)}
 @media (max-width:430px){.brand-title .badge-tag{display:none}.btn-gear{width:31px;height:31px}.header-chips{gap:5px}.brand-title{font-size:12.5px}.chip{padding:4px 8px}}
 @media (max-width:350px){#connText{display:none}.chip{gap:0;padding:7px}}
+
+/* Publish tab */
+.pb-stack{display:flex;flex-direction:column;gap:11px}
+.pb-lbl{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin:2px 0 5px}
+.pb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pb-chip{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--muted-bg);color:var(--text);cursor:pointer;text-align:left}
+textarea.custom-input{min-height:110px;resize:vertical;line-height:1.5;padding:8px 10px}
+.pb-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pb-th{border:2px solid var(--border);border-radius:12px;padding:6px;cursor:pointer;text-align:center;font-size:12px;font-weight:700;background:var(--subtle);color:var(--text)}
+.pb-th.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-ring)}
+.pb-th .pic{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--term-bg);margin-bottom:4px}
+.pb-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pb-row label{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+.pb-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary)}
+.pb-msg{font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:10px;margin-top:8px;overflow-wrap:anywhere}
+.pb-msg.e{background:var(--soft-danger);color:var(--danger);border:1px solid var(--soft-danger-border)}
+.pb-msg.o{background:var(--soft-green);color:var(--success);border:1px solid var(--soft-green-border)}
+.pb-click{cursor:pointer}
+.pb-vid{width:100%;border-radius:14px;background:#000;max-height:52dvh}
 </style>
 </head>
 <body>
@@ -342,6 +361,7 @@ color-scheme:light;
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8zM7 7h.01"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
@@ -357,6 +377,7 @@ color-scheme:light;
     </div>
     <button class="dnav-btn active" id="dnavStudio" onclick="navigateTo('studio')">▶ Studio</button>
     <button class="dnav-btn" id="dnavVideos" onclick="navigateTo('videos')">🎬 Videos</button>
+    <button class="dnav-btn" id="dnavPublish" onclick="navigateTo('publish')">🚀 Publish</button>
     <button class="dnav-btn" id="dnavMeta" onclick="navigateTo('meta')">🏷️ Metadata</button>
     <button class="dnav-btn" id="dnavHistory" onclick="navigateTo('history')">🕒 History</button>
     <div class="sidebar-note">1-Min Preview &bull; 20x Parallel Engines &bull; Auto Release</div>
@@ -496,6 +517,67 @@ color-scheme:light;
         <div class="cards-grid" id="videosList"></div>
       </section>
 
+      <!-- PUBLISH (R2 + YouTube / Facebook) -->
+      <section class="page-view" id="pagePublish">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-send"/></svg></div>
+              <div><div class="section-title">Publish</div><div class="section-sub">দেখুন, ঠিক করুন, তারপর YouTube / Facebook-এ পাঠান</div></div></div>
+          </div>
+          <button class="btn-sm" onclick="pbOpen()"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+
+        <div id="pbListView">
+          <div class="cards-grid" id="pbItems"></div>
+          <div class="section-title" style="font-size:15px;margin:20px 0 10px">সাম্প্রতিক প্রকাশ</div>
+          <div class="cards-grid" id="pbRuns"></div>
+        </div>
+
+        <div id="pbEditView" style="display:none">
+          <div class="pb-stack">
+            <div><button class="btn-sm" onclick="pbBack()">← ফিরে যান</button></div>
+            <div class="item-card"><div class="item-title" id="pbName"></div><div class="item-sub" id="pbInfo"></div></div>
+            <video id="pbVid" class="pb-vid" controls playsinline preload="metadata"></video>
+
+            <div class="item-card">
+              <div class="pb-lbl"><span>টাইটেল</span><span id="pbTc">0/100</span></div>
+              <div class="pb-chips" id="pbOpts"></div>
+              <input class="custom-input" id="pbTitle" maxlength="300" autocomplete="off">
+              <div class="pb-lbl" style="margin-top:10px"><span>ডেসক্রিপশন</span></div>
+              <textarea class="custom-input" id="pbDesc"></textarea>
+              <div class="pb-lbl" style="margin-top:10px"><span>ট্যাগ (কমা দিয়ে)</span></div>
+              <input class="custom-input" id="pbTags" autocomplete="off">
+              <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+                <button class="btn-sm btn-sm-primary" id="pbSave">লেখাগুলো সেভ</button><span class="item-sub" id="pbSaved"></span>
+              </div>
+            </div>
+
+            <div class="item-card">
+              <div class="pb-lbl"><span>থাম্বনেইল</span></div>
+              <div class="pb-thumbs" id="pbThumbs"></div>
+              <input type="file" id="pbUp" accept="image/*" style="display:none">
+            </div>
+
+            <div class="item-card">
+              <div class="pb-lbl"><span>কোথায় প্রকাশ</span></div>
+              <div class="pb-row">
+                <label><input type="checkbox" id="pbYt" checked> ইউটিউব</label>
+                <label><input type="checkbox" id="pbFb" checked> ফেসবুক</label>
+              </div>
+              <div class="pb-lbl"><span>কিভাবে</span></div>
+              <select class="custom-select" id="pbMode">
+                <option value="safe">সুরক্ষিত: ইউটিউবে Unlisted, ফেসবুকে লুকানো</option>
+                <option value="public">এখনই পাবলিক</option>
+                <option value="sched">নির্দিষ্ট সময়ে (শিডিউল)</option>
+              </select>
+              <div id="pbWhenWrap" style="display:none;margin-top:8px"><input class="custom-input" type="datetime-local" id="pbWhen"></div>
+              <button class="btn-cta btn-start" id="pbPub" style="width:100%;margin-top:14px">প্রকাশ করুন</button>
+              <div id="pbMsg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- PAGE 3: HISTORY -->
       <section class="page-view" id="pageHistory">
         <div class="subpage-bar">
@@ -520,6 +602,7 @@ color-scheme:light;
 <nav class="bottom-nav">
   <button class="bnav-btn active" id="bnavStudio" onclick="navigateTo('studio')"><svg class="icon"><use href="#i-play"/></svg><span>Studio</span></button>
   <button class="bnav-btn" id="bnavVideos" onclick="navigateTo('videos')"><svg class="icon"><use href="#i-video"/></svg><span>Videos</span></button>
+  <button class="bnav-btn" id="bnavPublish" onclick="navigateTo('publish')"><svg class="icon"><use href="#i-send"/></svg><span>Publish</span></button>
   <button class="bnav-btn" id="bnavMeta" onclick="navigateTo('meta')"><svg class="icon"><use href="#i-tag"/></svg><span>Metadata</span></button>
   <button class="bnav-btn" id="bnavHistory" onclick="navigateTo('history')"><svg class="icon"><use href="#i-history"/></svg><span>History</span></button>
 </nav>
@@ -606,24 +689,32 @@ function openSettingsModal(){
       <input class="custom-input" id="inpRepo" value="${escapeHtml(c.repo)}" style="margin-bottom:8px">
       <label class="field-label">Fine-grained Token (Contents + Actions Read/Write)</label>
       <input class="custom-input" id="inpToken" type="password" value="${escapeHtml(c.token)}" placeholder="github_pat_...">
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">নিরাপত্তা: টোকেন শুধু আপনার ফোনের ব্রাউজারেই সেভ থাকে।</div>`,
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">নিরাপত্তা: টোকেন শুধু আপনার ফোনের ব্রাউজারেই সেভ থাকে।</div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0 10px">
+      <label class="field-label">Publish Worker লিংক</label>
+      <input class="custom-input" id="inpPbUrl" value="${escapeHtml(pbCfg().url)}" style="margin-bottom:8px">
+      <label class="field-label">Publish পাসওয়ার্ড (ADMIN_PASSWORD)</label>
+      <input class="custom-input" id="inpPbPw" type="password" value="${escapeHtml(pbCfg().pw)}" autocomplete="off">`,
     confirmText:'Save & Connect',
     onConfirm:()=>{
       localStorage.setItem('bh_owner',$('inpOwner').value.trim());
       localStorage.setItem('bh_repo',$('inpRepo').value.trim());
       localStorage.setItem('bh_token',$('inpToken').value.trim());
+      localStorage.setItem('bh_pb_url',$('inpPbUrl').value.trim());
+      localStorage.setItem('bh_pb_pw',$('inpPbPw').value);
       closeModal();
       showToast('সেটিংস সেভ হয়েছে!','success');
       syncLive();
       if(currentPage==='videos') loadReleases();
       if(currentPage==='history') loadHistory();
+      if(currentPage==='publish') pbOpen();
     }
   });
 }
 
 function navigateTo(page){
   currentPage=page;
-  ['studio','videos','meta','history'].forEach(p=>{
+  ['studio','videos','publish','meta','history'].forEach(p=>{
     const el=$('page'+p.charAt(0).toUpperCase()+p.slice(1));
     if(el) el.classList.toggle('active',p===page);
     const bn=$('bnav'+p.charAt(0).toUpperCase()+p.slice(1));
@@ -635,6 +726,7 @@ function navigateTo(page){
   $('brandGem').style.display=page==='studio'?'':'none';
   if(page==='videos') loadReleases();
   if(page==='history') loadHistory();
+  if(page==='publish') pbOpen();
 }
 
 /* Bundle Upload */
@@ -1311,6 +1403,193 @@ window.addEventListener('pagehide',()=>document.querySelectorAll('#modalBody vid
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden && getCfg().token) syncLive(); });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadServerMeta(); });
 })();
+
+/* ===== Publish tab: R2 videos -> YouTube / Facebook (through the bhoot-control Worker) ===== */
+function pbCfg(){ return {url:(localStorage.getItem('bh_pb_url')||'https://bhoot-control.alaminarif770.workers.dev').replace(/\/+$/,''), pw:localStorage.getItem('bh_pb_pw')||''}; }
+let pbCur=null, pbThumb='none';
+
+async function pbApi(path,opt={}){
+  const c=pbCfg();
+  if(!c.pw) throw new Error('আগে ওপরের ⚙️ Settings-এ Publish পাসওয়ার্ড দিন।');
+  opt.headers=Object.assign({'Authorization':'Bearer '+c.pw},opt.headers||{});
+  let r;
+  try{ r=await fetch(c.url+path,opt); }catch(e){ throw new Error('Worker-এর সাথে যোগাযোগ হচ্ছে না। নেট বা Worker লিংক দেখুন।'); }
+  if(r.status===401) throw new Error('Publish পাসওয়ার্ড ভুল।');
+  if(!r.ok){ let t=''; try{ t=(await r.json()).error; }catch(_){} throw new Error(t||('ত্রুটি '+r.status)); }
+  return r.json();
+}
+async function pbSigned(key){ const j=await pbApi('/api/sign?key='+encodeURIComponent(key)); return pbCfg().url+j.url; }
+function pbSize(n){ return n>=1e9?(n/1e9).toFixed(2)+' GB':(n/1e6).toFixed(1)+' MB'; }
+function pbMsg(t,c){ const el=$('pbMsg'); el.innerHTML=''; if(!t) return; const d=document.createElement('div'); d.className='pb-msg '+c; d.textContent=t; el.appendChild(d); }
+
+function pbOpen(){ pbShow('list'); pbLoadList(); }
+function pbShow(v){ $('pbListView').style.display=v==='list'?'':'none'; $('pbEditView').style.display=v==='edit'?'':'none'; }
+function pbBack(){ const v=$('pbVid'); v.pause(); v.removeAttribute('src'); v.load(); pbOpen(); }
+
+async function pbLoadList(){
+  const box=$('pbItems');
+  box.innerHTML='<div class="empty-state"><div class="spinner"></div>লোড হচ্ছে...</div>';
+  try{
+    const j=await pbApi('/api/list');
+    box.innerHTML='';
+    if(!j.items.length){ box.innerHTML=`<div class="empty-state">${ico('video')}R2-তে এখনো কোনো ভিডিও নেই।<small>Full Video রেন্ডার শেষ হলে এখানে আসবে</small></div>`; }
+    j.items.forEach(it=>{
+      const d=document.createElement('div'); d.className='item-card pb-click';
+      d.innerHTML=`<div class="item-head"><div class="item-ico green">${ico('video','icon-lg')}</div>
+        <div class="item-main"><div class="item-title"></div><div class="item-sub"></div></div>
+        ${it.hasPublish?'<span class="st-badge st-ok">সম্পাদিত</span>':''}</div>`;
+      d.querySelector('.item-title').textContent=it.name;
+      d.querySelector('.item-sub').textContent=pbSize(it.size)+' • '+fmtDT(it.modified);
+      d.onclick=()=>pbEdit(it);
+      box.appendChild(d);
+    });
+  }catch(e){ box.innerHTML=''; const d=document.createElement('div'); d.className='empty-state'; d.textContent=e.message; box.appendChild(d); }
+  pbLoadRuns();
+}
+
+async function pbLoadRuns(){
+  const box=$('pbRuns');
+  try{
+    const j=await pbApi('/api/runs');
+    box.innerHTML='';
+    if(!j.runs.length){ box.innerHTML='<div class="empty-state">এখনো কিছু প্রকাশ হয়নি।</div>'; return; }
+    j.runs.forEach(r=>{
+      const d=document.createElement('div'); d.className='item-card';
+      const t=document.createElement('div'); t.className='item-sub'; t.textContent=fmtDT(r.created)+' • #'+r.number; d.appendChild(t);
+      const row=document.createElement('div'); row.className='stat-row';
+      (r.jobs.length?r.jobs:[{name:'…',status:r.status,conclusion:r.conclusion}]).forEach(x=>{
+        const done=x.status==='completed', ok=x.conclusion==='success';
+        const s=document.createElement('span');
+        s.className='st-badge '+(done?(ok?'st-ok':(x.conclusion==='skipped'?'st-warn':'st-fail')):'st-run');
+        s.textContent=x.name+': '+(done?(ok?'সফল':(x.conclusion==='skipped'?'বাদ':'ব্যর্থ')):'চলছে');
+        row.appendChild(s);
+      });
+      const a=document.createElement('a'); a.href=r.url; a.target='_blank'; a.rel='noopener'; a.className='btn-sm'; a.textContent='লগ';
+      row.appendChild(a); d.appendChild(row); box.appendChild(d);
+    });
+  }catch(e){ box.innerHTML=''; const d=document.createElement('div'); d.className='empty-state'; d.textContent=e.message; box.appendChild(d); }
+}
+
+function pbCount(){ const n=[...$('pbTitle').value].length; $('pbTc').textContent=n+'/100'+(n>100?' (ইউটিউব ১০০-তে কাটবে)':''); }
+
+function pbThumbs(){
+  const box=$('pbThumbs'); box.innerHTML='';
+  const opts=[];
+  if(pbCur.thumbA) opts.push({v:'A',k:pbCur.thumbA,l:'থাম্বনেইল A'});
+  if(pbCur.thumbB) opts.push({v:'B',k:pbCur.thumbB,l:'থাম্বনেইল B'});
+  if(pbCur.custom) opts.push({v:'custom',k:pbCur.custom,l:'আপনার দেওয়া'});
+  opts.push({v:'upload',k:null,l:'নিজের ছবি দিন'});
+  opts.push({v:'none',k:null,l:'কোনোটা না'});
+  opts.forEach(o=>{
+    const b=document.createElement('div'); b.className='pb-th'+(pbThumb===o.v?' on':'');
+    let pic;
+    if(o.k){ pic=document.createElement('img'); pic.className='pic'; pbSigned(o.k).then(u=>{ pic.src=u; }).catch(()=>{}); }
+    else{ pic=document.createElement('div'); pic.className='pic'; pic.textContent=o.v==='upload'?'＋':'∅'; }
+    const t=document.createElement('div'); t.textContent=o.l;
+    b.append(pic,t);
+    b.onclick=()=>{ if(o.v==='upload'){ $('pbUp').click(); return; } pbThumb=o.v; pbThumbs(); };
+    box.appendChild(b);
+  });
+}
+
+async function pbEdit(it){
+  pbCur=it; pbThumb=it.thumbA?'A':(it.custom?'custom':'none');
+  pbShow('edit'); pbMsg('',''); $('pbSaved').textContent='';
+  $('pbName').textContent=it.name; $('pbInfo').textContent=pbSize(it.size);
+  $('pbTitle').value=''; $('pbDesc').value=''; $('pbTags').value=''; $('pbOpts').innerHTML='';
+  const v=$('pbVid'); v.removeAttribute('src');
+  try{ v.src=await pbSigned(it.video); }catch(_){}
+  try{
+    const m=await pbApi('/api/meta?id='+encodeURIComponent(it.id));
+    $('pbTitle').value=m.title||''; $('pbDesc').value=m.description||'';
+    $('pbTags').value=Array.isArray(m.tags)?m.tags.join(', '):(m.tags||'');
+    (m.title_options||[]).forEach(o=>{
+      const t=typeof o==='string'?o:(o.title||''); if(!t) return;
+      const c=document.createElement('button'); c.className='pb-chip'; c.textContent=t;
+      c.onclick=()=>{ $('pbTitle').value=t; pbCount(); };
+      $('pbOpts').appendChild(c);
+    });
+  }catch(e){ $('pbSaved').textContent=e.message; }
+  pbCount(); pbThumbs();
+}
+
+function pbBody(){ return {title:$('pbTitle').value.trim(), description:$('pbDesc').value, tags:$('pbTags').value}; }
+
+$('pbTitle').addEventListener('input',pbCount);
+$('pbMode').addEventListener('change',()=>{ $('pbWhenWrap').style.display=$('pbMode').value==='sched'?'':'none'; });
+$('pbSave').onclick=async()=>{
+  $('pbSave').disabled=true;
+  try{
+    await pbApi('/api/meta?id='+encodeURIComponent(pbCur.id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(pbBody())});
+    $('pbSaved').textContent='সেভ হয়েছে ✓'; pbCur.hasPublish=true;
+  }catch(e){ $('pbSaved').textContent=e.message; }
+  $('pbSave').disabled=false;
+};
+
+function pbShrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{
+      const W=1280,H=720, c=document.createElement('canvas'); c.width=W; c.height=H;
+      const x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,W,H);
+      const s=Math.max(W/img.width,H/img.height), w=img.width*s, h=img.height*s;
+      x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+      let q=.9; const go=()=>c.toBlob(b=>{ if(!b) return rej(new Error('ছবি পড়া যায়নি')); if(b.size>1.8e6&&q>.4){ q-=.1; go(); } else res(b); },'image/jpeg',q); go();
+    };
+    img.onerror=()=>rej(new Error('ছবি খোলা যায়নি'));
+    img.src=URL.createObjectURL(file);
+  });
+}
+$('pbUp').onchange=async ev=>{
+  const f=ev.target.files[0]; ev.target.value=''; if(!f) return;
+  try{
+    const blob=await pbShrink(f);
+    const r=await pbApi('/api/thumb?id='+encodeURIComponent(pbCur.id),{method:'POST',headers:{'content-type':'image/jpeg'},body:blob});
+    pbCur.custom=r.key; pbThumb='custom'; pbThumbs();
+  }catch(e){ pbMsg(e.message,'e'); }
+};
+
+function pbIso(v){
+  const d=new Date(v); if(isNaN(d)) return null;
+  const off=-d.getTimezoneOffset(), sg=off>=0?'+':'-', a=Math.abs(off), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':00'+sg+p(Math.floor(a/60))+':'+p(a%60);
+}
+
+$('pbPub').onclick=()=>{
+  pbMsg('','');
+  const yt=$('pbYt').checked, fb=$('pbFb').checked;
+  if(!yt&&!fb) return pbMsg('অন্তত একটা জায়গা বাছুন','e');
+  const b=pbBody(); if(!b.title) return pbMsg('টাইটেল লিখুন','e');
+  const mode=$('pbMode').value; let at='';
+  if(mode==='sched'){
+    at=pbIso($('pbWhen').value)||'';
+    if(!at) return pbMsg('সময় বাছুন','e');
+    if(new Date($('pbWhen').value)-Date.now()<15*60e3) return pbMsg('সময় অন্তত ১৫ মিনিট পরের হতে হবে','e');
+  }
+  const where=[yt?'ইউটিউব':'',fb?'ফেসবুক':''].filter(Boolean).join(' + ');
+  const how=mode==='safe'?'সুরক্ষিত (ইউটিউবে Unlisted, ফেসবুকে লুকানো)':mode==='public'?'এখনই পাবলিক':'শিডিউল: '+$('pbWhen').value;
+  openModal({
+    title:'প্রকাশ করবেন?',
+    bodyHtml:`<div class="meta-box"><div class="meta-row"><span>টাইটেল:</span><strong>${escapeHtml(b.title)}</strong></div>
+      <div class="meta-row"><span>কোথায়:</span><strong>${escapeHtml(where)}</strong></div>
+      <div class="meta-row"><span>কিভাবে:</span><strong>${escapeHtml(how)}</strong></div></div>`,
+    confirmText:'প্রকাশ করুন',
+    onConfirm:async()=>{
+      closeModal(); $('pbPub').disabled=true;
+      try{
+        await pbApi('/api/publish',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+          id:pbCur.id, video:pbCur.video, ...b,
+          targets:yt&&fb?'both':yt?'youtube':'facebook', mode, publish_at:at,
+          thumb:pbThumb==='A'?pbCur.thumbA:pbThumb==='B'?pbCur.thumbB:pbThumb==='custom'?pbCur.custom:''
+        })});
+        pbMsg('কাজ শুরু হয়েছে ✓ (ফিরে গিয়ে অবস্থা দেখুন)','o');
+        setTimeout(pbLoadRuns,1800);
+      }catch(e){ pbMsg(e.message,'e'); }
+      $('pbPub').disabled=false;
+    }
+  });
+};
+setInterval(()=>{ if(currentPage==='publish' && $('pbListView').style.display!=='none') pbLoadRuns(); },20000);
 </script>
 </body>
 </html>

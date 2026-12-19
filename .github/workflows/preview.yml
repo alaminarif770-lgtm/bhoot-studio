@@ -520,6 +520,33 @@ jobs:
           echo "QA_RC=$QA_RC" >> "$GITHUB_ENV"
           echo "QS_RC=$QS_RC" >> "$GITHUB_ENV"
 
+      - name: Send finished files to R2 (private storage for the Publish tab)
+        continue-on-error: true      # never blocks the render; the GitHub release below still works
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${AWS_ACCESS_KEY_ID}" ] || [ -z "${AWS_SECRET_ACCESS_KEY}" ] || [ -z "${R2_ACCOUNT_ID}" ] || [ -z "${R2_BUCKET}" ]; then
+            echo "R2 secrets are not set in this repo - skipping the R2 upload."; exit 0
+          fi
+          EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
+          DIR="${SLUG}-v${{ github.run_number }}"
+          # video first (largest), then thumbnails and meta; each upload is size-checked
+          for f in final.mp4 thumbA.jpg thumbB.jpg meta.json; do
+            [ -f "out/$f" ] || continue
+            aws s3 cp "out/$f" "s3://${R2_BUCKET}/${DIR}/${f}" --endpoint-url "$EP" --no-progress
+            WANT=$(stat -c %s "out/$f")
+            GOT=$(aws s3api head-object --bucket "$R2_BUCKET" --key "${DIR}/${f}" --endpoint-url "$EP" --query ContentLength --output text)
+            [ "$WANT" = "$GOT" ] || { echo "SIZE MISMATCH for $f ($WANT vs $GOT)"; exit 1; }
+            echo "uploaded ${DIR}/${f} ($WANT bytes)"
+          done
+          echo "### R2: ${DIR}" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Publish Direct Download Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
