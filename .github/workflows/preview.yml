@@ -534,6 +534,15 @@ jobs:
           if [ "${QA_RC:-0}" != "0" ] || [ "${QS_RC:-0}" != "0" ]; then
             NOTE="⚠️ QA PROBLEM DETECTED - check qa_log.txt"
           fi
+          # keep the metadata inside the release notes too, so the web app can read it without downloading meta.json
+          META_B64=$(python3 -c "
+          import json,base64
+          m=json.load(open('out/meta.json'))
+          sub={k:m.get(k) for k in ('slug','title','title_options','description','tags')}
+          print(base64.b64encode(json.dumps(sub,ensure_ascii=False).encode()).decode())")
+          NOTE="$NOTE
+
+          <!--BHOOT_META:${META_B64}-->"
           if gh release view "$TAG" >/dev/null 2>&1; then     # a re-run: replace the files of the same release
             gh release upload "$TAG" $FILES --clobber
             gh release edit "$TAG" --notes "$NOTE"

@@ -365,7 +365,7 @@ color-scheme:light;
   <div style="flex:1;min-width:0;">
     <header class="top-header">
       <div class="brand-left">
-        <button class="btn-back-top" id="btnTopBack" onclick="navigateTo('studio')">◀ Back</button>
+        <button class="btn-back-top" id="btnTopBack" onclick="goBack()">◀ Back</button>
         <span class="brand-gem" id="brandGem"><svg viewBox="0 0 32 32"><path d="M7 4.5v23a1.5 1.5 0 0 0 2.3 1.3l19-11.5a1.5 1.5 0 0 0 0-2.6L9.3 3.2A1.5 1.5 0 0 0 7 4.5z" fill="#F0364F"/><path d="M14 11.5v9l7.5-4.5z" fill="#fff"/></svg></span>
         <div class="brand-title">BHOOT ENGINE <span class="badge-tag">PRO</span></div>
       </div>
@@ -476,12 +476,24 @@ color-scheme:light;
         <div class="subpage-bar">
           <div class="subpage-left">
             <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-tag"/></svg></div>
-              <div><div class="section-title">YouTube Metadata</div><div class="section-sub">টাইটেল, ডেসক্রিপশন ও ট্যাগ কপি করুন</div></div></div>
+              <div><div class="section-title">YouTube Metadata <span class="count-badge" id="metaBadge"></span></div><div class="section-sub">সব ভিডিওর টাইটেল, ডেসক্রিপশন ও ট্যাগ — ভিডিও ডিলিট না করা পর্যন্ত থাকবে</div></div></div>
           </div>
           <span class="badge-tag" id="metaSlugTag" style="display:none"></span>
         </div>
         <div class="empty-state" id="metaEmpty"><svg class="icon"><use href="#i-tag"/></svg>এখনো কোনো মেটাডেটা নেই।<small>meta.json সহ episode.zip সিলেক্ট বা আপলোড করলে এখানে দেখা যাবে</small></div>
-        <div class="panel" id="metaCard" style="display:none"><div id="metaContent"></div></div>
+        <div class="panel" id="metaCard" style="display:none"><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px">CURRENT episode.zip</div><div id="metaContent"></div></div>
+        <div class="cards-grid" id="metaList" style="margin-top:12px"></div>
+      </section>
+
+      <!-- PAGE: SINGLE VIDEO METADATA (full screen) -->
+      <section class="page-view" id="pageMetaview">
+        <div class="subpage-bar">
+          <div class="subpage-left">
+            <div class="page-hero"><div class="ph-ico"><svg class="icon icon-lg"><use href="#i-tag"/></svg></div>
+              <div><div class="section-title" id="mvTitle">Metadata</div><div class="section-sub" id="mvSub"></div></div></div>
+          </div>
+        </div>
+        <div class="panel" id="mvBody"></div>
       </section>
 
       <!-- PAGE 2: VIDEOS -->
@@ -539,7 +551,7 @@ color-scheme:light;
 <script>
 const $=id=>document.getElementById(id);
 const picked={zip:null,audio:null,srt:null,json:null,font:null};
-let currentPage='studio', allRuns=[], historyFilter='all', consoleFilter='all';
+let currentPage='studio', allRuns=[], allReleases=[], historyFilter='all', consoleFilter='all';
 let activeRunId=null, lastSnapshot='', logs=[], clearedCount=0, pollTimer=null;
 let consoleFontSize=parseFloat(localStorage.getItem('consoleFontSize')||'11.5');
 document.documentElement.style.setProperty('--console-size',consoleFontSize+'px');
@@ -621,21 +633,30 @@ function openSettingsModal(){
   });
 }
 
-function navigateTo(page){
+let prevPage='studio';
+function navigateTo(page,fromPop){
+  if(page==='metaview' && currentPage!=='metaview') prevPage=currentPage;
   currentPage=page;
-  ['studio','videos','meta','history'].forEach(p=>{
-    const el=$('page'+p.charAt(0).toUpperCase()+p.slice(1));
+  const hl=page==='metaview'?prevPage:page;   /* single-video metadata keeps its origin tab highlighted */
+  ['studio','videos','meta','history','metaview'].forEach(p=>{
+    const cap=p.charAt(0).toUpperCase()+p.slice(1);
+    const el=$('page'+cap);
     if(el) el.classList.toggle('active',p===page);
-    const bn=$('bnav'+p.charAt(0).toUpperCase()+p.slice(1));
-    if(bn) bn.classList.toggle('active',p===page);
-    const dn=$('dnav'+p.charAt(0).toUpperCase()+p.slice(1));
-    if(dn) dn.classList.toggle('active',p===page);
+    const bn=$('bnav'+cap); if(bn) bn.classList.toggle('active',p===hl);
+    const dn=$('dnav'+cap); if(dn) dn.classList.toggle('active',p===hl);
   });
   $('btnTopBack').classList.toggle('show',page!=='studio');
   $('brandGem').style.display=page==='studio'?'':'none';
+  window.scrollTo(0,0);
   if(page==='videos') loadReleases();
   if(page==='history') loadHistory();
+  if(page==='meta') loadMetaList();
 }
+function goBack(){
+  if(currentPage==='metaview'){ if(history.state&&history.state.mv) history.back(); else navigateTo(prevPage); }
+  else navigateTo('studio');
+}
+window.addEventListener('popstate',()=>{ if(currentPage==='metaview') navigateTo(prevPage,true); });
 
 /* Bundle Upload */
 function triggerBundlePicker(){ $('bundleFileInput').value=''; $('bundleFileInput').click(); }
@@ -1168,9 +1189,9 @@ async function loadReleases(){
         btns.appendChild(b);
       });
       const metaAsset=(rel.assets||[]).find(a=>a.name==='meta.json');
-      if(metaAsset){
+      if(metaAsset || metaFromBody(rel.body)){
         const mb=document.createElement('button'); mb.className='btn-sm btn-sm-primary'; mb.innerHTML=ico('tag')+'Metadata';
-        mb.onclick=()=>showReleaseMeta(rel.name||rel.tag_name,metaAsset);
+        mb.onclick=()=>openMetaView(rel);
         btns.appendChild(mb);
       }
       const delRel=document.createElement('button'); delRel.className='btn-sm btn-sm-danger btn-icon'; delRel.title='Delete Release'; delRel.innerHTML=ico('trash');
@@ -1214,16 +1235,63 @@ function viewImageModal(name,url,assetId){
     onConfirm:()=>{ const a=document.createElement('a'); a.href=url; a.download=name; a.click(); }
   });
 }
-async function showReleaseMeta(title,asset){
-  openModal({title:`Metadata — ${title}`,bodyHtml:'<div class="empty-state"><div class="spinner"></div>Loading metadata...</div>',hideCancel:true,confirmText:'Close',onConfirm:closeModal});
+/* Per-video metadata. Read order: release notes (hidden block) -> meta/<tag>.json in this site -> release asset */
+const metaCache={};
+function metaFromBody(body){
+  const m=/<!--BHOOT_META:([A-Za-z0-9+\/=]+)-->/.exec(body||'');
+  if(!m) return null;
+  try{ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))); }catch(_){ return null; }
+}
+async function getReleaseMeta(rel){
+  const key=rel.tag_name;
+  if(metaCache[key]) return metaCache[key];
+  let m=metaFromBody(rel.body);
+  if(!m){
+    try{ const r=await fetch('meta/'+encodeURIComponent(key)+'.json',{cache:'no-store'}); if(r.ok) m=await r.json(); }catch(_){}
+  }
+  if(!m){
+    const a=(rel.assets||[]).find(x=>x.name==='meta.json');
+    if(a){
+      try{ const {base}=mustCfg(); m=await gh(`${base}/releases/assets/${a.id}`,{headers:{'Accept':'application/octet-stream'}}); }
+      catch(_){ try{ const r=await fetch(a.browser_download_url); if(r.ok) m=await r.json(); }catch(__){} }
+    }
+  }
+  if(m) metaCache[key]=m;
+  return m;
+}
+async function openMetaView(rel){
+  const title=rel.name||rel.tag_name;
+  $('mvTitle').innerText=title; $('mvSub').innerText=fmtDT(rel.published_at);
+  $('mvBody').innerHTML='<div class="empty-state"><div class="spinner"></div>Loading metadata...</div>';
+  if(currentPage!=='metaview'){ history.pushState({mv:1},''); }
+  navigateTo('metaview');
+  const m=await getReleaseMeta(rel);
+  if(currentPage!=='metaview' || $('mvTitle').innerText!==title) return;
+  const h=m?buildMetaHtml(m):'';
+  $('mvBody').innerHTML=h||'<div class="empty-state">এই ভিডিওর মেটাডেটা পাওয়া যায়নি।</div>';
+}
+async function loadMetaList(){
+  const el=$('metaList');
   try{
     const {base}=mustCfg();
-    let m;
-    try{ m=await gh(`${base}/releases/assets/${asset.id}`,{headers:{'Accept':'application/octet-stream'}}); }
-    catch(_){ const r=await fetch(asset.browser_download_url); if(!r.ok) throw new Error('Metadata লোড হয়নি'); m=await r.json(); }
-    const h=buildMetaHtml(m);
-    $('modalBody').innerHTML=h||'<div class="empty-state">এই ভিডিওর কোনো মেটাডেটা নেই।</div>';
-  }catch(e){ $('modalBody').innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
+    if(!el.children.length) el.innerHTML='<div class="empty-state"><div class="spinner"></div>Loading...</div>';
+    const rels=await gh(`${base}/releases?per_page=30`);
+    allReleases=rels;
+    $('metaBadge').innerText=rels.length?String(rels.length):'';
+    if(!rels.length){ el.innerHTML=`<div class="empty-state">${ico('tag')}এখনো কোনো ভিডিও নেই।<small>ভিডিও রেন্ডার হলে এখানে তার মেটাডেটা জমা হবে</small></div>`; }
+    else{
+      el.innerHTML='';
+      rels.forEach(rel=>{
+        const card=document.createElement('div'); card.className='item-card'; card.style.cursor='pointer';
+        card.innerHTML=`<div class="item-head"><div class="item-ico green">${ico('tag','icon-lg')}</div>
+          <div class="item-main"><div class="item-title">${escapeHtml(rel.name||rel.tag_name)}</div><div class="item-sub">${fmtDT(rel.published_at)}</div></div>
+          <span class="st-badge st-ok">Open</span></div>`;
+        card.onclick=()=>openMetaView(rel);
+        el.appendChild(card);
+      });
+    }
+    $('metaEmpty').style.display=(rels.length||$('metaCard').style.display==='block')?'none':'';
+  }catch(e){ el.innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
 }
 function confirmDeleteRelease(relId,tag,name){
   openModal({
