@@ -710,12 +710,7 @@ async function inspectZip(file){
   return {meta,hasSrt};
 }
 
-function renderMeta(m){
-  if(!m) return;
-  $('metaCard').style.display='block';
-  $('metaEmpty').style.display='none';
-  $('metaSlugTag').style.display='';
-  $('metaSlugTag').textContent=m.slug||'episode';
+function buildMetaHtml(m){
   let h='';
   if(m.title_options?.length){
     h+='<div style="font-size:11px;font-weight:700;color:var(--muted)">TITLES:</div>';
@@ -723,7 +718,15 @@ function renderMeta(m){
   }
   if(m.description){ h+='<div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:8px">DESCRIPTION:</div>'+cpRow(m.description); }
   if(m.tags?.length){ h+='<div style="font-size:11px;font-weight:700;color:var(--muted);margin-top:8px">TAGS:</div>'+cpRow(m.tags.join(', ')); }
-  $('metaContent').innerHTML=h;
+  return h;
+}
+function renderMeta(m){
+  if(!m) return;
+  $('metaCard').style.display='block';
+  $('metaEmpty').style.display='none';
+  $('metaSlugTag').style.display='';
+  $('metaSlugTag').textContent=m.slug||'episode';
+  $('metaContent').innerHTML=buildMetaHtml(m);
 }
 function cpRow(text){
   const attr=encodeURIComponent(text).replace(/'/g,'%27');
@@ -1164,6 +1167,12 @@ async function loadReleases(){
         b.onclick=()=>video?watchAsset(a.name,a.browser_download_url,a.id):viewImageModal(a.name,a.browser_download_url,a.id);
         btns.appendChild(b);
       });
+      const metaAsset=(rel.assets||[]).find(a=>a.name==='meta.json');
+      if(metaAsset){
+        const mb=document.createElement('button'); mb.className='btn-sm btn-sm-primary'; mb.innerHTML=ico('tag')+'Metadata';
+        mb.onclick=()=>showReleaseMeta(rel.name||rel.tag_name,metaAsset);
+        btns.appendChild(mb);
+      }
       const delRel=document.createElement('button'); delRel.className='btn-sm btn-sm-danger btn-icon'; delRel.title='Delete Release'; delRel.innerHTML=ico('trash');
       delRel.onclick=()=>confirmDeleteRelease(rel.id,rel.tag_name,rel.name);
       btns.appendChild(delRel);
@@ -1204,6 +1213,17 @@ function viewImageModal(name,url,assetId){
     confirmText:'Download',
     onConfirm:()=>{ const a=document.createElement('a'); a.href=url; a.download=name; a.click(); }
   });
+}
+async function showReleaseMeta(title,asset){
+  openModal({title:`Metadata — ${title}`,bodyHtml:'<div class="empty-state"><div class="spinner"></div>Loading metadata...</div>',hideCancel:true,confirmText:'Close',onConfirm:closeModal});
+  try{
+    const {base}=mustCfg();
+    let m;
+    try{ m=await gh(`${base}/releases/assets/${asset.id}`,{headers:{'Accept':'application/octet-stream'}}); }
+    catch(_){ const r=await fetch(asset.browser_download_url); if(!r.ok) throw new Error('Metadata লোড হয়নি'); m=await r.json(); }
+    const h=buildMetaHtml(m);
+    $('modalBody').innerHTML=h||'<div class="empty-state">এই ভিডিওর কোনো মেটাডেটা নেই।</div>';
+  }catch(e){ $('modalBody').innerHTML=`<div class="empty-state">${escapeHtml(e.message)}</div>`; }
 }
 function confirmDeleteRelease(relId,tag,name){
   openModal({
