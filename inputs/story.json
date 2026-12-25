@@ -1,194 +1,113 @@
 {
- "title": "ছমছমপুর",
+ "title": "ছমছমপুরে স্বাগতম",
  "speakers": {
-  "narrator": "none"
+  "Speaker 1": "Charon",
+  "Speaker 2": "Sulafat",
+  "Speaker 3": "Leda",
+  "Speaker 4": "Algenib",
+  "Speaker 5": "Puck",
+  "Speaker 6": "Enceladus"
+ },
+ "styles": {
+  "মূল": "Read in Bengali as a young man quietly recalling a chilling true memory late at night. Low, calm, slow, suspenseful.",
+  "মন্টু": "Read in Bengali as a warm, friendly young village boy showing his home to a new friend. Lively, smiling, clear, medium pace.",
+  "ফিসফিস": "Whispering in Bengali, nervous and close to the ear, soft breathy voice, slow, afraid of being heard.",
+  "আম্মু": "A caring Bengali village mother calling from the yard, warm but strict, slightly worried at the end.",
+  "টুনি": "A playful five year old Bengali girl, small high voice, cheerful, innocent and a little mischievous.",
+  "দাদু": "A gravelly old Bengali grandfather under a banyan tree, slow, amused at first, then very serious.",
+  "রাকিব": "An energetic ten year old Bengali boy shouting happily across a football field, fast and breathless.",
+  "ছায়া": "A cold breathy ghost whisper in Bengali, very slow, sad and hurt, almost no voice."
  },
  "blocks": [
   {
-   "id": 1,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "ছমছমপুর"
+   "id": "ব্লক ০১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "রাত দুইটা। <short pause> কেউ আমার লেপটা ধরে টানছে। <short pause> অথচ ঘরে আমি একা। <short pause> ভয় পেয়ো না। আমাদের গ্রামে এমন প্রায়ই হয়।"
   },
   {
-   "id": 2,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "আমাদের বাড়ি"
+   "id": "ব্লক ০২",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "আমি মন্টু। আর এটা আমাদের গ্রাম, ছমছমপুর! আমরা এখন এখানে নতুন বাড়িতে থাকি। এসো, তোমাকে সবকিছু ঘুরিয়ে দেখাই। <short pause> তবে একটা কথা। <short pause> ঘোরার সময় চোখ খোলা রেখো। একজন আমাদের পিছু পিছু আসবে। তাকে কিন্তু আমরা ডাকিনি। <short pause> এই যে আমাদের বাড়ি। টিনের চাল, উঠানে কল, পাশে খড়ের গাদা। আর ওই যে, আমার আম্মু।"
   },
   {
-   "id": 3,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "টিউবওয়েল"
+   "id": "ব্লক ০৩",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "মন্টু! সন্ধ্যার আগে ফিরবি কিন্তু। <short pause> আর শোন, বাঁশবাগানের দিকে ভুলেও যাবি না।"
   },
   {
-   "id": 4,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "সকালের কাজ"
+   "id": "ব্লক ০৪",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "এ আমার ছোট বোন, টুনি।"
   },
   {
-   "id": 5,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "রান্নাঘর"
+   "id": "ব্লক ০৫",
+   "speaker": "Speaker 3",
+   "style": "টুনি",
+   "text": "ভাইয়া, রাতে আমাদের জানালায় কে দাঁড়িয়ে থাকে, সেটাও বলে দিই? <giggle>"
   },
   {
-   "id": 6,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "গ্রামের রাস্তা"
+   "id": "ব্লক ০৬",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "চুপ কর, টুনি! ওটা পরে। <short pause> আব্বু, দাদু, দাদি, সবাই মিলে আমরা একসাথেই থাকি, একসাথেই খাই। <short pause> আর ও হলো ভুলু। আমাদের কুকুর। <short pause> তবে মানুষ যা দেখতে পায় না, ভুলু সেটাও দেখতে পায়। <short pause> এটা গ্রামের মোড়। এই বটগাছের নিচে বসে দাদুরা সারাদিন ভূতের গল্প করে।"
   },
   {
-   "id": 7,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "স্কুল"
+   "id": "ব্লক ০৭",
+   "speaker": "Speaker 4",
+   "style": "দাদু",
+   "text": "গল্প না রে, দাদুভাই। সব সত্যি। <short pause> রাত বারোটার পরে এই গাছের নিচে আমি নিজেও বসি না।"
   },
   {
-   "id": 8,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "ক্লাসরুম"
+   "id": "ব্লক ০৮",
+   "speaker": "Speaker 5",
+   "style": "রাকিব",
+   "text": "মন্টু! এদিকে বল দে! তাড়াতাড়ি, সন্ধ্যা হয়ে যাচ্ছে!"
   },
   {
-   "id": 9,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "মুদি দোকান"
+   "id": "ব্লক ০৯",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "ও আমার বন্ধু রাকিব। এই মাঠে আমরা রোজ খেলি। কিন্তু অন্ধকার নামলে, বল হারালেও কেউ আর আনতে যায় না। <short pause> ওটা আমাদের স্কুল। ওদিকে বাজার, চায়ের দোকান, নদীর ঘাট, আর রেলস্টেশন। নদীর ওপারে আমার নানুবাড়ি আর মামাবাড়ি। <short pause> শীতের রাতে আমরা উঠানে আগুন পোহাই। চারপাশে এত কুয়াশা, পাশে কে বসে আছে, সেটাও চেনা যায় না। আর বর্ষায় টিনের চালে সারারাত বৃষ্টি পড়ে।"
   },
   {
-   "id": 10,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "চায়ের দোকান"
+   "id": "ব্লক ১০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দিনের বেলা ছমছমপুর এমনই সুন্দর। <long pause> কিন্তু সূর্য ডুবলেই, গ্রামটা বদলে যায়।"
   },
   {
-   "id": 11,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "বাজার"
+   "id": "ব্লক ১১",
+   "speaker": "Speaker 1",
+   "style": "ফিসফিস",
+   "text": "এটা সেই বাঁশবাগান। এখানে বাতাস থাকে না, <short pause> তবু বাঁশ নড়ে। <short pause> এটা পুরনো কুয়া। বালতি নামালে মনে হয়, নিচ থেকে কেউ দড়িটা ধরে আছে। <short pause> আর এটা জমিদারবাড়ি। পঞ্চাশ বছর ধরে তালা দেওয়া। <short pause> তবু দোতলায় রোজ রাতে একটা আলো জ্বলে। <short pause> ভুলু, কী হলো? <short pause> ওদিকে তাকিয়ে গরগর করছিস কেন? ওখানে তো কেউ নেই!"
   },
   {
-   "id": 12,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "বাসস্ট্যান্ড"
+   "id": "ব্লক ১২",
+   "speaker": "Speaker 6",
+   "style": "ছায়া",
+   "text": "মন্টু… <short pause> সবাইকে দেখালে। <long pause> আমাকে দেখালে না?"
   },
   {
-   "id": 13,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "রেলস্টেশন"
+   "id": "ব্লক ১৩",
+   "speaker": "Speaker 1",
+   "style": "ফিসফিস",
+   "text": "<gasp> বলেছিলাম না, একজন আমাদের পিছু পিছু আসবে?"
   },
   {
-   "id": 14,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "নদীর ঘাট"
+   "id": "ব্লক ১৪",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "সে এই ভিডিওতে মোট পাঁচবার এসেছে। তুমি কয়বার ধরতে পেরেছ? কমেন্টে লিখে জানাও। <short pause> ছমছমপুরের প্রতিটা জায়গার একটা করে গল্প আছে। সব গল্প তোমাকে শোনাব। তাই সাবস্ক্রাইব করে আমাদের সাথেই থেকো।"
   },
   {
-   "id": 15,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "বাঁশের সাঁকো"
-  },
-  {
-   "id": 16,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "পুকুরপাড়"
-  },
-  {
-   "id": 17,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "নানু বাড়ি"
-  },
-  {
-   "id": 18,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "নানির ঘর"
-  },
-  {
-   "id": 19,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "মামা বাড়ি"
-  },
-  {
-   "id": 20,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "পাশের বাড়ি"
-  },
-  {
-   "id": 21,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "আমবাগান"
-  },
-  {
-   "id": 22,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "খেলার মাঠ"
-  },
-  {
-   "id": 23,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "লঞ্চঘাট"
-  },
-  {
-   "id": 24,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "বৃষ্টি"
-  },
-  {
-   "id": 25,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "মেলার মাঠ"
-  },
-  {
-   "id": 26,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "বাঁশবাগান"
-  },
-  {
-   "id": 27,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "জমিদার বাড়ি"
-  },
-  {
-   "id": 28,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "পুরনো কুয়া"
-  },
-  {
-   "id": 29,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "হাঁড়ির ভূত"
-  },
-  {
-   "id": 30,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "কলসির ভূত"
-  },
-  {
-   "id": 31,
-   "speaker": "narrator",
-   "style": "calm",
-   "text": "দৌড়"
+   "id": "ব্লক ১৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ছমছমপুরে আবার দেখা হবে। <short pause> যদি সাহস থাকে!"
   }
  ]
 }
