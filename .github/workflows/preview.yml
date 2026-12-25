@@ -520,7 +520,8 @@ jobs:
             wait $PS
             for i in 0 1 2 3; do
               grep -q '^RESULT' /tmp/qa$i/log.txt || { echo "PROBLEM: the check of the joins, part $i, did not finish" | tee -a "$OUT"/qa_log.txt; QA_RC=1; }
-              if grep -h '^PROBLEM' /tmp/qa$i/log.txt | grep -v 'unexpected size' | tee -a "$OUT"/qa_log.txt | grep -q .; then QA_RC=1; fi
+              BAD=$(grep -h '^PROBLEM' /tmp/qa$i/log.txt | grep -v 'unexpected size')
+              if [ -n "$BAD" ]; then echo "$BAD" | tee -a "$OUT"/qa_log.txt; QA_RC=1; fi
             done
           else
             python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video --windows "$WIN" $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
