@@ -506,21 +506,26 @@ jobs:
           print(f\"--expect-black={eb} --flashes={','.join(map(str, m.get('flashes', [])))} --cuts={','.join(map(str, m.get('cuts', [])))}\")")
           WIN=$(python3 -c "import scenes; print(','.join(str(float(s[1])) for s in scenes.SCENES[1:]))")
           set +e
-          # the joins are shared out over 4 processes (one alone needed 5.5 min for a 21-min video); thumbnails are drawn at the same time
-          part() { python3 -c "import sys; print(','.join(sys.argv[1].split(',')[int(sys.argv[2])::4]))" "$WIN" "$1"; }
+          # The joins are looked at in a small copy (320 px, every frame a key frame), made in one pass; the finished video itself gets the
+          # stream, length and sound checks. Same limits as before, but 1300 seeks into a 2 GB file took 6 minutes. No small copy = the old way.
           python3 thumbnail.py > /tmp/thumb.log 2>&1 & TH=$!
-          for i in 1 2 3; do
-            mkdir -p /tmp/qa$i
-            ( cd /tmp/qa$i; python3 "$ROOT"/scripts/qa_check.py "$W"/video.mp4 --no-audio --skip-video --windows "$(part $i)" $QA > log.txt 2>&1; echo $? > rc ) &
-          done
-          python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video --windows "$(part 0)" $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+          if ffmpeg -v error -y -i video.mp4 -an -vf scale=320:-2:flags=area -c:v libx264 -preset ultrafast -crf 8 -g 1 -pix_fmt yuv420p /tmp/small.mp4; then
+            part() { python3 -c "import sys; print(','.join(sys.argv[1].split(',')[int(sys.argv[2])::4]))" "$WIN" "$1"; }
+            PS=""
+            for i in 0 1 2 3; do
+              mkdir -p /tmp/qa$i
+              ( cd /tmp/qa$i; python3 "$ROOT"/scripts/qa_check.py /tmp/small.mp4 --no-audio --skip-video --windows "$(part $i)" $QA > log.txt 2>&1; true ) & PS="$PS $!"
+            done
+            python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+            wait $PS
+            for i in 0 1 2 3; do
+              grep -q '^RESULT' /tmp/qa$i/log.txt || { echo "PROBLEM: the check of the joins, part $i, did not finish" | tee -a "$OUT"/qa_log.txt; QA_RC=1; }
+              if grep -h '^PROBLEM' /tmp/qa$i/log.txt | grep -v 'unexpected size' | tee -a "$OUT"/qa_log.txt | grep -q .; then QA_RC=1; fi
+            done
+          else
+            python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video --windows "$WIN" $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+          fi
           wait $TH; TH_RC=$?; cat /tmp/thumb.log
-          wait
-          for i in 1 2 3; do
-            if [ "$(cat /tmp/qa$i/rc 2>/dev/null || echo 1)" != "0" ]; then
-              echo "--- joins, part $i ---" | tee -a "$OUT"/qa_log.txt; grep -v '^video ' /tmp/qa$i/log.txt | tee -a "$OUT"/qa_log.txt; QA_RC=1
-            fi
-          done
           if ls qa_seg_*.txt >/dev/null 2>&1 && grep -h '^PROBLEM' qa_seg_*.txt > /tmp/segqa.txt; then
             echo "--- per-segment checks (render engines) ---" | tee -a "$OUT"/qa_log.txt
             tee -a "$OUT"/qa_log.txt < /tmp/segqa.txt
