@@ -182,7 +182,11 @@ jobs:
 
           CHUNKS=$(python3 - <<'PY'
           import json, scenes
-          sc = [(s[0], max(0.5, float(s[2]) - float(s[1])) + (0.5 if len(s) > 3 and s[3] == 'dis' else 0.0))
+          # cost.json (in episode.zip, optional): measured drawing seconds per frame of each scene -> the engines get equal WORK, not equal length
+          try: cost = json.load(open('cost.json'))
+          except Exception: cost = {}
+          mid = sorted(cost.values())[len(cost) // 2] if cost else 1.0
+          sc = [(s[0], (max(0.5, float(s[2]) - float(s[1])) + (0.5 if len(s) > 3 and s[3] == 'dis' else 0.0)) * ((cost.get(s[0], mid) + 0.05) if cost else 1.0))
                 for s in scenes.SCENES]
           nj = min(20, len(sc))
           buckets = [{"id": i, "dur": 0.0, "scenes": []} for i in range(nj)]
@@ -502,7 +506,21 @@ jobs:
           print(f\"--expect-black={eb} --flashes={','.join(map(str, m.get('flashes', [])))} --cuts={','.join(map(str, m.get('cuts', [])))}\")")
           WIN=$(python3 -c "import scenes; print(','.join(str(float(s[1])) for s in scenes.SCENES[1:]))")
           set +e
-          python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video --windows "$WIN" $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+          # the joins are shared out over 4 processes (one alone needed 5.5 min for a 21-min video); thumbnails are drawn at the same time
+          part() { python3 -c "import sys; print(','.join(sys.argv[1].split(',')[int(sys.argv[2])::4]))" "$WIN" "$1"; }
+          python3 thumbnail.py > /tmp/thumb.log 2>&1 & TH=$!
+          for i in 1 2 3; do
+            mkdir -p /tmp/qa$i
+            ( cd /tmp/qa$i; python3 "$ROOT"/scripts/qa_check.py "$W"/video.mp4 --no-audio --skip-video --windows "$(part $i)" $QA > log.txt 2>&1; echo $? > rc ) &
+          done
+          python3 "$ROOT"/scripts/qa_check.py "$OUT"/final.mp4 --skip-video --windows "$(part 0)" $QA 2>&1 | tee "$OUT"/qa_log.txt; QA_RC=${PIPESTATUS[0]}
+          wait $TH; TH_RC=$?; cat /tmp/thumb.log
+          wait
+          for i in 1 2 3; do
+            if [ "$(cat /tmp/qa$i/rc 2>/dev/null || echo 1)" != "0" ]; then
+              echo "--- joins, part $i ---" | tee -a "$OUT"/qa_log.txt; grep -v '^video ' /tmp/qa$i/log.txt | tee -a "$OUT"/qa_log.txt; QA_RC=1
+            fi
+          done
           if ls qa_seg_*.txt >/dev/null 2>&1 && grep -h '^PROBLEM' qa_seg_*.txt > /tmp/segqa.txt; then
             echo "--- per-segment checks (render engines) ---" | tee -a "$OUT"/qa_log.txt
             tee -a "$OUT"/qa_log.txt < /tmp/segqa.txt
@@ -511,7 +529,7 @@ jobs:
           set -e
           [ -f qa_sheet.jpg ] && cp qa_sheet.jpg "$OUT"/
 
-          python3 thumbnail.py          # thumbA.jpg + thumbB.jpg (no Shorts — user's rule 8 Dec 2026)
+          [ "$TH_RC" = "0" ] || python3 thumbnail.py          # thumbA.jpg + thumbB.jpg (no Shorts — user's rule 8 Dec 2026)
           [ -f thumbA.jpg ] && cp thumbA.jpg "$OUT"/
           [ -f thumbB.jpg ] && cp thumbB.jpg "$OUT"/
           cp meta.json "$OUT"/
