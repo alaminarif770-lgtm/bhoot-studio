@@ -1,763 +1,194 @@
 {
- "title": "আমার খাটে কে?",
+ "title": "ছমছমপুর",
  "speakers": {
-  "Speaker 1": "Charon",
-  "Speaker 2": "Algenib",
-  "Speaker 3": "Gacrux",
-  "Speaker 4": "Orus",
-  "Speaker 5": "Sulafat",
-  "Speaker 6": "Umbriel"
- },
- "styles": {
-  "মূল": "Young village boy, bright high small voice, curious and cheeky, Bengali, natural cartoon acting.",
-  "মন্টু ভয়": "Small boy terrified, high trembling voice, quick breaths, whispering then rising, Bengali.",
-  "বুড়া রাগ": "Cranky old ghost, gravelly, hollow, grumpy and comic, slightly slow, Bengali village accent.",
-  "বুড়া নরম": "Same old ghost, now soft, tired and tearful, very slow, long emotional pauses, Bengali.",
-  "দাদি": "Sharp witty village grandmother, mature warm voice, bargaining and teasing, medium pace, Bengali.",
-  "দাদি নরম": "Old grandmother speaking gently and kindly, slow, full of compassion, Bengali village accent.",
-  "আব্বু": "Confident practical father, firm voice, dismissive and a little proud, Bengali, natural.",
-  "আব্বু ভয়": "Father startled and shaken, stammering, loud then hushed, comic fear, Bengali.",
-  "আম্মু": "Caring mother, warm voice, worried and a bit exasperated, natural pace, Bengali.",
-  "রহিম": "Weary man near sixty, quiet rough voice, guarded at first, then breaking down, Bengali."
+  "narrator": "none"
  },
  "blocks": [
   {
-   "id": "ব্লক ০১",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "ওঠ! <short pause> এইটা আমার খাট!"
+   "id": 1,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "ছমছমপুর"
   },
   {
-   "id": "ব্লক ০২",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "আব্বু! <gasp> আমার পাশে কে শুইয়া আছে? লেপের নিচে কার ঠান্ডা পা?"
+   "id": 2,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "আমাদের বাড়ি"
   },
   {
-   "id": "ব্লক ০৩",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "কে শুইয়া আছে? আমি তো শুইয়াই আছি। তুই আইলি কই থেইকা?"
+   "id": 3,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "টিউবওয়েল"
   },
   {
-   "id": "ব্লক ০৪",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "মন্টু, দেখ কত বড় ঘর! আর কী সুন্দর একটা খাট!"
+   "id": 4,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "সকালের কাজ"
   },
   {
-   "id": "ব্লক ০৫",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "এইটাতে আমি শুমু! মাঝখানে! কেউ ভাগ পাইবা না!"
+   "id": 5,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "রান্নাঘর"
   },
   {
-   "id": "ব্লক ০৬",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "দাঁড়া। খালি বাড়িতে এত ভালো খাট ফালায়া যায় কেডা?"
+   "id": 6,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "গ্রামের রাস্তা"
   },
   {
-   "id": "ব্লক ০৭",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "আম্মা, ভাড়া বাড়ি। খাট ফ্রি। আপনে খালি সন্দেহ করেন।"
+   "id": 7,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "স্কুল"
   },
   {
-   "id": "ব্লক ০৮",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "পরের বিছানায় শোওনের আগে অনুমতি নিতে হয়। বল মন্টু, ‘একটু শুই?’"
+   "id": 8,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "ক্লাসরুম"
   },
   {
-   "id": "ব্লক ০৯",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "খাটের কাছে অনুমতি? <laugh> খাট কি কানে শোনে?"
+   "id": 9,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "মুদি দোকান"
   },
   {
-   "id": "ব্লক ১০",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "শোনে।"
+   "id": 10,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "চায়ের দোকান"
   },
   {
-   "id": "ব্লক ১১",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "দাদি, তুমি কইলা?"
+   "id": 11,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "বাজার"
   },
   {
-   "id": "ব্লক ১২",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "আমি তো পান চাবাইতাছি।"
+   "id": 12,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "বাসস্ট্যান্ড"
   },
   {
-   "id": "ব্লক ১৩",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "হারিকেনটা কমায়া দিলাম। আইজ থেইকা তুই বড়, একলা শুবি।"
+   "id": 13,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "রেলস্টেশন"
   },
   {
-   "id": "ব্লক ১৪",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আমি বড়ই আছি। খালি আলোটা নিভাইও না।"
+   "id": 14,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "নদীর ঘাট"
   },
   {
-   "id": "ব্লক ১৫",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "শোওনের আগে একবার কইস, ‘মিয়া, একটু জায়গা দেন।’"
+   "id": 15,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "বাঁশের সাঁকো"
   },
   {
-   "id": "ব্লক ১৬",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "দিমু না কইলে?"
+   "id": 16,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "পুকুরপাড়"
   },
   {
-   "id": "ব্লক ১৭",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "তাইলে মাটিতে শুবি।"
+   "id": 17,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "নানু বাড়ি"
   },
   {
-   "id": "ব্লক ১৮",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আম্মু, লেপটা টাইনো না তো।"
+   "id": 18,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "নানির ঘর"
   },
   {
-   "id": "ব্লক ১৯",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "আমি তো পাকঘরে। কে টানবো?"
+   "id": 19,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "মামা বাড়ি"
   },
   {
-   "id": "ব্লক ২০",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "তাইলে… লেপ আস্তে আস্তে ওই দিকে যায় কেন?"
+   "id": 20,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "পাশের বাড়ি"
   },
   {
-   "id": "ব্লক ২১",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "<cough> শীত লাগে। বুড়া মানুষ।"
+   "id": 21,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "আমবাগান"
   },
   {
-   "id": "ব্লক ২২",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "আম্মু! আম্মু! খাটে কাশে কে?"
+   "id": 22,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "খেলার মাঠ"
   },
   {
-   "id": "ব্লক ২৩",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "কই? কেউ তো নাই। দেখ, বালিশ, লেপ, আর তুই।"
+   "id": 23,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "লঞ্চঘাট"
   },
   {
-   "id": "ব্লক ২৪",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "বালিশটা দেখো আম্মু। মাঝখানে মাথার গর্ত।"
+   "id": 24,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "বৃষ্টি"
   },
   {
-   "id": "ব্লক ২৫",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "<short pause> তুলা পুরান হইছে। চোখ বন্ধ কর।"
+   "id": 25,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "মেলার মাঠ"
   },
   {
-   "id": "ব্লক ২৬",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "বাম পাশে শুবি না। ওই পাশ খালি থাকবো।"
+   "id": 26,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "বাঁশবাগান"
   },
   {
-   "id": "ব্লক ২৭",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "কার জন্যে?"
+   "id": 27,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "জমিদার বাড়ি"
   },
   {
-   "id": "ব্লক ২৮",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "তোর জন্যে না।"
+   "id": 28,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "পুরনো কুয়া"
   },
   {
-   "id": "ব্লক ২৯",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "যত্তসব! সর, আইজ আমি শুমু। দেখি কোন ভূত আসে।"
+   "id": 29,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "হাঁড়ির ভূত"
   },
   {
-   "id": "ব্লক ৩০",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আব্বু, বাম পাশে শুইও না।"
+   "id": 30,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "কলসির ভূত"
   },
   {
-   "id": "ব্লক ৩১",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "আমি ঠিক বাম পাশেই শুমু। এই যে শুইলাম। এই যে পা ছড়াইলাম।"
-  },
-  {
-   "id": "ব্লক ৩২",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "ওঠ।"
-  },
-  {
-   "id": "ব্লক ৩৩",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "মন্টু, গলা মোটা কইরা লাভ নাই।"
-  },
-  {
-   "id": "ব্লক ৩৪",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আমি তো দরজার কাছে খাড়ায়া আছি, আব্বু।"
-  },
-  {
-   "id": "ব্লক ৩৫",
-   "speaker": "Speaker 4",
-   "style": "আব্বু ভয়",
-   "text": "<short pause> তাইলে… আমার কানের কাছে কে?"
-  },
-  {
-   "id": "ব্লক ৩৬",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "ওই জায়গা তোর না। ওঠ!"
-  },
-  {
-   "id": "ব্লক ৩৭",
-   "speaker": "Speaker 4",
-   "style": "আব্বু ভয়",
-   "text": "আম্মা! <gasp> আমারে কেউ ঠেলতাছে! আম্মা গো! খাট থেইকা ফালায়া দিলো!"
-  },
-  {
-   "id": "ব্লক ৩৮",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "একটু আগে না খুব সাহস দেখাইতেছিলেন?"
-  },
-  {
-   "id": "ব্লক ৩৯",
-   "speaker": "Speaker 4",
-   "style": "আব্বু ভয়",
-   "text": "সাহস আছে। খালি কোমরটা নাই।"
-  },
-  {
-   "id": "ব্লক ৪০",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "অনেক হইছে। এই খাট আইজই বাইরে ফালামু। মন্টু, ওই মাথা ধর।"
-  },
-  {
-   "id": "ব্লক ৪১",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আব্বু, খাট তো নড়ে না।"
-  },
-  {
-   "id": "ব্লক ৪২",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "জোরে টান! এক, দুই… হেঁইয়ো!"
-  },
-  {
-   "id": "ব্লক ৪৩",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "হেঁইয়ো।"
-  },
-  {
-   "id": "ব্লক ৪৪",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "আব্বু, উনিও টানতাছেন। উল্টা দিকে!"
-  },
-  {
-   "id": "ব্লক ৪৫",
-   "speaker": "Speaker 4",
-   "style": "আব্বু ভয়",
-   "text": "থাক। খাট যেইখানে আছে, সেইখানেই সুন্দর।"
-  },
-  {
-   "id": "ব্লক ৪৬",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "সরো সবাই। আমি কথা কমু। এই যে মিয়া, আপনে কেডা?"
-  },
-  {
-   "id": "ব্লক ৪৭",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "খাটের মালিক।"
-  },
-  {
-   "id": "ব্লক ৪৮",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "মালিক হইলে রসিদ দেখান।"
-  },
-  {
-   "id": "ব্লক ৪৯",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "রসিদ লাগবো ক্যান? নিজের হাতে বানাইছি। চার পায়ায় আমার ঘাম।"
-  },
-  {
-   "id": "ব্লক ৫০",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "ভালো কথা। আমরা ভাড়াটিয়া। রাইত ভাগ কইরা নেই। দশটা পর্যন্ত আমরা।"
-  },
-  {
-   "id": "ব্লক ৫১",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "সন্ধ্যা সাতটা।"
-  },
-  {
-   "id": "ব্লক ৫২",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "নয়টা। লগে এক খিলি পান।"
-  },
-  {
-   "id": "ব্লক ৫৩",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "<short pause> চুন কম দিবা।"
-  },
-  {
-   "id": "ব্লক ৫৪",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "দাদি, ভূত পান খায়?"
-  },
-  {
-   "id": "ব্লক ৫৫",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "চুপ। দর ঠিক হইতাছে।"
-  },
-  {
-   "id": "ব্লক ৫৬",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "আর বাম পাশ কেউ ছুঁইবা না।"
-  },
-  {
-   "id": "ব্লক ৫৭",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "ওই পাশে কে শুইবো, সেইটা আগে কন।"
-  },
-  {
-   "id": "ব্লক ৫৮",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "<long pause> যার শোওনের কথা।"
-  },
-  {
-   "id": "ব্লক ৫৯",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "সকাল হইছে, ওঠ সবাই। একি! খাটের নিচে এই খড়ম কার?"
-  },
-  {
-   "id": "ব্লক ৬০",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "আমার না।"
-  },
-  {
-   "id": "ব্লক ৬১",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আর পানটা নাই! খালি বোঁটা পইড়া আছে।"
-  },
-  {
-   "id": "ব্লক ৬২",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "আর দেখেন, বাম পাশের বালিশে পানি। কেউ কানছে নাকি?"
-  },
-  {
-   "id": "ব্লক ৬৩",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "হুম। যে ভূত খালি রাগ করে, সে বালিশ ভিজায় না।"
-  },
-  {
-   "id": "ব্লক ৬৪",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "খাটের পায়াটা দেখ মন্টু। কী যেন খোদাই করা।"
-  },
-  {
-   "id": "ব্লক ৬৫",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "র… হি… ম। রহিম! দাদি, বুড়ার নাম রহিম?"
-  },
-  {
-   "id": "ব্লক ৬৬",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "কেউ নিজের খাটে নিজের নাম এত ছোট কইরা লেখে না। আইজ রাইতে আসল কথা বাইর করুম।"
-  },
-  {
-   "id": "ব্লক ৬৭",
-   "speaker": "Speaker 3",
-   "style": "দাদি নরম",
-   "text": "মিয়া, পান আনছি। চুন কম। রহিম কেডা?"
-  },
-  {
-   "id": "ব্লক ৬৮",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "<long pause> আমার পোলা।"
-  },
-  {
-   "id": "ব্লক ৬৯",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "উনি কই?"
-  },
-  {
-   "id": "ব্লক ৭০",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "যেদিন খাটটা বানানো শেষ হইলো, সেইদিন কইলাম, এইটা তোর বিয়ার খাট।"
-  },
-  {
-   "id": "ব্লক ৭১",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "হে কইলো, বিয়া পরে। খাট বেইচা শহরে যামু। দোকান দিমু।"
-  },
-  {
-   "id": "ব্লক ৭২",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আব্বা, খাট দিয়া কী করুম? আমার টাকা লাগবো।"
-  },
-  {
-   "id": "ব্লক ৭৩",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "এইটা আমার খাট! বাইর হ আমার ঘর থেইকা!"
-  },
-  {
-   "id": "ব্লক ৭৪",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "তারপর?"
-  },
-  {
-   "id": "ব্লক ৭৫",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "বাইর হইয়া গেল। আর আসে নাই।"
-  },
-  {
-   "id": "ব্লক ৭৬",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "রোজ রাইতে বাম পাশটা খালি রাখছি। দরজার খিল দেই নাই। বাইশ বছর।"
-  },
-  {
-   "id": "ব্লক ৭৭",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "এক শীতে ঘুমাইলাম। আর উঠলাম না। <short pause> কথাটা রইয়া গেল।"
-  },
-  {
-   "id": "ব্লক ৭৮",
-   "speaker": "Speaker 3",
-   "style": "দাদি নরম",
-   "text": "কোন কথা?"
-  },
-  {
-   "id": "ব্লক ৭৯",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "রাগের মাথায় কইছি ‘আমার খাট’। কওনের আছিলো… ‘তোর’।"
-  },
-  {
-   "id": "ব্লক ৮০",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আপনে তারে খোঁজেন নাই?"
-  },
-  {
-   "id": "ব্লক ৮১",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "হাটে হাটে খুঁজছি। লজ্জায় কারো কাছে নাম কই নাই।"
-  },
-  {
-   "id": "ব্লক ৮২",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "পরে পা আর চলে না। খালি দরজার দিকে চাইয়া থাকছি।"
-  },
-  {
-   "id": "ব্লক ৮৩",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "<sigh> আম্মা, বাজারে এক চা-ওয়ালা আছে। নাম রহিম মিয়া।"
-  },
-  {
-   "id": "ব্লক ৮৪",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "বাঁ ভুরুতে কাটা দাগ?"
-  },
-  {
-   "id": "ব্লক ৮৫",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "হ। আছে।"
-  },
-  {
-   "id": "ব্লক ৮৬",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "<gasp> আনবা তারে? বেশি সময় নাই। পোলার লাইগা জাইগা থাকতে থাকতে আমি ফুরায়া আইতাছি।"
-  },
-  {
-   "id": "ব্লক ৮৭",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "রহিম ভাই, আপনার আব্বার খাটটা আমাদের ঘরে।"
-  },
-  {
-   "id": "ব্লক ৮৮",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আমার কোনো আব্বা নাই, ভাই। চা খাইলে খান, না খাইলে যান।"
-  },
-  {
-   "id": "ব্লক ৮৯",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "উনি রোজ রাইতে আপনার জায়গা খালি রাখেন।"
-  },
-  {
-   "id": "ব্লক ৯০",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "<short pause> আব্বা মরছে ষোলো বছর হইলো। আমি খবর পাইছি এক মাস পরে।"
-  },
-  {
-   "id": "ব্লক ৯১",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "তবুও রাখেন। আমার আব্বুরে ঠেইলা ফালায়া দিছেন।"
-  },
-  {
-   "id": "ব্লক ৯২",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "ওইটা না কইলেও চলতো।"
-  },
-  {
-   "id": "ব্লক ৯৩",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "বাঁ পাশ? <short pause> ছোটবেলায় আমি বাঁ পাশে শুইতাম।"
-  },
-  {
-   "id": "ব্লক ৯৪",
-   "speaker": "Speaker 5",
-   "style": "আম্মু",
-   "text": "ভাই, আমরা নতুন মানুষ। আপনার কথা জানি না। কিন্তু বালিশটা আইজও ভিজা ছিল।"
-  },
-  {
-   "id": "ব্লক ৯৫",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আব্বা কান্দে? হে কোনোদিন কান্দে নাই।"
-  },
-  {
-   "id": "ব্লক ৯৬",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "কান্দেন। পানও খান।"
-  },
-  {
-   "id": "ব্লক ৯৭",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "চুন কম দিয়া?"
-  },
-  {
-   "id": "ব্লক ৯৮",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "হ! আপনে জানলেন কেমনে?"
-  },
-  {
-   "id": "ব্লক ৯৯",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "না। আমি যামু না। হে আমারে খেদায়া দিছিলো।"
-  },
-  {
-   "id": "ব্লক ১০০",
-   "speaker": "Speaker 3",
-   "style": "দাদি নরম",
-   "text": "বাবা, রাগের কথা তুমি মনে রাখছো। পরের কথাটা শুনবা না?"
-  },
-  {
-   "id": "ব্লক ১০১",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "<long pause> দোকানটা বন্ধ করি।"
-  },
-  {
-   "id": "ব্লক ১০২",
-   "speaker": "Speaker 3",
-   "style": "দাদি নরম",
-   "text": "মিয়া, ঘুমান নাই তো? দেখেন কেডা আইছে।"
-  },
-  {
-   "id": "ব্লক ১০৩",
-   "speaker": "Speaker 4",
-   "style": "আব্বু ভয়",
-   "text": "লেপ নড়ে না। আওয়াজও নাই।"
-  },
-  {
-   "id": "ব্লক ১০৪",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আব্বা? <breath> আব্বা, আমি আইছি।"
-  },
-  {
-   "id": "ব্লক ১০৫",
-   "speaker": "Speaker 1",
-   "style": "মন্টু ভয়",
-   "text": "দাদি, কেউ কথা কয় না কেন? উনি কি চইলা গেছেন?"
-  },
-  {
-   "id": "ব্লক ১০৬",
-   "speaker": "Speaker 3",
-   "style": "দাদি নরম",
-   "text": "চুপ কইরা থাক। বুড়া মানুষ, গলায় কথা আটকায়।"
-  },
-  {
-   "id": "ব্লক ১০৭",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আব্বা, খাট বেচার কথা কইছিলাম। ভুল কইছিলাম।"
-  },
-  {
-   "id": "ব্লক ১০৮",
-   "speaker": "Speaker 2",
-   "style": "বুড়া রাগ",
-   "text": "ওঠ!"
-  },
-  {
-   "id": "ব্লক ১০৯",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আইচ্ছা। যাইতাছি।"
-  },
-  {
-   "id": "ব্লক ১১০",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "না। <short pause> ওঠ, জুতা খুইলা শো। কাদা লাগবো।"
-  },
-  {
-   "id": "ব্লক ১১১",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "<sigh> আব্বা…"
-  },
-  {
-   "id": "ব্লক ১১২",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "দোকান দিছি আব্বা। ছোট দোকান। একদিনও ভালো ঘুম হয় নাই।"
-  },
-  {
-   "id": "ব্লক ১১৩",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "জানি। তোর চোখের নিচে কালি।"
-  },
-  {
-   "id": "ব্লক ১১৪",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "খাটটা তোর, বাজান। আগেও তোরই আছিলো।"
-  },
-  {
-   "id": "ব্লক ১১৫",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "আপনে শুইবেন না?"
-  },
-  {
-   "id": "ব্লক ১১৬",
-   "speaker": "Speaker 2",
-   "style": "বুড়া নরম",
-   "text": "অনেক রাইত জাগছি। এইবার ঘুমাই। লেপটা একটু টাইনা দে।"
-  },
-  {
-   "id": "ব্লক ১১৭",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "দেখো দাদি, লেপটা নিজে নিজে সমান হইয়া গেল।"
-  },
-  {
-   "id": "ব্লক ১১৮",
-   "speaker": "Speaker 3",
-   "style": "দাদি নরম",
-   "text": "ঘুমাইছে। আস্তে কথা ক।"
-  },
-  {
-   "id": "ব্লক ১১৯",
-   "speaker": "Speaker 4",
-   "style": "আব্বু",
-   "text": "রহিম ভাই, খাটটা লইয়া যান। আপনার জিনিস।"
-  },
-  {
-   "id": "ব্লক ১২০",
-   "speaker": "Speaker 6",
-   "style": "রহিম",
-   "text": "নিমু। কিন্তু একটা খড়ম রাইখা যামু। মন্টুর লাইগা।"
-  },
-  {
-   "id": "ব্লক ১২১",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "আমি খড়ম দিয়া কী করুম?"
-  },
-  {
-   "id": "ব্লক ১২২",
-   "speaker": "Speaker 3",
-   "style": "দাদি",
-   "text": "মাথার কাছে রাখবি। আর রাগ উঠলে একবার তাকাবি।"
-  },
-  {
-   "id": "ব্লক ১২৩",
-   "speaker": "Speaker 1",
-   "style": "মূল",
-   "text": "বন্ধুরা, রাগের মাথায় কাউরে কিছু কইছেন? আইজই তারে ডাক দেন। আর কমেন্টে লিখেন, আপনার খাটের বাম পাশে কে শোয়?"
+   "id": 31,
+   "speaker": "narrator",
+   "style": "calm",
+   "text": "দৌড়"
   }
  ]
 }
