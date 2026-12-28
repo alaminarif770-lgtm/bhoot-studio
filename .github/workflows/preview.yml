@@ -550,8 +550,10 @@ jobs:
         run: |
           SLUG=$(python3 -c "import json;print(json.load(open('out/meta.json')).get('slug','episode'))")
           TAG="v${{ github.run_number }}-${SLUG}"
+          # the video carries its number and story name, so that YouTube takes it as the first title and everybody knows which one it is (his wish, 28 Dec 2026)
+          [ -f out/final.mp4 ] && mv out/final.mp4 "out/$TAG.mp4"
           FILES=""
-          for f in out/final.mp4 out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt; do
+          for f in "out/$TAG.mp4" out/thumbA.jpg out/thumbB.jpg out/qa_sheet.jpg out/meta.json out/qa_log.txt; do
             [ -f "$f" ] && FILES="$FILES $f"
           done
           NOTE="20-Engine Parallel Render"
