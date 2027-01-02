@@ -1,1002 +1,1699 @@
 {
-  "title": "বটগাছের লাল সুতা",
-  "speakers": {
-    "Speaker 1": "Charon",
-    "Speaker 2": "Puck",
-    "Speaker 3": "Sulafat",
-    "Speaker 4": "Orus",
-    "Speaker 5": "Gacrux",
-    "Speaker 6": "Leda",
-    "Speaker 7": "Achird",
-    "Speaker 8": "Vindemiatrix",
-    "Speaker 9": "Iapetus"
+ "title": "আমার আগে কে সাড়া দেয়?",
+ "speakers": {
+  "Speaker 1": "Charon",
+  "Speaker 2": "Sulafat",
+  "Speaker 3": "Gacrux",
+  "Speaker 4": "Puck",
+  "Speaker 5": "Orus",
+  "Speaker 6": "Leda",
+  "Speaker 7": "Vindemiatrix",
+  "Speaker 8": "Sadachbia"
+ },
+ "styles": {
+  "মূল": "Read in Bengali as a young man quietly recalling a chilling true memory late at night. Low, calm, slow, suspenseful.",
+  "মন্টু": "Read in Bengali as a lively village boy talking to family and friends. Warm, quick, curious, natural, sometimes teasing.",
+  "ফিসফিস": "Whispering in Bengali, nervous and close to the ear, soft breathy voice, slow, afraid of being heard.",
+  "আবেগ": "Read in Bengali softly with a lump in the throat, very gentle, slow and moved, close to tears.",
+  "আম্মু": "A caring Bengali village mother, warm but practical, natural everyday tone, worried when something is wrong.",
+  "আম্মু ভয়": "A frightened Bengali mother trying to stay calm for her children, low trembling urgent voice.",
+  "দাদি": "A wise old Bengali grandmother, mature low voice, slow, calm, sees more than the others.",
+  "রাকিব": "An excited ten year old Bengali village boy, very high bright squeaky voice, talks very fast, out of breath from running, loud, playful, never low.",
+  "রাকিব চুপিচুপি": "An excited ten year old Bengali village boy, fast breathless whisper, high and squeaky, bursting to tell a secret, never low or slow.",
+  "আব্বু": "A sensible Bengali father, firm deep voice, dry humour, does not want to believe in ghosts.",
+  "টুনি": "A playful five year old Bengali girl, small high voice, cheerful, innocent and a little bossy.",
+  "নকল মন্টু": "A village boy voice in Bengali, sweet but hollow and cold, slow, as if from far away.",
+  "সালেহা": "A frail very old Bengali village woman, thin shaky voice, slow, tired, holding back tears.",
+  "খোকন": "A small shy Bengali boy, soft thin voice, sleepy and relieved, very gentle and slow."
+ },
+ "blocks": [
+  {
+   "id": "ব্লক ০১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু আমাকে ডাকল। আমি মুখই খুলিনি। <short pause> তবু উঠোন থেকে আমার গলায় কে যেন বলল…"
   },
-  "styles": {
-    "মূল": "Read in Bengali as a young man quietly recalling a chilling true memory late at night. Low, calm, slow, suspenseful.",
-    "মন্টু": "Read in Bengali as a lively village boy talking to family and friends. Warm, quick, curious, natural, sometimes teasing.",
-    "ফিসফিস": "Whispering in Bengali, nervous and close to the ear, soft breathy voice, slow, afraid of being heard.",
-    "আবেগ": "Read in Bengali softly with a lump in the throat, very gentle, slow and moved, close to tears.",
-    "রাকিব": "An excited ten year old Bengali village boy, very high bright squeaky voice, talks very fast, out of breath from running, loud, playful, never low.",
-    "আম্মু": "A caring Bengali village mother, warm but practical, natural everyday tone, worried when something is wrong.",
-    "আম্মু ভয়": "A frightened Bengali mother trying to stay calm for her children, low trembling urgent voice.",
-    "আব্বু": "A sensible Bengali father, firm deep voice, dry humour, does not want to believe in ghosts.",
-    "দাদি": "A wise old Bengali grandmother, mature low voice, slow, calm, sees more than the others.",
-    "টুনি": "A playful five year old Bengali girl, small high voice, cheerful, innocent and a little bossy.",
-    "চাওয়ালা": "A friendly Bengali tea seller, cheerful at first, then suddenly quiet and uneasy.",
-    "আব্বু ভয়": "A sensible Bengali father who has stopped joking, low dry tired voice, hiding his fear from the children.",
-    "আব্বু ঘোর": "A Bengali father speaking as if half asleep, pleasant, flat and far away, smiling calmly, strangely empty.",
-    "আম্মু ঘোর": "A Bengali mother speaking sweetly as if in a dream, soft smiling flat voice, strangely calm and far away.",
-    "বাদল": "A polite Bengali village youth of sixteen, quiet, clear and tired, slow, speaking from just outside a door.",
-    "বাদল আবেগ": "A Bengali village youth of sixteen, voice breaking, close to tears, tender, like a little brother.",
-    "কুসুম": "A gentle frail Bengali village woman of nearly eighty, thin soft voice, patient, a little lost in thought.",
-    "কুসুম আবেগ": "A frail old Bengali village woman, trembling and tearful, sixty years of regret and love in her voice."
+  {
+   "id": "ব্লক ০২",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আসছি, মা!"
   },
-  "blocks": [
-    {
-      "id": "ব্লক ০১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমার কবজিতে একটা লাল সুতা বাঁধা। <short pause> আমি বাঁধিনি।"
-    },
-    {
-      "id": "ব্লক ০২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সুতার আরেক মাথা দরজার নিচ দিয়ে বাইরে চলে গেছে। রাত দুইটা। <short pause> আর বাইরে থেকে কেউ টানছে।"
-    },
-    {
-      "id": "ব্লক ০৩",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "দেরি হইয়া গেল। <short pause> তোরে নিতে আইছি।"
-    },
-    {
-      "id": "ব্লক ০৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "অথচ এই গলা আমি জীবনে শুনিনি। দাদি মানা করেছিলেন,"
-    },
-    {
-      "id": "ব্লক ০৫",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "বটগাছের লাল সুতা খুলবি না। এক এক গিঁটে এক একটা কথা বাঁধা। <short pause> গিঁট খুললে, সেই কথা রাখতে লোক আসে।"
-    },
-    {
-      "id": "ব্লক ০৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি একটাই খুলেছিলাম। ভুল করে।"
-    },
-    {
-      "id": "ব্লক ০৭",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি মন্টু। তোমাকে কেউ কোনোদিন কথা দিয়ে আর আসেনি? ভাবো, আজ রাত দুইটায় সে দরজায় এল। এত বছর পর। <short pause> তুমি কি দরজাটা খুলবে?"
-    },
-    {
-      "id": "ব্লক ০৮",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "পুরোটা শুরু হয়েছিল বিকেলে। একটা ঘুড়ি নিয়ে।"
-    },
-    {
-      "id": "ব্লক ০৯",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "মন্টু! আমার ঘুড়ি! গাছটা আমার ঘুড়ি খেয়ে ফেলছে!"
-    },
-    {
-      "id": "ব্লক ১০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "মোড়ের পুরনো বটগাছ। ঝুলে পড়া শিকড়ে শত শত লাল সুতা। ঘুড়িটা জড়িয়েছে ঠিক তার ভেতরে। আমি হাত বাড়ালাম।"
-    },
-    {
-      "id": "ব্লক ১১",
-      "speaker": "Speaker 8",
-      "style": "কুসুম",
-      "text": "নাও আইছে, বাবা?"
-    },
-    {
-      "id": "ব্লক ১২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "চমকে উঠলাম। শিকড়ের পাশে কুসুম নানি। কোলে কাপড়ের একটা পোঁটলা। রোজ বিকেলে এখানে বসেন। সুতাগুলো একটা একটা করে ছুঁয়ে দেখেন। <short pause> আর সবাইকে এই একটা কথাই জিজ্ঞেস করেন।"
-    },
-    {
-      "id": "ব্লক ১৩",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "কিসের নৌকা, নানি?"
-    },
-    {
-      "id": "ব্লক ১৪",
-      "speaker": "Speaker 8",
-      "style": "কুসুম",
-      "text": "আইব। <short pause> কাইল আইব।"
-    },
-    {
-      "id": "ব্লক ১৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আলো কমে আসছিল। নানি পোঁটলাটা বুকে নিয়ে উঠে গেলেন। আমি ঘুড়ির প্যাঁচ ছাড়াতে লাগলাম। একটা লাল গিঁট আঙুলে ঠেকল। টানিনি। শুধু ছুঁয়েছি। <short pause> গিঁটটা নিজে থেকে খুলে গেল।"
-    },
-    {
-      "id": "ব্লক ১৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বাতাস থেমে গেল। ঘুড়িটা টুপ করে পড়ল আমার পায়ের কাছে। বাতাস নেই, অথচ গাছের সব সুতা একসাথে কাঁপছে। <short pause> তারপর অনেক দূরে, নদীর ওপার থেকে একটা গলা।"
-    },
-    {
-      "id": "ব্লক ১৭",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "আইতাছি…"
-    },
-    {
-      "id": "ব্লক ১৮",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "কেউ আসতেছে! ভালো কথা! আসুক! আমরা যাই!"
-    },
-    {
-      "id": "ব্লক ১৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সন্ধ্যায় হাত ধুতে গিয়ে দেখি, কবজিতে লাল সুতা। এক প্যাঁচ। আম্মু কাঁচি আনলেন। একবার কাটলেন। দুইবার কাটলেন। <short pause> সুতার কিছু হলো না। কাঁচিটা ভোঁতা হয়ে গেল।"
-    },
-    {
-      "id": "ব্লক ২০",
-      "speaker": "Speaker 3",
-      "style": "আম্মু",
-      "text": "এটা কেমন সুতা রে? কোথায় পেলি?"
-    },
-    {
-      "id": "ব্লক ২১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সুতার লম্বা মাথাটা মেঝে দিয়ে চলে গেছে। দরজার দিকে। আব্বু সেটা তুলে দেখলেন।"
-    },
-    {
-      "id": "ব্লক ২২",
-      "speaker": "Speaker 4",
-      "style": "আব্বু",
-      "text": "ভালোই হলো। এবার তুই হারিয়ে গেলে টান দিলেই পাব।"
-    },
-    {
-      "id": "ব্লক ২৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সবাই হাসল। শুধু দাদি হাসলেন না। <short pause> কারণ সুতাটা তখনই একবার নড়ে উঠল। বাইরে থেকে।"
-    },
-    {
-      "id": "ব্লক ২৪",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "মন্টু। <short pause> তুই গিঁট খুলেছিস?"
-    },
-    {
-      "id": "ব্লক ২৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি মাথা নিচু করে রইলাম। দাদি আর কিছু বললেন না। শুধু দরজার খিলটা নিজের হাতে দেখে এলেন। দুইবার।"
-    },
-    {
-      "id": "ব্লক ২৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "তারপর রাত দুইটা। সেই টান। লেপের নিচ থেকে আমার হাতটা বেরিয়ে এল। আমি বের করিনি। <short pause> আর গলাটা এল সুতা বেয়ে। শুধু আমার কানে।"
-    },
-    {
-      "id": "ব্লক ২৭",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "দেরি হইয়া গেল। <short pause> তোরে নিতে আইছি।"
-    },
-    {
-      "id": "ব্লক ২৮",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "তারপর দরজায় টোকা। তিনবার। খুব ভদ্র টোকা।"
-    },
-    {
-      "id": "ব্লক ২৯",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "বাড়িতে কেউ আছেন? <short pause> দরজাটা একটু খুলবেন?"
-    },
-    {
-      "id": "ব্লক ৩০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আব্বু উঠে বসলেন। আমি তাঁর হাত টেনে ধরলাম।"
-    },
-    {
-      "id": "ব্লক ৩১",
-      "speaker": "Speaker 1",
-      "style": "ফিসফিস",
-      "text": "আব্বু, খুলো না!"
-    },
-    {
-      "id": "ব্লক ৩২",
-      "speaker": "Speaker 4",
-      "style": "আব্বু",
-      "text": "ছাড়। এত রাতে কেউ শখ করে আসে না। নিশ্চয়ই বিপদে পড়েছে।"
-    },
-    {
-      "id": "ব্লক ৩৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "দরজা খুলল। আমি আব্বুর পাশ দিয়ে উঁকি দিলাম। চাঁদের আলোয় পুরো উঠান দেখা যাচ্ছে। <long pause>"
-    },
-    {
-      "id": "ব্লক ৩৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "উঠানে কেউ নেই।"
-    },
-    {
-      "id": "ব্লক ৩৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "অথচ আব্বু কথা শুনছেন। মাথা নাড়ছেন। হাসছেনও। ফাঁকা উঠানের দিকে তাকিয়ে। <short pause> তারপর একটাই কথা বললেন।"
-    },
-    {
-      "id": "ব্লক ৩৬",
-      "speaker": "Speaker 4",
-      "style": "আব্বু ঘোর",
-      "text": "আচ্ছা।"
-    },
-    {
-      "id": "ব্লক ৩৭",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আব্বু দরজা বন্ধ করলেন। আমার মাথায় হাত রাখলেন। হাতটা বরফের মতো ঠান্ডা।"
-    },
-    {
-      "id": "ব্লক ৩৮",
-      "speaker": "Speaker 4",
-      "style": "আব্বু ঘোর",
-      "text": "ভালো ছেলে। <short pause> কাল সন্ধ্যায় তোকে নিয়ে যাবে।"
-    },
-    {
-      "id": "ব্লক ৩৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি ভাবলাম, আব্বু ঠাট্টা করছেন। দৌড়ে জানালায় গেলাম। গেটের বাইরে এবার কাউকে দেখলাম। মাথায় কালো ছাতা। বৃষ্টি নেই, মেঘ নেই, তবু খোলা ছাতা। <short pause> আর এক হাতে ঝুলছে একটা মাটির হাঁড়ি।"
-    },
-    {
-      "id": "ব্লক ৪০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সবচেয়ে অদ্ভুত ছিল ভুলু। আমাদের কুকুর। অচেনা কাউকে দেখলে সে পাড়া মাথায় তোলে। <short pause> সেই রাতে সে গেটের কাছে বসে লেজ নাড়ছিল।"
-    },
-    {
-      "id": "ব্লক ৪১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ছাতাটা একটু কাত হলো। সে আমার জানালার দিকে তাকিয়েছে। আমি পর্দা টেনে বসে পড়লাম। <short pause> তখন চোখ পড়ল নিজের কবজিতে। সুতা এখন দুই প্যাঁচ।"
-    },
-    {
-      "id": "ব্লক ৪২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সকালে উঠে দেখি, আম্মু আমার কাপড় ভাঁজ করছেন। সোয়েটার। গামছা। নতুন জামাটা। <short pause> সব একটা পোঁটলায় ভরছেন।"
-    },
-    {
-      "id": "ব্লক ৪৩",
-      "speaker": "Speaker 3",
-      "style": "আম্মু ঘোর",
-      "text": "কয়দিন থাকবি?"
-    },
-    {
-      "id": "ব্লক ৪৪",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "কোথায়?"
-    },
-    {
-      "id": "ব্লক ৪৫",
-      "speaker": "Speaker 3",
-      "style": "আম্মু ঘোর",
-      "text": "ওমা! তোকে নিতে আসবে না? <short pause> আয়, চুলটা আঁচড়ে দিই।"
-    },
-    {
-      "id": "ব্লক ৪৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আম্মু হাসছিলেন। চুল আঁচড়ে দিচ্ছিলেন খুব আদর করে। কিন্তু একবারও আমার চোখের দিকে তাকালেন না। <short pause> যেন আমি চলেই গেছি।"
-    },
-    {
-      "id": "ব্লক ৪৭",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সবাই নাশতা খেতে বসল। দাদু তখনো ফুফুর বাড়িতে। বাকি সবার সামনে থালা। <short pause> শুধু আমার জায়গাটা খালি।"
-    },
-    {
-      "id": "ব্লক ৪৮",
-      "speaker": "Speaker 3",
-      "style": "আম্মু ঘোর",
-      "text": "তুই তো পথে খাবি।"
-    },
-    {
-      "id": "ব্লক ৪৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বারান্দায় আব্বু। আমাকে দেখে উঠে দাঁড়ালেন। হাত বাড়িয়ে আমার সাথে হাত মেলালেন। <short pause> আব্বু জীবনে কোনোদিন আমার সাথে হাত মেলাননি।"
-    },
-    {
-      "id": "ব্লক ৫০",
-      "speaker": "Speaker 4",
-      "style": "আব্বু ঘোর",
-      "text": "ভালো থাকিস।"
-    },
-    {
-      "id": "ব্লক ৫১",
-      "speaker": "Speaker 6",
-      "style": "টুনি",
-      "text": "ভাইয়া, আম্মু বলছে তুমি চলে যাবা। <short pause> তোমার বালিশটা আমি নিব?"
-    },
-    {
-      "id": "ব্লক ৫২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি দৌড়ে দাদির কাছে গেলাম। দাদি আমার হাতটা উল্টে দেখলেন। দুই প্যাঁচ। তাঁর মুখ শুকিয়ে গেল।"
-    },
-    {
-      "id": "ব্লক ৫৩",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "তোর আব্বু ওকে আচ্ছা বলেছে। তোর আম্মু আবার আচ্ছা বলেছে তোর আব্বুকে। <short pause> ওর কথায় যে একবার আচ্ছা বলে, সে মেনে নেয়।"
-    },
-    {
-      "id": "ব্লক ৫৪",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "কিন্তু ও তো আমাকে চেনেই না, দাদি!"
-    },
-    {
-      "id": "ব্লক ৫৫",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "ও মানুষ চেনে না। সুতা চেনে। সুতা যার হাতে, তাকেই নিয়ে যাবে। <short pause> তিন প্যাঁচ হয়ে গেলে আর খুলবে না।"
-    },
-    {
-      "id": "ব্লক ৫৬",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "তাহলে কী করব?"
-    },
-    {
-      "id": "ব্লক ৫৭",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "সুতার মাথাটা খুঁজে বের কর। সন্ধ্যার আগে বটগাছে আবার গিঁট দে। <short pause> তাহলে ও আর আসতে পারবে না। কোনোদিন না।"
-    },
-    {
-      "id": "ব্লক ৫৮",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "শেষ কথাটা বলে দাদি মুখ ঘুরিয়ে নিলেন। কেন, তখন বুঝিনি। দরজায় দাঁড়িয়ে রাকিব সব শুনছিল।"
-    },
-    {
-      "id": "ব্লক ৫৯",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "আর শোন, দুজনেই। ও যা-ই বলুক, ভুলেও আচ্ছা বলবি না।"
-    },
-    {
-      "id": "ব্লক ৬০",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "আচ্ছা!"
-    },
-    {
-      "id": "ব্লক ৬১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "দাদি রাকিবের দিকে তাকিয়ে রইলেন।"
-    },
-    {
-      "id": "ব্লক ৬২",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "মানে, না! মানে, হ্যাঁ! কিন্তু ওইটা না!"
-    },
-    {
-      "id": "ব্লক ৬৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমরা সুতা ধরে ধরে হাঁটলাম। উঠান। গেট। রাস্তা। বাজার। মানুষ সুতার ওপর দিয়ে হেঁটে যাচ্ছে। <short pause> কেউ একবার নিচেও তাকাচ্ছে না।"
-    },
-    {
-      "id": "ব্লক ৬৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "হাঁটতে হাঁটতে একটা জিনিস খেয়াল করলাম। আমি থামলে সুতাটা থামে না। একটু একটু করে এগোয়। <short pause> কেউ ওপাশ থেকে গুটিয়ে নিচ্ছে।"
-    },
-    {
-      "id": "ব্লক ৬৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সুতাটা গিয়ে থামল নদীর ঘাটে। না, থামেনি। পানিতে নেমে গেছে। সোজা ওপারে।"
-    },
-    {
-      "id": "ব্লক ৬৬",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "দাঁড়াও! আমি একটা টান দিয়ে দেখি!"
-    },
-    {
-      "id": "ব্লক ৬৭",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "রাকিব একবার টানল। পানিতে ছোট একটা ঢেউ গেল। আমরা দম বন্ধ করে দাঁড়িয়ে রইলাম। <short pause> ওপাশ থেকে কেউ টানল। দুইবার।"
-    },
-    {
-      "id": "ব্লক ৬৮",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "মন্টু! একটা বেশি দিছে! ফেরত দিব?"
-    },
-    {
-      "id": "ব্লক ৬৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "তখন আমি ওপারে তাকালাম। ভরদুপুর। ঝকঝকে রোদ। আর ঘাটে দাঁড়িয়ে একটা কালো ছাতা। ছাতাটা আস্তে আস্তে একটা নৌকায় উঠল। মাঝি নেই। বৈঠা নেই। <long pause>"
-    },
-    {
-      "id": "ব্লক ৭০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "নৌকাটা নিজে নিজে ছাড়ল।"
-    },
-    {
-      "id": "ব্লক ৭১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "মাঝনদীতে এসে একবার থামল। যেন অদৃশ্য কিছুতে ধাক্কা খেয়েছে। ছাতাটা কেঁপে উঠল। <short pause> তারপর খুব সাবধানে আবার এগোল। এদিকে।"
-    },
-    {
-      "id": "ব্লক ৭২",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "হাতে একটা হাঁড়ি! মিষ্টির হাঁড়ি! মন্টু, ভূত মিষ্টি আনে কেন?"
-    },
-    {
-      "id": "ব্লক ৭৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "প্রশ্নটা হাসির মতো শোনায়। কিন্তু ওটাই ছিল আসল প্রশ্ন। <short pause> আরেকটা কথাও মাথায় ঘুরছিল। নৌকা। রোজ বিকেলে কে যেন নৌকার কথা জিজ্ঞেস করে?"
-    },
-    {
-      "id": "ব্লক ৭৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমরা দৌড়ে মোড়ে এলাম। কুসুম নানির জায়গাটা খালি। শুধু চাওয়ালা চাচা চুলায় ফুঁ দিচ্ছেন।"
-    },
-    {
-      "id": "ব্লক ৭৫",
-      "speaker": "Speaker 7",
-      "style": "চাওয়ালা",
-      "text": "বুড়ি আইজ বসে নাই। জ্বর। তাও ভোরে কই জানি গেছে। <short pause> ষাইট বছরে এই পয়লা জায়গাটা খালি।"
-    },
-    {
-      "id": "ব্লক ৭৬",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "নানি কোন নৌকার কথা বলেন, চাচা?"
-    },
-    {
-      "id": "ব্লক ৭৭",
-      "speaker": "Speaker 7",
-      "style": "চাওয়ালা",
-      "text": "নাইওরের নাও। নতুন বউ হইয়া এই গ্রামে আইছিল। ছোট ভাইটা কইছিল, বুবু, পিঠার আগে তোরে নিতে আসুম। মিষ্টি নিয়া আসুম।"
-    },
-    {
-      "id": "ব্লক ৭৮",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "নাইওর মানে, বিয়ের পর মেয়ের বাপের বাড়ি বেড়াতে যাওয়া। ভাই এসে নিয়ে যায়। <short pause> নিতে আসে।"
-    },
-    {
-      "id": "ব্লক ৭৯",
-      "speaker": "Speaker 7",
-      "style": "চাওয়ালা",
-      "text": "সব বউয়ের ভাই আইল। তার ভাই আইল না। <short pause> হেই থিকা পোঁটলা কোলে নিয়া বইসা থাকে। মানুষে কয়, মাথা খারাপ।"
-    },
-    {
-      "id": "ব্লক ৮০",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "ভাইটা খারাপ! কথা দিয়া আসে নাই!"
-    },
-    {
-      "id": "ব্লক ৮১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমিও তা-ই ভাবলাম। <short pause> আমরা দুজনেই ভুল ভেবেছিলাম।"
-    },
-    {
-      "id": "ব্লক ৮২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "নানির ঘরে গিয়ে দেখি, দরজা খোলা। বিছানা ঠান্ডা। পোঁটলাটাও নেই। বেড়ার গায়ে কাঠকয়লার দাগ। শত শত। হাজার হাজার। <short pause> যেন কেউ রোজ রাতে একটা করে দাগ দিয়েছে।"
-    },
-    {
-      "id": "ব্লক ৮৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি আমার কবজির দিকে তাকালাম। সুতাটা তাহলে আমার না। নানির। তাঁর হাতে তুলে দিলেই আমি বেঁচে যাই। <short pause> কিন্তু তখন সে নানিকে নিয়ে যাবে।"
-    },
-    {
-      "id": "ব্লক ৮৪",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "না। আমি বটগাছেই বাঁধব।"
-    },
-    {
-      "id": "ব্লক ৮৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বাইরে তখন সূর্য নেমে যাচ্ছে। আর সুতাটা হঠাৎ ঢিলা হয়ে মাটিতে লুটিয়ে পড়ল। <short pause> মানে সে আর ওপারে নেই।"
-    },
-    {
-      "id": "ব্লক ৮৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বাড়ি ফিরে দেখি, গেটে হারিকেন ঝুলছে। আমার স্যান্ডেল দুইটা মুছে সোজা করে রাখা। <short pause> বাইরের দিকে মুখ করে।"
-    },
-    {
-      "id": "ব্লক ৮৭",
-      "speaker": "Speaker 3",
-      "style": "আম্মু ঘোর",
-      "text": "এতক্ষণে এলি? <short pause> ও কখন থেকে বসে আছে।"
-    },
-    {
-      "id": "ব্লক ৮৮",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বারান্দায় একটা খোলা ছাতা। তার নিচে একজোড়া পা। হাঁটু পর্যন্ত কাদা। পাশে সেই হাঁড়ি। <short pause> আমার কবজিতে সুতাটা আরেকবার ঘুরল। তিন প্যাঁচ।"
-    },
-    {
-      "id": "ব্লক ৮৯",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "চল। <short pause> নাও ঘাটে।"
-    },
-    {
-      "id": "ব্লক ৯০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সুতা টান খেল। আমি তিন হাত সামনে চলে গেলাম। অথচ আমি এক পা-ও হাঁটিনি। রাকিব পেছন থেকে আমার কোমর জড়িয়ে ধরল।"
-    },
-    {
-      "id": "ব্লক ৯১",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "আজকে হবে না! ও গোসল করে নাই! তিন দিন!"
-    },
-    {
-      "id": "ব্লক ৯২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ছাতাটা থেমে গেল। সুতাও ঢিলা হয়ে গেল। <short pause> কিছুক্ষণ কোনো শব্দ নেই।"
-    },
-    {
-      "id": "ব্লক ৯৩",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "গোসল ছাড়া ক্যামনে যাইব? <short pause> যা। আমি বইলাম।"
-    },
-    {
-      "id": "ব্লক ৯৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমরা কলতলার দিকে গেলাম। খুব আস্তে। তারপর পেছনের বেড়া গলে সোজা দৌড়। দাদি সেখানেই দাঁড়িয়ে। হাতে হারিকেন।"
-    },
-    {
-      "id": "ব্লক ৯৫",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "দাদি, সুতার মাথা পাইনি! মাথাটা ওর হাতে!"
-    },
-    {
-      "id": "ব্লক ৯৬",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "তাহলে ওকেই আসতে দে। <short pause> কাছে এলে গিঁটটা দিবি। এক টানে।"
-    },
-    {
-      "id": "ব্লক ৯৭",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "রাকিব আমার পাশে পাশে দৌড়াচ্ছিল। সুতাটা নিজের হাতেও এক প্যাঁচ জড়িয়ে নিয়েছে।"
-    },
-    {
-      "id": "ব্লক ৯৮",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "তোমাকে টানলে আমাকেও টানবে। <short pause> আমি ছাড়ব না।"
-    },
-    {
-      "id": "ব্লক ৯৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বাড়ি তখন অনেক পেছনে। রাস্তা ফাঁকা। আর ঠিক আমার কানের কাছে, খুব ভদ্র গলায় কেউ জিজ্ঞেস করল,"
-    },
-    {
-      "id": "ব্লক ১০০",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "গোসল হইছে?"
-    },
-    {
-      "id": "ব্লক ১০১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমরা আরও জোরে দৌড়ালাম। রাকিব সারা পথ আর একটাও কথা বলল না। <short pause> তখন বুঝলাম, রাকিবও জানে আমরা বোধহয় পারব না।"
-    },
-    {
-      "id": "ব্লক ১০২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বটতলায় চাঁদের আলো। শত শত সুতা ঝুলছে। একটাও নড়ছে না। শুধু একটা শিকড় খালি। আমি সুতাটা সেখানে ধরলাম।"
-    },
-    {
-      "id": "ব্লক ১০৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "রাস্তা দিয়ে একটা আলো আসছে। মানুষ! আমি চিৎকার করতে গেলাম। তারপর চিনলাম। আব্বু। পাশে আম্মু, হাতে আমার পোঁটলা। পেছনে টুনি। আব্বু আর আম্মু হাসছেন। <long pause>"
-    },
-    {
-      "id": "ব্লক ১০৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "দুজনেই আমাকে হাত নাড়ছেন। বিদায়ের হাত।"
-    },
-    {
-      "id": "ব্লক ১০৫",
-      "speaker": "Speaker 3",
-      "style": "আম্মু ঘোর",
-      "text": "ভালো থাকিস, বাবা। <short pause> আমাদের জন্য মন খারাপ করিস না।"
-    },
-    {
-      "id": "ব্লক ১০৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "জীবনে আমি অনেক কিছু দেখে ভয় পেয়েছি। <short pause> আমার আম্মুর ওই হাসিটার মতো ভয় আর কিছুতে পাইনি।"
-    },
-    {
-      "id": "ব্লক ১০৭",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "আম্মু! আমি যাব না! আমাকে ধরো!"
-    },
-    {
-      "id": "ব্লক ১০৮",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আম্মু হাত নাড়তেই থাকলেন। <short pause> আর তাঁদের পেছন থেকে বেরিয়ে এল কালো ছাতাটা।"
-    },
-    {
-      "id": "ব্লক ১০৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "এক পা। এক পা। হারিকেনের আলোয় তার হাতটা দেখলাম। তার কবজিতেও লাল সুতা। সেখানে গোল একটা পুরনো দাগ, চুড়ির মতো। <short pause> যেন অনেক বছর কেউ তাকেই বেঁধে রেখেছিল।"
-    },
-    {
-      "id": "ব্লক ১১০",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "এখনই, মন্টু! গিঁট দে!"
-    },
-    {
-      "id": "ব্লক ১১১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমি শিকড়ে সুতা ঘোরালাম। একটা ফাঁস দিলাম। এক টান দিলেই গিঁট। ছাতা ধরা হাতটা ঝাঁকি খেয়ে পেছনে চলে গেল। <short pause> আর ছাতার নিচে কেউ কেঁদে ফেলল।"
-    },
-    {
-      "id": "ব্লক ১১২",
-      "speaker": "Speaker 9",
-      "style": "বাদল আবেগ",
-      "text": "আবার বানতাছস, বুবু?"
-    },
-    {
-      "id": "ব্লক ১১৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমার হাত থেমে গেল। <short pause> আবার?"
-    },
-    {
-      "id": "ব্লক ১১৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ঠিক তখন গাছের ওপাশ থেকে দুইটা কাঁপা কাঁপা হাত বেরিয়ে এল। আমার হাত দুইটা চেপে ধরল।"
-    },
-    {
-      "id": "ব্লক ১১৫",
-      "speaker": "Speaker 8",
-      "style": "কুসুম আবেগ",
-      "text": "বান্ধিস না! <short pause> ষাইট বছর ধইরা এই গিঁটটা আমি খুঁজতাছি!"
-    },
-    {
-      "id": "ব্লক ১১৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "কুসুম নানি। বুকে পোঁটলা। গা জ্বরে পুড়ছে। কাল ভাইয়ের গলা শুনে বেরিয়েছেন। সারা দিন গাছের ওপাশে বসে একটা একটা করে সুতা দেখেছেন। <short pause> রোজ যেমন দেখেন।"
-    },
-    {
-      "id": "ব্লক ১১৭",
-      "speaker": "Speaker 8",
-      "style": "কুসুম",
-      "text": "ও তিন দিন দেরি করছিল। আমি এইখানে খাড়ায়া। সব বউ চইলা গেল। মানুষে হাসল। <short pause> আমি রাগ কইরা একটা গিঁট দিলাম। কইলাম, আর আসতে হইব না।"
-    },
-    {
-      "id": "ব্লক ১১৮",
-      "speaker": "Speaker 8",
-      "style": "কুসুম আবেগ",
-      "text": "চাইর দিনের দিন ওর নাও আইল। মাঝগাঙে আইসা থাইমা গেল। যতবার আগায়, ততবার থামে। <short pause> আমি দৌড়ায়া আইলাম গিঁট খুলতে।"
-    },
-    {
-      "id": "ব্লক ১১৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "কিন্তু গাছে শত শত সুতা। সব লাল। সব এক রকম। <short pause> নিজের গিঁটটা তিনি আর খুঁজে পাননি। দুপুরে নৌকাটা মাঝনদীতে কেন থেমেছিল, এতক্ষণে বুঝলাম।"
-    },
-    {
-      "id": "ব্লক ১২০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সবাই ভাবত, নানি ভাইয়ের জন্য বসে থাকেন। <short pause> না। ষাট বছর ধরে তিনি ভাইকে ছাড়ানোর চেষ্টা করছিলেন।"
-    },
-    {
-      "id": "ব্লক ১২১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ছাতাটা আস্তে আস্তে নামল। নিচে কোনো ভয়ংকর মুখ নেই। ষোলো বছরের একটা ছেলে। চোখ দুইটা লাল। <short pause> সে নানির দিকে তাকাল। চিনল না।"
-    },
-    {
-      "id": "ব্লক ১২২",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "আমার বুবুরে দেখছেন, নানি? <short pause> নতুন বউ। এইখানে খাড়ায়া থাকার কথা।"
-    },
-    {
-      "id": "ব্লক ১২৩",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বাদল কবেই মারা গেছে। কিন্তু তার কথাটা মরেনি। যেদিন দিয়েছিল, ঠিক সেদিনের মতোই রয়ে গেছে। <short pause> মানুষের বয়স বাড়ে। কথার বাড়ে না।"
-    },
-    {
-      "id": "ব্লক ১২৪",
-      "speaker": "Speaker 8",
-      "style": "কুসুম",
-      "text": "ছাতাটা আব্বারে কইয়া আনছস? <short pause> না এইবারও চুরি কইরা?"
-    },
-    {
-      "id": "ব্লক ১২৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ছেলেটার হাত থেকে ছাতা পড়ে গেল।"
-    },
-    {
-      "id": "ব্লক ১২৬",
-      "speaker": "Speaker 9",
-      "style": "বাদল আবেগ",
-      "text": "বুবু? <short pause> তুই এত বুড়া হইলি কবে?"
-    },
-    {
-      "id": "ব্লক ১২৭",
-      "speaker": "Speaker 8",
-      "style": "কুসুম আবেগ",
-      "text": "তোর গিঁট খুঁজতে খুঁজতে। <short pause> তিন দিন দেরি করলি ক্যান, বাদল?"
-    },
-    {
-      "id": "ব্লক ১২৮",
-      "speaker": "Speaker 9",
-      "style": "বাদল আবেগ",
-      "text": "মিষ্টির পয়সা আছিল না। খালি হাতে তোর শ্বশুরবাড়ি আসি ক্যামনে? <short pause> তিন দিন মাটি কাটছি।"
-    },
-    {
-      "id": "ব্লক ১২৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সে দুই হাতে হাঁড়িটা বাড়িয়ে ধরল। <short pause> হাঁটু পর্যন্ত কাদা। এতক্ষণে বুঝলাম। ওটা নদীর কাদা না।"
-    },
-    {
-      "id": "ব্লক ১৩০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "নানি হাঁড়িটা বুকে চেপে মাটিতে বসে পড়লেন। আর আমার কবজি থেকে সুতাটা আপনা থেকেই খুলে গেল। এক প্যাঁচ। দুই প্যাঁচ। তিন। <short pause> তারপর গিয়ে জড়াল নানির হাতে।"
-    },
-    {
-      "id": "ব্লক ১৩১",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "চল, বুবু। মা পিঠা বানাইছে।"
-    },
-    {
-      "id": "ব্লক ১৩২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "নানি পোঁটলা নিয়ে উঠে দাঁড়ালেন। মুখে নতুন বউয়ের মতো হাসি। <short pause> কিন্তু আমি জানি, ওই নৌকা কোথায় যায়।"
-    },
-    {
-      "id": "ব্লক ১৩৩",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "নানি, যেয়ো না! ওই নৌকা থেকে কেউ ফেরে না!"
-    },
-    {
-      "id": "ব্লক ১৩৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "নানি থামলেন না। <short pause> থামল বাদল।"
-    },
-    {
-      "id": "ব্লক ১৩৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সে নানির কুঁচকানো হাতটা নিজের হাতে নিল। অনেকক্ষণ দেখল। তারপর খুব যত্ন করে সুতার প্যাঁচ খুলতে লাগল।"
-    },
-    {
-      "id": "ব্লক ১৩৬",
-      "speaker": "Speaker 9",
-      "style": "বাদল আবেগ",
-      "text": "নাইওর মানে তো আবার ফিরা আসা, বুবু। <short pause> যেইখান থিকা ফিরা আসা যায় না, ওইটারে নাইওর কয় না। তুই থাক।"
-    },
-    {
-      "id": "ব্লক ১৩৭",
-      "speaker": "Speaker 8",
-      "style": "কুসুম আবেগ",
-      "text": "আমি রাগ কইরা কইছিলাম রে। <short pause> মন থিকা কই নাই।"
-    },
-    {
-      "id": "ব্লক ১৩৮",
-      "speaker": "Speaker 9",
-      "style": "বাদল আবেগ",
-      "text": "জানি তো। <short pause> হের লাইগাই তো রোজ ঘাটে আইসা খাড়াইতাম।"
-    },
-    {
-      "id": "ব্লক ১৩৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "সেই রাতে দুই ভাইবোন বটতলায় পাশাপাশি বসল। একজনের বয়স ষোলো। আরেকজনের আটাত্তর। <short pause> নানি একটা মিষ্টি মুখে দিলেন। চোখ বন্ধ করলেন।"
-    },
-    {
-      "id": "ব্লক ১৪০",
-      "speaker": "Speaker 8",
-      "style": "কুসুম আবেগ",
-      "text": "এখনো গরম রে।"
-    },
-    {
-      "id": "ব্লক ১৪১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ভুলু এসে বাদলের কাদামাখা পায়ের ওপর মাথা রাখল। ও প্রথম রাত থেকেই জানত। <short pause> তারপর বাদল হাঁড়িটা রাকিবের দিকে বাড়িয়ে দিল।"
-    },
-    {
-      "id": "ব্লক ১৪২",
-      "speaker": "Speaker 9",
-      "style": "বাদল",
-      "text": "নেন, ভাই। <short pause> বন্ধুরে গোসল করাইছেন?"
-    },
-    {
-      "id": "ব্লক ১৪৩",
-      "speaker": "Speaker 2",
-      "style": "রাকিব",
-      "text": "করবে! কালকেই করবে! আমি দুইটা নিই?"
-    },
-    {
-      "id": "ব্লক ১৪৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "বাদল সুতাটা বাতাসে ছেড়ে দিল। লাল সুতা উড়তে উড়তে নদীর দিকে চলে গেল। সে ছাতাটা তুলে হাঁটা দিল। <short pause> বাঁকের কাছে গিয়ে একবার ফিরে তাকাল।"
-    },
-    {
-      "id": "ব্লক ১৪৫",
-      "speaker": "Speaker 9",
-      "style": "বাদল আবেগ",
-      "text": "মারে কমু, তুই ভালো আছস।"
-    },
-    {
-      "id": "ব্লক ১৪৬",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "তারপর রাস্তাটা শুধু রাস্তা। <short pause> আর আমার পেছনে ধপ করে একটা শব্দ হলো। আম্মুর হাত থেকে পোঁটলাটা পড়ে গেছে।"
-    },
-    {
-      "id": "ব্লক ১৪৭",
-      "speaker": "Speaker 3",
-      "style": "আম্মু ভয়",
-      "text": "মন্টু? আমরা এখানে কেন? <short pause> আমার হাতে তোর কাপড় কেন?"
-    },
-    {
-      "id": "ব্লক ১৪৮",
-      "speaker": "Speaker 4",
-      "style": "আব্বু ভয়",
-      "text": "কে যেন বলল, আপনার ছেলেকে নিয়ে যাই। <short pause> আর আমি বললাম, আচ্ছা?"
-    },
-    {
-      "id": "ব্লক ১৪৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আব্বু হাঁটু গেড়ে বসে আমাকে জড়িয়ে ধরলেন। এত জোরে যে দম বন্ধ হয়ে আসছিল। <short pause> আমি একবারও ছাড়তে বলিনি।"
-    },
-    {
-      "id": "ব্লক ১৫০",
-      "speaker": "Speaker 6",
-      "style": "টুনি",
-      "text": "তাহলে বালিশটা আমার না?"
-    },
-    {
-      "id": "ব্লক ১৫১",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "পরদিন মানিক কাকার নৌকায় কুসুম নানি বাপের বাড়ি গেলেন। ষাট বছর পর। আমরাও সাথে গেলাম। ভাঙা ভিটায় বসে তিনি একাই সবাইকে পিঠা খাওয়ালেন। <short pause> তারপর আবার ফিরে এলেন। নাইওর মানে তো ফিরে আসা।"
-    },
-    {
-      "id": "ব্লক ১৫২",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "এখনো বিকেলে তিনি বটতলায় বসেন। কোলে আর পোঁটলা নেই। কেউ রাগ করে সুতা বাঁধতে এলে শুধু একটা কথা বলেন।"
-    },
-    {
-      "id": "ব্লক ১৫৩",
-      "speaker": "Speaker 8",
-      "style": "কুসুম",
-      "text": "বান্ধবি, বান্ধ। <short pause> কিন্তু ঢিলা কইরা।"
-    },
-    {
-      "id": "ব্লক ১৫৪",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আমাদের শেষ ঘরের দেয়ালে গ্রামের একটা পুরনো ম্যাপ আঁকা। যেখানে কেউ আটকে আছে, সেখানে একটা লাল দাগ। সেই রাতে দেখি, বটতলার দাগটা মুছে গেছে। বাকি শুধু একটা। সেটা জ্বলছে। <short pause> আর ওই জায়গাটা এই গ্রামে নেই।"
-    },
-    {
-      "id": "ব্লক ১৫৫",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "ভোরে বটতলায় গিয়ে দেখি, দাদি একা দাঁড়িয়ে। একটা পুরনো গিঁটে আঙুল রেখেছেন। ফুলের মতো ছোট্ট ফাঁস। <short pause> অমন ফাঁস শুধু আমার দাদিই দিতে পারেন।"
-    },
-    {
-      "id": "ব্লক ১৫৬",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "দাদি, এটা কার কথা?"
-    },
-    {
-      "id": "ব্লক ১৫৭",
-      "speaker": "Speaker 5",
-      "style": "দাদি",
-      "text": "এটা খুলিস না। <short pause> এখনো না।"
-    },
-    {
-      "id": "ব্লক ১৫৮",
-      "speaker": "Speaker 1",
-      "style": "আবেগ",
-      "text": "রাগ করে তুমি কাউকে কোনোদিন বলেছ, আর আসতে হবে না? <short pause> হয়তো সে এখনো মাঝনদীতে দাঁড়িয়ে আছে। আজ তাকে একটা ফোন করো। গিঁটটা খুলে দাও।"
-    },
-    {
-      "id": "ব্লক ১৫৯",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "কাকে ফোন করবে, কমেন্টে শুধু নামটা লিখে যাও। আর এমন গল্প আরও শুনতে চাইলে সাবস্ক্রাইব করে রেখো।"
-    },
-    {
-      "id": "ব্লক ১৬০",
-      "speaker": "Speaker 1",
-      "style": "মূল",
-      "text": "আর রাত দুইটায় দরজায় এসে কেউ যদি কিছু চায়, যত ভদ্র গলাই হোক, <short pause> ভুলেও আচ্ছা বলবে না।"
-    },
-    {
-      "id": "ব্লক ১৬১",
-      "speaker": "Speaker 1",
-      "style": "মন্টু",
-      "text": "ছমছমপুরে আবার দেখা হবে, যদি সাহস থাকে!"
-    }
-  ]
+  {
+   "id": "ব্লক ০৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমার গলা। অথচ আমার ঠোঁট বন্ধ। আমি লেপের নিচে। আম্মু রান্নাঘরে। আর উঠোনে… কেউ নেই।"
+  },
+  {
+   "id": "ব্লক ০৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদি বলত…"
+  },
+  {
+   "id": "ব্লক ০৫",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "মা ডাকলে প্রথম ডাকেই সাড়া দিবি। <short pause> তুই না দিলে, আর কেউ দিয়ে দেবে। <long pause>"
+  },
+  {
+   "id": "ব্লক ০৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তারপর উঠোনে পায়ের শব্দ হলো। ছোট ছোট পা। সেই পা আমার ঘরে এল না। <short pause> গেল রান্নাঘরে। আম্মুর কাছে।"
+  },
+  {
+   "id": "ব্লক ০৭",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "এই তো, এসে গেছিস। পিঁড়িটা টেনে বস। হাত দুইটা আগুনে দে, বরফ হয়ে আছে।"
+  },
+  {
+   "id": "ব্লক ০৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি লেপ ফেলে দৌড় দিলাম। আপনি আমার জায়গায় থাকলে কী করতেন? <short pause> আমি রান্নাঘরের দরজায় গিয়ে দাঁড়িয়ে গেলাম।"
+  },
+  {
+   "id": "ব্লক ০৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু চুলার সামনে বসে। পাশে পিঁড়িটা টানা। আম্মুর ডান হাত শূন্যে, কারও মাথায় হাত বোলানোর মতো।"
+  },
+  {
+   "id": "ব্লক ১০",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "আম্মু, তুমি কার মাথায় হাত দিচ্ছ?"
+  },
+  {
+   "id": "ব্লক ১১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মুর হাত থেমে গেল। একবার আমার দিকে তাকাল। একবার খালি পিঁড়ির দিকে।"
+  },
+  {
+   "id": "ব্লক ১২",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "তুই… তুই তো এইমাত্র এখানে বসলি। আমি তোর চুলে হাত দিলাম। ভেজা চুল।"
+  },
+  {
+   "id": "ব্লক ১৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমার চুল শুকনো। খটখটে শুকনো। <short pause> পিঁড়িটায় হাত দিলাম। ভেজা আর ঠান্ডা।"
+  },
+  {
+   "id": "ব্লক ১৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আর তখনই খালি পিঁড়ি থেকে আমার গলা বলল… <long pause>"
+  },
+  {
+   "id": "ব্লক ১৫",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "মা, আরেক মুঠ ভাত দাও।"
+  },
+  {
+   "id": "ব্লক ১৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু হাতা তুলেছিল। হাতাটা হাত থেকে পড়ে গেল। ভাত ছড়িয়ে গেল মেঝেতে। <short pause> আর ছড়ানো ভাতের ওপর একটা ছোট পায়ের ছাপ পড়ল। তারপর আরেকটা। দরজার দিকে।"
+  },
+  {
+   "id": "ব্লক ১৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তখনই আমার গলার ভেতরটা শিরশির করে উঠল। যেন এক ঢোক বরফ পানি আটকে আছে।"
+  },
+  {
+   "id": "ব্লক ১৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আসল কথাটা আমি চেপে যাচ্ছিলাম। আম্মুর ডাক আমি শুনেছিলাম। দুইবার। রাগ করে চুপ ছিলাম। সে আমাকে মেলায় যেতে দেয়নি।"
+  },
+  {
+   "id": "ব্লক ১৯",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "কে সাড়া দিল, বউমা?"
+  },
+  {
+   "id": "ব্লক ২০",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "কেউ না, আম্মা। মন্টুই তো।"
+  },
+  {
+   "id": "ব্লক ২১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদি ভাতের ওপরের ছাপ দুইটা দেখল। অনেকক্ষণ। তারপর দরজায় খিল দিল।"
+  },
+  {
+   "id": "ব্লক ২২",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "শোন। যে গলা পড়ে থাকে, সেটা অন্য কেউ তুলে নেয়। তিনবার তুলে নিলে, গলাটা তার হয়ে যায়।"
+  },
+  {
+   "id": "ব্লক ২৩",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "আর আমার?"
+  },
+  {
+   "id": "ব্লক ২৪",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "তোর আর থাকে না।"
+  },
+  {
+   "id": "ব্লক ২৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি গলা খাঁকারি দিলাম। শব্দটা ঠিকই হলো। শুধু একটু যেন কম।"
+  },
+  {
+   "id": "ব্লক ২৬",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "আজ একবার গেছে। আর দুইবার। <short pause> বউমা, আমি না বলা পর্যন্ত ছেলের নাম ধরে ডাকবে না।"
+  },
+  {
+   "id": "ব্লক ২৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সেই রাতে আমি আম্মুর পাশে শুলাম। মাঝরাতে ঘুম ভাঙল। জানালার ওপাশে কেউ নিচু গলায় কী যেন বলছে।"
+  },
+  {
+   "id": "ব্লক ২৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কান পাতলাম। আমারই গলা। একটাই কথা বারবার অভ্যাস করছে। <long pause>"
+  },
+  {
+   "id": "ব্লক ২৯",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আসছি, মা। আসছি, মা। আসছি…"
+  },
+  {
+   "id": "ব্লক ৩০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তারপর গলাটা থামল। জানালার ফাঁকে একটা ভেজা আঙুল ঢুকল। <short pause> সে জানে আমি জেগে আছি।"
+  },
+  {
+   "id": "ব্লক ৩১",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "তুমি তো সাড়া দাও না। ডাক পইড়া থাকে। আমি কুড়ায় নিই।"
+  },
+  {
+   "id": "ব্লক ৩২",
+   "speaker": "Speaker 1",
+   "style": "ফিসফিস",
+   "text": "ওটা আমার ডাক। আমার আম্মুর।"
+  },
+  {
+   "id": "ব্লক ৩৩",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "কাইল থাইকা আমার।"
+  },
+  {
+   "id": "ব্লক ৩৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "জানালার পাল্লাটা নিজে নিজে বন্ধ হয়ে গেল। ভেতরের দিকে রয়ে গেল পানির পাঁচটা দাগ।"
+  },
+  {
+   "id": "ব্লক ৩৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি আম্মুর আঁচল মুঠো করে ধরে রাখলাম। ভোর পর্যন্ত ছাড়িনি।"
+  },
+  {
+   "id": "ব্লক ৩৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সকালে দেখি, আমার চটিজোড়া দরজার বাইরে। কাদা মাখা। কেউ পরে বিলের দিক পর্যন্ত গিয়েছিল। <short pause> আবার ফিরেও এসেছে।"
+  },
+  {
+   "id": "ব্লক ৩৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু চটি দুইটা হাতে নিয়ে অনেকক্ষণ তাকিয়ে রইল। তারপর আমাকে কিছু না বলে পুকুরে ধুতে গেল।"
+  },
+  {
+   "id": "ব্লক ৩৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সকালে রাকিব এল। পুকুরপাড়ে বসে ওকে সব বললাম। ও খুব মন দিয়ে শুনল।"
+  },
+  {
+   "id": "ব্লক ৩৯",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "ভালোই তো! আমার আম্মা ডাকলে ওরে পাঠায়ে দিস! আজকে গোবর ফেলতে হবে!"
+  },
+  {
+   "id": "ব্লক ৪০",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "রাকিব, ও আমার গলা নিয়ে নিচ্ছে!"
+  },
+  {
+   "id": "ব্লক ৪১",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "নিক না একদিন! গোবর ফেলার পরে ফেরত দিবে!"
+  },
+  {
+   "id": "ব্লক ৪২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "রাকিব বিশ্বাস করেনি। ও ঠিক করল, পরীক্ষা নেবে। আমি মুখে গামছা বেঁধে বসলাম। দুই হাতে মুখ চেপে ধরলাম।"
+  },
+  {
+   "id": "ব্লক ৪৩",
+   "speaker": "Speaker 4",
+   "style": "রাকিব চুপিচুপি",
+   "text": "আমি তোর আম্মুর গলা করে ডাকব। দেখি, কে সাড়া দেয়!"
+  },
+  {
+   "id": "ব্লক ৪৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি মাথা নেড়ে না করলাম। ও ততক্ষণে বাঁশঝাড়ের দিকে মুখ করে ফেলেছে। <short pause> রাকিব মেয়েদের গলা একদম পারে না।"
+  },
+  {
+   "id": "ব্লক ৪৫",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "মন্টুউউ! ভাত খাবি আয়!"
+  },
+  {
+   "id": "ব্লক ৪৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কিছুই হলো না। রাকিব হাসল না, তবে বুক ফুলাল। ঠিক তখন পেছনের বাড়ি থেকে আরেকটা ডাক ভেসে এল। <short pause> এবার আসল আম্মু।"
+  },
+  {
+   "id": "ব্লক ৪৭",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "মন্টু! কই গেলি, বাবা?"
+  },
+  {
+   "id": "ব্লক ৪৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদির কথা আম্মু ভুলে গেছে। আমি মুখ চেপে ধরে আছি। দশটা আঙুল দিয়ে। <long pause>"
+  },
+  {
+   "id": "ব্লক ৪৯",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আসছি, মা!"
+  },
+  {
+   "id": "ব্লক ৫০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "শব্দটা এল বাঁশঝাড়ের ভেতর থেকে। আর শুকনো পাতার ওপর দিয়ে ছোট ছোট পা হাঁটতে লাগল। আমাদের বাড়ির দিকে।"
+  },
+  {
+   "id": "ব্লক ৫১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "রাকিবের দিকে ফিরলাম। রাকিব নেই। অনেক দূরে, রাস্তার মাথায়, একটা নীল কুর্তা।"
+  },
+  {
+   "id": "ব্লক ৫২",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "আমি দৌড়াই নাই! জোরে হাঁটছি! হাঁটাটা একটু লাফায়ে লাফায়ে হইছে!"
+  },
+  {
+   "id": "ব্লক ৫৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি ওকে ডাকতে গেলাম। রাকিব! <short pause> মুখ খুলল। গলা থেকে বের হলো শুধু বাতাস, আর একটুখানি ভাঙা শব্দ।"
+  },
+  {
+   "id": "ব্লক ৫৪",
+   "speaker": "Speaker 1",
+   "style": "ফিসফিস",
+   "text": "রাকিব… দাঁড়া…"
+  },
+  {
+   "id": "ব্লক ৫৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দুইবার গেছে। আর একবার।"
+  },
+  {
+   "id": "ব্লক ৫৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ও ফিরে এল। আমার মুখের দিকে তাকিয়ে রইল। তারপর নিজের গামছাটা আমার গলায় পেঁচিয়ে দিল। যেন গলাটা বেঁধে রাখা যায়।"
+  },
+  {
+   "id": "ব্লক ৫৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বাড়ি ফিরে দেখি, টুনি উঠোনে বসে পুতুলকে ভাত খাওয়াচ্ছে। আমাকে দেখে ভুরু কুঁচকাল।"
+  },
+  {
+   "id": "ব্লক ৫৮",
+   "speaker": "Speaker 6",
+   "style": "টুনি",
+   "text": "তুমি আবার বাইরে থেকে আসলা কেন? তুমি তো ভেতরে গেলা!"
+  },
+  {
+   "id": "ব্লক ৫৯",
+   "speaker": "Speaker 1",
+   "style": "ফিসফিস",
+   "text": "কখন গেলাম?"
+  },
+  {
+   "id": "ব্লক ৬০",
+   "speaker": "Speaker 6",
+   "style": "টুনি",
+   "text": "এখনই। আম্মু বলছে হাত ধুতে, তুমি বলছ আসছি মা। <short pause> আম্মুকে মা বলো কেন? ঢং!"
+  },
+  {
+   "id": "ব্লক ৬১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কথাটা তখন আমার কানে গেল না। আমি ঘরের দিকে তাকিয়ে ছিলাম। আমাদের ঘরের পর্দাটা দুলছে। বাতাস নেই।"
+  },
+  {
+   "id": "ব্লক ৬২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আব্বু বাজার থেকে ফিরলেন। সব শুনলেন। তারপর চশমাটা মুছলেন। অনেকক্ষণ ধরে।"
+  },
+  {
+   "id": "ব্লক ৬৩",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "শীতের দিনে গলা বসে। আর বাঁশঝাড়ে শব্দ ফিরে আসে। একে বলে প্রতিধ্বনি।"
+  },
+  {
+   "id": "ব্লক ৬৪",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "প্রতিধ্বনি আগে আগে আসে?"
+  },
+  {
+   "id": "ব্লক ৬৫",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "আম্মা, তোমার সব কথায় ভূত। আচ্ছা, আমি ডাকি। দেখো কী হয়। <short pause> মন্টু!"
+  },
+  {
+   "id": "ব্লক ৬৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি চুপ। উঠোন চুপ। বাঁশঝাড় চুপ। আব্বু হাসিমুখে দাদির দিকে তাকালেন।"
+  },
+  {
+   "id": "ব্লক ৬৭",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "দেখলে? কিছু না।"
+  },
+  {
+   "id": "ব্লক ৬৮",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "বাপের ডাক ওর লাগে না। ওর লাগে মায়ের ডাক।"
+  },
+  {
+   "id": "ব্লক ৬৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আব্বু আর হাসলেন না। কারণ পর্দার ওপাশে কেউ ফিক করে হেসেছে।"
+  },
+  {
+   "id": "ব্লক ৭০",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "বউমা, চুলার ছাই আনো।"
+  },
+  {
+   "id": "ব্লক ৭১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদি দোরগোড়ায় পাতলা করে ছাই ছিটিয়ে দিল। কেউ ঢুকলে ছাপ পড়বে। বের হলেও পড়বে।"
+  },
+  {
+   "id": "ব্লক ৭২",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "খামোখা ঘর নোংরা করা।"
+  },
+  {
+   "id": "ব্লক ৭৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমরা ঘরের ভেতরে বসে থাকলাম। দরজা খোলা। চোখ ছাইয়ের ওপর। <short pause> ভুলু হঠাৎ কান খাড়া করল। তার লেজ আর নড়ছে না।"
+  },
+  {
+   "id": "ব্লক ৭৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ছাইয়ের ওপর একটা ছোট পায়ের ছাপ ফুটে উঠল। বাইরে থেকে ভেতরে। তারপর আরেকটা। কোনো পা নেই, শুধু ছাপ। <long pause>"
+  },
+  {
+   "id": "ব্লক ৭৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ছাপগুলো আব্বুর পাশ দিয়ে গেল। আমার পাশ দিয়ে গেল। আম্মুর আঁচলের কাছে গিয়ে থামল।"
+  },
+  {
+   "id": "ব্লক ৭৬",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "বাতাস। এইটা… বাতাস।"
+  },
+  {
+   "id": "ব্লক ৭৭",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "বাতাসের পায়ে পাঁচটা আঙুল থাকে?"
+  },
+  {
+   "id": "ব্লক ৭৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমরা অনেকক্ষণ বসে থাকলাম। বের হওয়ার কোনো ছাপ আর পড়ল না।"
+  },
+  {
+   "id": "ব্লক ৭৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সেদিন বাড়িতে নতুন নিয়ম হলো। আম্মু আমাকে ডাকবে না। দরকার হলে টিনের থালায় দুইটা টোকা দেবে।"
+  },
+  {
+   "id": "ব্লক ৮০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দুপুর গেল টোকায়। গোসলের টোকা। ভাতের টোকা। রাকিব উঠোনের গেটে লাঠি হাতে বসে থাকল।"
+  },
+  {
+   "id": "ব্লক ৮১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ভুলুকে বাঁধা হলো আমার পায়ের কাছে। দাদি বলল, কুকুর আসল ছেলে চেনে। ভুলু আমার পা চাটল, তারপর খালি জায়গার দিকে তাকিয়ে গরগর করল।"
+  },
+  {
+   "id": "ব্লক ৮২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু অনেকবার মুখ খুলল। আমার নামের প্রথম অক্ষরটা বের হয়, আর সে ঠোঁট কামড়ে থামে। একবার আঁচলে চোখ মুছল।"
+  },
+  {
+   "id": "ব্লক ৮৩",
+   "speaker": "Speaker 1",
+   "style": "আবেগ",
+   "text": "আমি তখন বুঝলাম, এই ডাকটা আমি রোজ কতবার শুনি। আর কতবার শুনেও না শোনার ভান করি।"
+  },
+  {
+   "id": "ব্লক ৮৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দুপুরে গোসল করতে গেলাম পুকুরে। রাকিব পাড়ে বসে পাহারা দিচ্ছে। পানিটা স্থির। আমার মুখ দেখা যাচ্ছে।"
+  },
+  {
+   "id": "ব্লক ৮৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি ঠোঁট চেপে আছি। <short pause> পানির ভেতরের মুখটার ঠোঁট নড়ছে। <long pause>"
+  },
+  {
+   "id": "ব্লক ৮৬",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আজকেই শেষ।"
+  },
+  {
+   "id": "ব্লক ৮৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি এক লাফে ঘাটে উঠলাম। পানিতে ঢেউ উঠল। ঢেউ থামলে দেখি, ভেতরের ছেলেটা তখনও ডুবে ডুবে আমার দিকে তাকিয়ে। আমি তো তখন পাড়ে।"
+  },
+  {
+   "id": "ব্লক ৮৮",
+   "speaker": "Speaker 6",
+   "style": "টুনি",
+   "text": "ভাইয়া, আমি ডাকলে দোষ নাই তো? আমি তো আম্মু না। <short pause> ভাইয়া!"
+  },
+  {
+   "id": "ব্লক ৮৯",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "কী রে?"
+  },
+  {
+   "id": "ব্লক ৯০",
+   "speaker": "Speaker 6",
+   "style": "টুনি",
+   "text": "কিছু না। দেখলাম তোমার গলা আছে কি না। অল্প আছে।"
+  },
+  {
+   "id": "ব্লক ৯১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বিকেলে আব্বু ঠিক করলেন, আর না। আমাকে নিয়ে নানির বাড়ি যাবেন। আজই।"
+  },
+  {
+   "id": "ব্লক ৯২",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "বাঁশঝাড় নাই, বিল নাই, ভূতও নাই। ব্যাগ গোছাও।"
+  },
+  {
+   "id": "ব্লক ৯৩",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "যে গলার পিছে লাগছে, সে রাস্তা চেনে।"
+  },
+  {
+   "id": "ব্লক ৯৪",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "ভ্যানের রাস্তাও চেনে? চিনুক। ভাড়া তো দিবে না।"
+  },
+  {
+   "id": "ব্লক ৯৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সন্ধ্যার আগে ভ্যানে উঠলাম। আম্মু, আমি, আব্বু। পেছনে পা ঝুলিয়ে রাকিব। ওকে কেউ নেয়নি। ও নিজেই উঠেছে।"
+  },
+  {
+   "id": "ব্লক ৯৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "গ্রাম পেছনে পড়ে যাচ্ছে। বটগাছ। স্কুল। ইটভাটা। আম্মুর মুখে অনেকক্ষণ পরে একটু হাসি।"
+  },
+  {
+   "id": "ব্লক ৯৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তখন রাকিব আমার জামা ধরে টানল। ভ্যানের পাটাতনে আমার পাশের জায়গাটা ভিজছে। গোল হয়ে। <short pause> সেখান থেকে দুইটা ছোট পায়ের মতো পানি ঝুলে নিচে পড়ছে। <long pause>"
+  },
+  {
+   "id": "ব্লক ৯৮",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "নানির বাড়ি কতদূর, মা?"
+  },
+  {
+   "id": "ব্লক ৯৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু চোখ বন্ধ করে ফেলল। উত্তর দিল না। আব্বু ভ্যানওয়ালাকে বললেন, জোরে চালাও। এত জোরে চালাল যে চেন ছিঁড়ে গেল।"
+  },
+  {
+   "id": "ব্লক ১০০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "চারদিক অন্ধকার হয়ে আসছে। ধানক্ষেত থেকে কুয়াশা উঠছে। আব্বু চেন লাগাচ্ছেন। আমার হাতে টর্চ নেই, তাই আমি রাকিবের সাথে রাস্তার ধারের খড়ের গাদার পাশে গেলাম, একটা লাঠি খুঁজতে।"
+  },
+  {
+   "id": "ব্লক ১০১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "গাদার ওপাশে মাত্র দুই মিনিট। <short pause> মায়েদের জন্য দুই মিনিট অনেক লম্বা।"
+  },
+  {
+   "id": "ব্লক ১০২",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "গেল কই ছেলেটা? এই তো ছিল…"
+  },
+  {
+   "id": "ব্লক ১০৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি শুনলাম। আমি দৌড়ালাম। আমি চিৎকার করতে চাইলাম, আম্মু, ডেকো না! গলা থেকে শব্দ বের হলো না।"
+  },
+  {
+   "id": "ব্লক ১০৪",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "মন্টু! ও মন্টু! <long pause>"
+  },
+  {
+   "id": "ব্লক ১০৫",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আসছি, মা! এই তো আমি!"
+  },
+  {
+   "id": "ব্লক ১০৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তিনবার।"
+  },
+  {
+   "id": "ব্লক ১০৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি ভ্যানের কাছে পৌঁছে গলায় হাত দিলাম। গলা নড়ছে। ঠোঁট নড়ছে। কোনো শব্দ নেই। ফিসফিস পর্যন্ত না।"
+  },
+  {
+   "id": "ব্লক ১০৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আর ওই গলাটা আর ভাঙা নেই। পরিষ্কার। জোরালো। আমার চেয়েও বেশি আমার মতো।"
+  },
+  {
+   "id": "ব্লক ১০৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ভ্যান আর সামনে গেল না। হেঁটে বাড়ি ফিরলাম। ফিরে দেখি, বাড়ির দরজা ভেতর থেকে আটকানো। দাদি খুলল। তার মুখ সাদা।"
+  },
+  {
+   "id": "ব্লক ১১০",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "তোরা আসার আগে উঠানে আইসা ডাকছে, দাদি, দুয়ার খোলো। <short pause> গলা মন্টুর। আমি খুলি নাই।"
+  },
+  {
+   "id": "ব্লক ১১১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু ঘরের সব জানালা বন্ধ করল। আমাকে বুকে চেপে বসে রইল। দাদি দোরগোড়ায়। আব্বু হাতে টর্চ। রাকিবকে বাড়ি পাঠানো হলো।"
+  },
+  {
+   "id": "ব্লক ১১২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "রাত নয়টার দিকে দরজায় টোকা পড়ল। খুব নরম। নিচের দিকে। ছোট কারও হাত।"
+  },
+  {
+   "id": "ব্লক ১১৩",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "মা, দরজা খোলো। খুব শীত।"
+  },
+  {
+   "id": "ব্লক ১১৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মুর শরীর কেঁপে উঠল। আমি তার কোলেই। সে আমাকে দেখছে, ছুঁয়ে আছে। তবু ওই গলা শুনে তার হাত আলগা হয়ে যাচ্ছে।"
+  },
+  {
+   "id": "ব্লক ১১৫",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "মা, আমার পা ঠান্ডা হয়ে গেছে। আমাকে বাইরে রাখবা?"
+  },
+  {
+   "id": "ব্লক ১১৬",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "আমার ছেলে বাইরে… ছেলেটার শীত লাগছে…"
+  },
+  {
+   "id": "ব্লক ১১৭",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "কী বলছ? ছেলে তোমার কোলে!"
+  },
+  {
+   "id": "ব্লক ১১৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু যেন আব্বুর কথা শুনল না। উঠে দাঁড়াল। আমি তার শাড়ি টেনে ধরলাম। বলতে চাইলাম, আমি এখানে। <short pause> মুখ থেকে শুধু বাতাস।"
+  },
+  {
+   "id": "ব্লক ১১৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মুর হাত খিলের ওপর। <long pause>"
+  },
+  {
+   "id": "ব্লক ১২০",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "খোলো, মা…"
+  },
+  {
+   "id": "ব্লক ১২১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আর ঠিক তখন আমার মনে পড়ল টুনির কথা।"
+  },
+  {
+   "id": "ব্লক ১২২",
+   "speaker": "Speaker 6",
+   "style": "টুনি",
+   "text": "আম্মুকে মা বলো কেন?"
+  },
+  {
+   "id": "ব্লক ১২৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি আম্মুর হাতের তালুটা টেনে নিলাম। আঙুল দিয়ে লিখলাম। আ। ম্মু।"
+  },
+  {
+   "id": "ব্লক ১২৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু তালুর দিকে তাকিয়ে রইল। তারপর দরজার দিকে। খিল থেকে হাতটা আস্তে নেমে এল।"
+  },
+  {
+   "id": "ব্লক ১২৫",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "আমার ছেলে… আমাকে মা ডাকে না।"
+  },
+  {
+   "id": "ব্লক ১২৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দরজার ওপাশে টোকা থেমে গেল।"
+  },
+  {
+   "id": "ব্লক ১২৭",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "জন্ম থেকে সে আমাকে আম্মু ডাকে। রাগ করলেও আম্মু। জ্বরের ঘোরেও আম্মু। <short pause> তুমি কে?"
+  },
+  {
+   "id": "ব্লক ১২৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "অনেকক্ষণ কোনো শব্দ নেই। তারপর একটা কান্না। আমার গলায়, কিন্তু আমার কান্না না।"
+  },
+  {
+   "id": "ব্লক ১২৯",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "তাইলে… আমার মা কই?"
+  },
+  {
+   "id": "ব্লক ১৩০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তারপর টোকা নেই। কান্না নেই। অনেকক্ষণ। আব্বু ভাবলেন, চলে গেছে।"
+  },
+  {
+   "id": "ব্লক ১৩১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমাকে খাটে শোয়াতে গিয়ে আম্মু থেমে গেল। আমার লেপটা উঁচু হয়ে আছে। ভেতরে কেউ শুয়ে আছে। লেপটা উঠছে, নামছে। <long pause>"
+  },
+  {
+   "id": "ব্লক ১৩২",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আমার শীত করে।"
+  },
+  {
+   "id": "ব্লক ১৩৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আব্বু এক টানে লেপ সরালেন। কেউ নেই। তোশকে আমার মাপের একটা ভেজা দাগ। আর বালিশের ওপর কচুরিপানার শিকড়।"
+  },
+  {
+   "id": "ব্লক ১৩৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদি দাগটার দিকে তাকাল। তার চোখ আমাদের দিকে না, অনেক পুরোনো কোনো দিনের দিকে।"
+  },
+  {
+   "id": "ব্লক ১৩৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ওই একটা কথায় আমাদের ঘরের ভয়টা বদলে গেল। আম্মুর চোখে পানি। দাদি আস্তে আস্তে মেঝেতে বসে পড়ল।"
+  },
+  {
+   "id": "ব্লক ১৩৬",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "মা বলে ডাকে… পানিতে ভেজা চুল… বউমা, এ তো সালেহার খোকন।"
+  },
+  {
+   "id": "ব্লক ১৩৭",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "কোন সালেহা? বিলের ধারের সেই বুড়ি?"
+  },
+  {
+   "id": "ব্লক ১৩৮",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "চল্লিশ বছর আগের কথা। খোকন তোর মন্টুর সমান। একদিন মায়ের ওপর রাগ করল।"
+  },
+  {
+   "id": "ব্লক ১৩৯",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "সন্ধ্যায় সালেহা ডাকল। একবার। দুইবার। ছেলে খালের ঘাটে নৌকার খোলে শুয়ে আছে। শুনছে। সাড়া দিচ্ছে না।"
+  },
+  {
+   "id": "ব্লক ১৪০",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "মা ভাবল, ছেলে পাড়ায় খেলছে। রাতে ছেলে ঘুমিয়ে পড়ল। বাঁধন আলগা ছিল। নৌকা ভেসে গেল বিলে। <short pause> সে আর ফেরেনি।"
+  },
+  {
+   "id": "ব্লক ১৪১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি রাগ করে লেপের নিচে ছিলাম। সে রাগ করে নৌকায় ছিল। <short pause> আমার বুকের ভেতরটা ভারী হয়ে গেল।"
+  },
+  {
+   "id": "ব্লক ১৪২",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "সালেহা তিন দিন তিন রাত বিলের ধারে দাঁড়িয়ে ডেকেছিল। চতুর্থ দিন থেমে গেল। তারপর আর কোনোদিন ওই নাম মুখে নেয়নি।"
+  },
+  {
+   "id": "ব্লক ১৪৩",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "যার মা ডাকে না, সে কোথায় যাবে? যে বাড়িতে মায়ের ডাক ফাঁকা পড়ে থাকে, সেখানে গিয়ে সাড়া দেয়।"
+  },
+  {
+   "id": "ব্লক ১৪৪",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "আম্মা, চল্লিশ বছর! এত বছর কই ছিল?"
+  },
+  {
+   "id": "ব্লক ১৪৫",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "ঘুরছে। হাওলাদার বাড়ির ছোট মেয়েটা গত শীতে হঠাৎ বোবা হয়ে গেল, মনে আছে? <short pause> ডাক্তার কিছু পায় নাই। ওর মাও কইছিল, মেয়ে নাকি মুখ বন্ধ রাইখাই সাড়া দিছে।"
+  },
+  {
+   "id": "ব্লক ১৪৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ঘরে কেউ আর কথা বলল না। হাওলাদারের মেয়েটা তখনও শুধু হাত নেড়ে কথা বলে। আমি নিজের গলা চেপে ধরলাম।"
+  },
+  {
+   "id": "ব্লক ১৪৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি জিজ্ঞেস করতে চাইলাম, তাহলে উপায়? শব্দ বের হলো না। আম্মুই জিজ্ঞেস করল।"
+  },
+  {
+   "id": "ব্লক ১৪৮",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "উপায় একটাই। যার ছেলে, সে ডাকবে। নাম ধরে। ছেলে তার নিজের গলায় সাড়া দিলে, পরের গলা ছেড়ে দেবে।"
+  },
+  {
+   "id": "ব্লক ১৪৯",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "আর যদি না ডাকে?"
+  },
+  {
+   "id": "ব্লক ১৫০",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "তিনবার নিছে, তবে ভোর পর্যন্ত কাঁচা থাকে। সূর্য উঠলে পাকা হয়ে যাবে।"
+  },
+  {
+   "id": "ব্লক ১৫১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দরজা খুলে দেখি, উঠোন ফাঁকা। শুধু দোরগোড়ায় এক খাবলা কাদা আর কচুরিপানার একটা পাতা।"
+  },
+  {
+   "id": "ব্লক ১৫২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আব্বু টর্চ নিলেন। দাদি লাঠি। গেটের কাছে দেখি রাকিব, গায়ে দুইটা চাদর। ও বাড়ি যায়নি।"
+  },
+  {
+   "id": "ব্লক ১৫৩",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "আমিও যাব। আমার ছেলে আমি চোখের আড়াল করব না।"
+  },
+  {
+   "id": "ব্লক ১৫৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বের হওয়ার আগে আম্মু আমার কবজিতে ভুলুর পুরোনো ঘুঙুরটা বেঁধে দিল।"
+  },
+  {
+   "id": "ব্লক ১৫৫",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "আমি আর ডাকব না। তুই বাজাবি। আমি শুনলেই বুঝব, তুই আছিস।"
+  },
+  {
+   "id": "ব্লক ১৫৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি হাতটা নাড়লাম। ঝুনঝুন। আম্মু হাসতে গিয়ে কেঁদে ফেলল।"
+  },
+  {
+   "id": "ব্লক ১৫৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বিলের ধারের পথটা লম্বা। দুই পাশে ধান কাটা মাঠ। কুয়াশায় দশ হাত দূরের কিছু দেখা যায় না।"
+  },
+  {
+   "id": "ব্লক ১৫৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "প্রথম বাড়িটা পার হচ্ছি, ভেতরে এক মা ঘুমের ঘোরে ছেলেকে ডাকল। <short pause> ছেলে কিছু বলার আগেই রাস্তার পাশ থেকে আমার গলা বলল, আসছি মা।"
+  },
+  {
+   "id": "ব্লক ১৫৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদি লাঠি ঠুকল টিনের বেড়ায়।"
+  },
+  {
+   "id": "ব্লক ১৬০",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "ও বউ! ছেলেরে আগে সাড়া দিতে কও!"
+  },
+  {
+   "id": "ব্লক ১৬১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমরা আরও জোরে হাঁটলাম।"
+  },
+  {
+   "id": "ব্লক ১৬২",
+   "speaker": "Speaker 4",
+   "style": "রাকিব চুপিচুপি",
+   "text": "মন্টু, তুই কথা বলতে পারিস না। তাই আমি দুইজনের কথা বলতেছি। তুই বলতেছিস, রাকিব, তুই অনেক সাহসী। আমি বলতেছি, আরে না না।"
+  },
+  {
+   "id": "ব্লক ১৬৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "মাঝপথে আমাদের পেছনে পায়ের শব্দ যোগ হলো। আমরা থামি, সেটাও থামে।"
+  },
+  {
+   "id": "ব্লক ১৬৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তারপর বাতাস ছাড়াই হারিকেনটা নিভে গেল। চারদিক কালো। দাদি দিয়াশলাই খুঁজছে। আমি শুনছি, অন্ধকারে কেউ একজন একজন করে আমাদের গুনছে।"
+  },
+  {
+   "id": "ব্লক ১৬৫",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "এক… দুই… তিন… চার… পাঁচ…"
+  },
+  {
+   "id": "ব্লক ১৬৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমরা মানুষ পাঁচজন। <short pause> সে থামল না।"
+  },
+  {
+   "id": "ব্লক ১৬৭",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "ছয়।"
+  },
+  {
+   "id": "ব্লক ১৬৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আলো জ্বলল। পাঁচজন। ভুলু রাস্তার ঠিক মাঝখানে দাঁড়িয়ে খালি জায়গাটার দিকে ঘেউ ঘেউ করছে।"
+  },
+  {
+   "id": "ব্লক ১৬৯",
+   "speaker": "Speaker 4",
+   "style": "রাকিব চুপিচুপি",
+   "text": "একটা কথা! ও তোর আম্মুরে মা ডাকে। তাইলে ও তোর ভাই হয় না? তাইলে ঈদের মাংস দুই ভাগ হবে!"
+  },
+  {
+   "id": "ব্লক ১৭০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি ওর দিকে তাকালাম। ও খুব চিন্তিত। তারপর ওর মুখটা হঠাৎ সাদা হয়ে গেল। ও আমার ডান পাশে তাকিয়ে আছে। <long pause>"
+  },
+  {
+   "id": "ব্লক ১৭১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমার ডান পাশে কেউ হাঁটছে। আমার সমান লম্বা। মাথা থেকে টপটপ করে পানি পড়ছে।"
+  },
+  {
+   "id": "ব্লক ১৭২",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "ভাই… আমার মা কি আমারে চিনবে?"
+  },
+  {
+   "id": "ব্লক ১৭৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তারপর সে আরেকটু কাছে এল। তার গা থেকে পুকুরের তলার গন্ধ।"
+  },
+  {
+   "id": "ব্লক ১৭৪",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "না চিনলে, তোর আম্মুরে আমারে দিবি? তোর গলা তুই নিয়া যা।"
+  },
+  {
+   "id": "ব্লক ১৭৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি দাঁড়িয়ে গেলাম। গলা ফেরত। এখনই। শুধু একবার মাথা নাড়লেই।"
+  },
+  {
+   "id": "ব্লক ১৭৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সামনে কুয়াশার ভেতর আম্মুর পিঠ। হাতে হারিকেন। আমি অনেকক্ষণ সেই পিঠের দিকে তাকিয়ে রইলাম। <short pause> তারপর মাথা নাড়লাম। না।"
+  },
+  {
+   "id": "ব্লক ১৭৭",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "গলা ছাড়া থাকবি?"
+  },
+  {
+   "id": "ব্লক ১৭৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি মাথা নাড়লাম। হ্যাঁ।"
+  },
+  {
+   "id": "ব্লক ১৭৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সে আর কিছু বলল না। শুধু দাঁড়িয়ে রইল। ভুলু দাঁত বের করল। আমি ভুলুর গলার বেল্ট ধরে সামনে হাঁটলাম।"
+  },
+  {
+   "id": "ব্লক ১৮০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "রাকিব আমার বাঁ পাশে চলে এল। তারপর আর একটু বাঁয়ে। প্রায় ধানক্ষেতে।"
+  },
+  {
+   "id": "ব্লক ১৮১",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "ভাই! আমার গলা নিবা না! এইটা ভাঙা গলা! বিশ্বাস না হইলে শোনো! কুউউ!"
+  },
+  {
+   "id": "ব্লক ১৮২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সে শুনল না। আমার দিকেই তাকিয়ে রইল। আমি কথা বলতে পারি না। শুধু মাথা নাড়লাম। হ্যাঁ, চিনবে।"
+  },
+  {
+   "id": "ব্লক ১৮৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সালেহা দাদির ঘরটা বিলের একদম কিনারে। টিনের চাল। এক কোণে কুপি জ্বলছে। তিনি দাওয়ায় বসে সুপারি কাটছিলেন।"
+  },
+  {
+   "id": "ব্লক ১৮৪",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "এত রাইতে কে? বড় বু? তুমি?"
+  },
+  {
+   "id": "ব্লক ১৮৫",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "সালেহা, তোমার কাছে একটা জিনিস চাইতে আইছি। একবার খোকনরে ডাকো।"
+  },
+  {
+   "id": "ব্লক ১৮৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সরতা থেমে গেল। বুড়ি অনেকক্ষণ দাদির দিকে চেয়ে রইলেন। তারপর উঠে দরজার দিকে হাঁটলেন।"
+  },
+  {
+   "id": "ব্লক ১৮৭",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "যাও গা। রাইত হইছে।"
+  },
+  {
+   "id": "ব্লক ১৮৮",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "সে ঘুরতেছে, সালেহা। ঘরে ঘরে গিয়া অন্যের মায়েরে মা ডাকতেছে।"
+  },
+  {
+   "id": "ব্লক ১৮৯",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "মিছা কথা কইও না। আমার পোলা গেছে। গেছে তো গেছেই।"
+  },
+  {
+   "id": "ব্লক ১৯০",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "চাচি, আমার ছেলের গলা নাই। আপনার ছেলে নিয়ে গেছে। আপনি একবার ডাকেন। <short pause> আমি হাতজোড় করছি।"
+  },
+  {
+   "id": "ব্লক ১৯১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বুড়ি আমার দিকে তাকালেন। আমি মুখ খুলে দেখালাম। কিছু নেই। তাঁর ঠোঁট কাঁপল, কিন্তু মাথা নাড়লেন।"
+  },
+  {
+   "id": "ব্লক ১৯২",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "পারুম না গো মা। ডাকলে যদি সাড়া না দেয়? <sigh> চল্লিশ বছর আগে দিছিল না। আবার না দিলে আমি আর বাঁচুম না।"
+  },
+  {
+   "id": "ব্লক ১৯৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তিনি ঘরের কোনা থেকে একটা টিনের বাক্স টেনে আনলেন। ভেতরে একটা ছোট লাল গেঞ্জি, একটা টিনের বাঁশি, আর শুকনা একটা কচুরিফুল।"
+  },
+  {
+   "id": "ব্লক ১৯৪",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "হেই দিন ওর জ্বর আছিল। আমি বকছিলাম, পানিত নামছস ক্যান? ও মুখ ফুলায়া ঘাটে গেল।"
+  },
+  {
+   "id": "ব্লক ১৯৫",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "সাঁঝে ডাকলাম। রা নাই। আমি ভাবলাম, থাক, রাগ পড়লে নিজেই আইব। <sigh> আমি চুলায় ফিরা গেলাম।"
+  },
+  {
+   "id": "ব্লক ১৯৬",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "যদি আর একবার ডাকতাম। আর একটা বার। ঘাট তো আছিল বিশ হাত।"
+  },
+  {
+   "id": "ব্লক ১৯৭",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "দোষ তোমার না, সালেহা।"
+  },
+  {
+   "id": "ব্লক ১৯৮",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "তাইলে কার? পোলার?"
+  },
+  {
+   "id": "ব্লক ১৯৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কেউ উত্তর দিল না। টিনের বাঁশিটা নিজে থেকে একবার বেজে উঠল। খুব আস্তে। বুড়ি বাক্সের ঢাকনা ঠাস করে বন্ধ করলেন।"
+  },
+  {
+   "id": "ব্লক ২০০",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "যাও। আমার ঘরে এইসব আইনো না।"
+  },
+  {
+   "id": "ব্লক ২০১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তিনি ভেতরে গিয়ে দরজা লাগিয়ে দিলেন। আমরা দাওয়ায় বসে রইলাম। শীতে দাঁত কাঁপছে।"
+  },
+  {
+   "id": "ব্লক ২০২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "দাদি দরজায় পিঠ ঠেকিয়ে বলল, সালেহা, আমি যাব না।"
+  },
+  {
+   "id": "ব্লক ২০৩",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "তুমি ভাবো, না ডাকলে সে মরে নাই। ডাকলে জানবা, সে আর নাই। তাই ডরাও। <short pause> কিন্তু পোলাটা যে চল্লিশ বছর বাইরে খাড়ায়া আছে।"
+  },
+  {
+   "id": "ব্লক ২০৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ভেতরে অনেকক্ষণ কোনো শব্দ নেই। তারপর খিল খোলার শব্দ। বুড়ি বেরিয়ে এসে আবার দাওয়ায় বসলেন। কিন্তু ডাকলেন না।"
+  },
+  {
+   "id": "ব্লক ২০৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "এর ওপরে কারও কিছু বলার ছিল না। আব্বু মাথা নিচু করলেন। দাদি বসে রইল। কুপির তেল ফুরিয়ে আসছে।"
+  },
+  {
+   "id": "ব্লক ২০৬",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "ওর আম্মা ডাকে না, তাই যায় না। <short pause> আমি হইলে আমিও যাইতে পারতাম না।"
+  },
+  {
+   "id": "ব্লক ২০৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "রাকিব কথাটা বলল আস্তে। ওর মুখে কোনো চালাকি ছিল না।"
+  },
+  {
+   "id": "ব্লক ২০৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু আমার পাশে বসে আমার পিঠে হাত রাখল। ফিসফিস করে বলল, যেন শুধু আমি শুনি।"
+  },
+  {
+   "id": "ব্লক ২০৯",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "গলা না ফিরলেও তুই আমার ছেলে। আমি টোকা দিয়া ডাকব। সারা জীবন।"
+  },
+  {
+   "id": "ব্লক ২১০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি তার হাতে আঙুল দিয়ে লিখলাম। মাফ। <short pause> মেলার রাগের জন্য না। যতবার শুনেও চুপ থেকেছি, তার জন্য।"
+  },
+  {
+   "id": "ব্লক ২১১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "পুব আকাশ তখনও কালো। কিন্তু দূরে প্রথম মোরগটা ডেকে উঠল। ভোর আসছে।"
+  },
+  {
+   "id": "ব্লক ২১২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু বুড়ির জন্য পানি আনতে ঘাটে নেমেছিল। ফিরতে দেরি হচ্ছে। <short pause> কুয়াশার ভেতর, বিলের দিক থেকে, তার গলা আসছে।"
+  },
+  {
+   "id": "ব্লক ২১৩",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "মন্টু? তুই পানির দিকে যাচ্ছিস কেন? দাঁড়া, বাবা!"
+  },
+  {
+   "id": "ব্লক ২১৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি দাওয়ায় দাঁড়িয়ে। আম্মুর কাছ থেকে বিশ হাত দূরে। <long pause>"
+  },
+  {
+   "id": "ব্লক ২১৫",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "আসছি, আম্মু!"
+  },
+  {
+   "id": "ব্লক ২১৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু। <short pause> সে শিখে গেছে। যে একটা কথায় আম্মু ওকে চিনেছিল, সেই কথাটাও আর আমার রইল না।"
+  },
+  {
+   "id": "ব্লক ২১৭",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "এদিকে আসো, আম্মু। এই তো আমি।"
+  },
+  {
+   "id": "ব্লক ২১৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কুয়াশার ভেতর ঘাটে একটা ছোট ডিঙি বাঁধা। গলুইয়ে একটা ছোট ছায়া বসে আছে। হাত বাড়িয়ে। আমার টুপির মতো টুপি।"
+  },
+  {
+   "id": "ব্লক ২১৯",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "থামো! থামো বলছি! ওটা মন্টু না!"
+  },
+  {
+   "id": "ব্লক ২২০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু ডিঙিতে পা দিল। দড়িটা আপনা থেকে খুলে গেল। <long pause>"
+  },
+  {
+   "id": "ব্লক ২২১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বাতাস নেই, বৈঠা নেই। তবু ডিঙি চলছে। বিলের মাঝখানের দিকে। চল্লিশ বছর আগে যেভাবে গিয়েছিল।"
+  },
+  {
+   "id": "ব্লক ২২২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি কবজি তুলে ঘুঙুর বাজালাম। ঝুনঝুন। ঝুনঝুন। আম্মু ঘুরে তাকাল। আমাকে দেখল ঘাটে। তারপর তাকাল পাশে বসা ছেলেটার দিকে। <short pause> তার মুখ থেকে রক্ত সরে গেল।"
+  },
+  {
+   "id": "ব্লক ২২৩",
+   "speaker": "Speaker 2",
+   "style": "আম্মু ভয়",
+   "text": "বাবা… আমি তো উঠে পড়ছি…"
+  },
+  {
+   "id": "ব্লক ২২৪",
+   "speaker": "Speaker 1",
+   "style": "নকল মন্টু",
+   "text": "নাইমো না, আম্মু। পানি অনেক।"
+  },
+  {
+   "id": "ব্লক ২২৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আব্বু দৌড়ালেন। কাদায় পা আটকে পড়ে গেলেন। টর্চটা নিভে গেল।"
+  },
+  {
+   "id": "ব্লক ২২৬",
+   "speaker": "Speaker 4",
+   "style": "রাকিব চুপিচুপি",
+   "text": "মন্টু! আমি সাঁতার পারি! অল্প! ডোবার মতো!"
+  },
+  {
+   "id": "ব্লক ২২৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি কোমর পানিতে নেমে গেলাম। দড়ির মাথাটা আঙুলে ছুঁয়ে গেল। ধরতে পারলাম না।"
+  },
+  {
+   "id": "ব্লক ২২৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ভুলু আমার পাশ দিয়ে পানিতে ঝাঁপ দিল। দড়ির মাথা দাঁতে কামড়ে ধরল। কিন্তু ডিঙি তাকেও টেনে নিয়ে যাচ্ছে।"
+  },
+  {
+   "id": "ব্লক ২২৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি ডাকলাম। আমার সমস্ত জোর দিয়ে ডাকলাম। আম্মু! আম্মু! <short pause> একটা শব্দও হলো না।"
+  },
+  {
+   "id": "ব্লক ২৩০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি বুড়ির আঁচল ধরে হাঁটুতে পড়ে গেলাম। আর শব্দ ছাড়াই বলতে থাকলাম। ডাকেন। ডাকেন।"
+  },
+  {
+   "id": "ব্লক ২৩১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তিনি আমার ঠোঁটের দিকে তাকিয়ে রইলেন। একটা বাচ্চা প্রাণপণে মাকে ডাকছে, আর কেউ শুনছে না।"
+  },
+  {
+   "id": "ব্লক ২৩২",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "এমনেই… এমনেই ডাকছিল নাকি আমার পোলা? পানির মইধ্যে? আর আমি শুনি নাই?"
+  },
+  {
+   "id": "ব্লক ২৩৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তিনি উঠে দাঁড়ালেন। বাঁকা পিঠটা সোজা হলো না। তবু দাওয়ার কিনারে গিয়ে দুই হাত মুখের পাশে তুললেন।"
+  },
+  {
+   "id": "ব্লক ২৩৪",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "খোকন!"
+  },
+  {
+   "id": "ব্লক ২৩৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কুয়াশার ভেতর ছায়াটা থামল না।"
+  },
+  {
+   "id": "ব্লক ২৩৬",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "ও খোকন! ভাত জুড়ায় যাইতেছে, বাপ!"
+  },
+  {
+   "id": "ব্লক ২৩৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ডিঙিটা থেমে গেল। ছায়াটার মাথা একটু ঘুরল। আম্মু যেন ঘুম থেকে জাগল, চারদিকে পানি দেখে গলুই আঁকড়ে ধরল।"
+  },
+  {
+   "id": "ব্লক ২৩৮",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "রাগ করছিলি না? আমি আর বকুম না। আয়। <short pause> আয় বাপ, আমার পোলা।"
+  },
+  {
+   "id": "ব্লক ২৩৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ডিঙির মুখ ঘুরল। খুব আস্তে। তারপর ঘাটের দিকে আসতে লাগল। বাতাস যেদিকে, তার উল্টা দিকে।"
+  },
+  {
+   "id": "ব্লক ২৪০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ভুলু দড়ি ছাড়েনি। আব্বু কাদা থেকে উঠে ভুলুর পেছনে দড়ি ধরলেন। আম্মু ঘাটে নামল। নেমেই আমাকে খুঁজল।"
+  },
+  {
+   "id": "ব্লক ২৪১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তারপর আর কোনো শব্দ নেই। ব্যাঙ না, ঝিঁঝি না, কিছু না। বুড়ির হাত দুইটা কাঁপছে। <long pause>"
+  },
+  {
+   "id": "ব্লক ২৪২",
+   "speaker": "Speaker 8",
+   "style": "খোকন",
+   "text": "আসছি, মা।"
+  },
+  {
+   "id": "ব্লক ২৪৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমার গলা না। একটা সরু, লাজুক গলা। এই গলা আমি কোনোদিন শুনিনি।"
+  },
+  {
+   "id": "ব্লক ২৪৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "বুড়ি শব্দ করে কেঁদে উঠলেন। দাওয়ায় বসে কোল পেতে দিলেন। ভেজা পায়ের শব্দ কাদা থেকে উঠে এল। ধাপ। তারপর আরেক ধাপ।"
+  },
+  {
+   "id": "ব্লক ২৪৫",
+   "speaker": "Speaker 8",
+   "style": "খোকন",
+   "text": "মা, আমি শুনছিলাম। ইচ্ছা কইরা কথা কই নাই।"
+  },
+  {
+   "id": "ব্লক ২৪৬",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "জানি বাপ। মায়ে সব জানে।"
+  },
+  {
+   "id": "ব্লক ২৪৭",
+   "speaker": "Speaker 8",
+   "style": "খোকন",
+   "text": "তুমি আর ডাকলা না ক্যান?"
+  },
+  {
+   "id": "ব্লক ২৪৮",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "ডরে, বাপ। ডরে।"
+  },
+  {
+   "id": "ব্লক ২৪৯",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তিনি কোলের ওপর হাত বোলাতে লাগলেন। আমরা কাউকে দেখছিলাম না। শুধু দেখলাম, তাঁর শাড়ির ওপরটা ভিজে যাচ্ছে।"
+  },
+  {
+   "id": "ব্লক ২৫০",
+   "speaker": "Speaker 8",
+   "style": "খোকন",
+   "text": "আমার ঘুম পাইছে, মা।"
+  },
+  {
+   "id": "ব্লক ২৫১",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "ঘুমা। আমি আছি।"
+  },
+  {
+   "id": "ব্লক ২৫২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "কুপির শিখা একবার লম্বা হলো। তারপর স্থির। মোরগ আবার ডাকল। পুব আকাশ ফিকে হচ্ছে।"
+  },
+  {
+   "id": "ব্লক ২৫৩",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমার গলার ভেতরের বরফটা গলে গেল। আমি কাশলাম। তারপর যে শব্দটা বের হলো, সেটা আমার।"
+  },
+  {
+   "id": "ব্লক ২৫৪",
+   "speaker": "Speaker 1",
+   "style": "আবেগ",
+   "text": "আম্মু!"
+  },
+  {
+   "id": "ব্লক ২৫৫",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু কাদা পায়ে দৌড়ে এল। আমাকে জড়িয়ে ধরল। বকল না।"
+  },
+  {
+   "id": "ব্লক ২৫৬",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "আরেকবার ডাক।"
+  },
+  {
+   "id": "ব্লক ২৫৭",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "আম্মু।"
+  },
+  {
+   "id": "ব্লক ২৫৮",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "আরেকবার।"
+  },
+  {
+   "id": "ব্লক ২৫৯",
+   "speaker": "Speaker 8",
+   "style": "খোকন",
+   "text": "ভাই… তোর গলা ভালো। আমি যত্ন কইরাই রাখছিলাম।"
+  },
+  {
+   "id": "ব্লক ২৬০",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আমি বুড়ির কোলের দিকে তাকালাম। কেউ নেই। শুধু কচুরিপানার একটা বেগুনি ফুল।"
+  },
+  {
+   "id": "ব্লক ২৬১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "সেদিন দুপুরে খবর এল, হাওলাদার বাড়ির ছোট মেয়েটা ঘুম থেকে উঠে প্রথম কথা বলেছে। <short pause> মাকে ডেকেছে।"
+  },
+  {
+   "id": "ব্লক ২৬২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "ফেরার পথে আব্বু অনেকক্ষণ কিছু বললেন না। বাড়ির কাছে এসে শুধু দাদিকে ডাকলেন।"
+  },
+  {
+   "id": "ব্লক ২৬৩",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "আম্মা।"
+  },
+  {
+   "id": "ব্লক ২৬৪",
+   "speaker": "Speaker 3",
+   "style": "দাদি",
+   "text": "কী রে বাপ?"
+  },
+  {
+   "id": "ব্লক ২৬৫",
+   "speaker": "Speaker 5",
+   "style": "আব্বু",
+   "text": "কিছু না। এমনি।"
+  },
+  {
+   "id": "ব্লক ২৬৬",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তার পর থেকে আম্মু আর আমি রোজ বিকেলে সালেহা দাদির কাছে ভাত নিয়ে যাই। তিনি এখন ওই নামটা বলেন। গল্প করেন। হাসেনও।"
+  },
+  {
+   "id": "ব্লক ২৬৭",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "প্রথম দিন বুড়ি আমাকে দেখে অনেকক্ষণ তাকিয়ে রইলেন। তারপর টিনের বাঁশিটা আমার হাতে দিলেন।"
+  },
+  {
+   "id": "ব্লক ২৬৮",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "রাখো। সে কইছে, তোমার লাইগা।"
+  },
+  {
+   "id": "ব্লক ২৬৯",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "কখন কইল, দাদি?"
+  },
+  {
+   "id": "ব্লক ২৭০",
+   "speaker": "Speaker 7",
+   "style": "সালেহা",
+   "text": "কাইল রাইতে। ডাকলাম, আইল, কইল। <short pause> এখন রোজ ডাকি, ভাই। রোজ সাড়া দেয়।"
+  },
+  {
+   "id": "ব্লক ২৭১",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "আম্মু আর আমি একে অন্যের দিকে তাকালাম। ঘরের ভেতরে, অন্ধকার কোনায়, একটা পিঁড়ি টানা। পাশে ভাতের থালা। <short pause> ভুলু সেদিকে তাকিয়ে লেজ নাড়ল।"
+  },
+  {
+   "id": "ব্লক ২৭২",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "তার পরেই আরেকটা পরীক্ষা হলো। রাকিব আমাদের উঠোনে বসে মুড়ি খাচ্ছে। দূর থেকে ওর আম্মার ডাক এল। রাকিব!"
+  },
+  {
+   "id": "ব্লক ২৭৩",
+   "speaker": "Speaker 4",
+   "style": "রাকিব",
+   "text": "আসতেছি আম্মা! আসতেছি! আসতেছি! <short pause> তিনবার দিয়া রাখলাম! ফাঁকা জায়গা রাখি নাই!"
+  },
+  {
+   "id": "ব্লক ২৭৪",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "মুড়ির বাটি ফেলে সে এমন দৌড় দিল, একটা স্যান্ডেল উঠোনেই রয়ে গেল।"
+  },
+  {
+   "id": "ব্লক ২৭৫",
+   "speaker": "Speaker 2",
+   "style": "আম্মু",
+   "text": "মন্টু!"
+  },
+  {
+   "id": "ব্লক ২৭৬",
+   "speaker": "Speaker 1",
+   "style": "মন্টু",
+   "text": "আসছি, আম্মু!"
+  },
+  {
+   "id": "ব্লক ২৭৭",
+   "speaker": "Speaker 1",
+   "style": "আবেগ",
+   "text": "আজ আপনার মা ডাকলে প্রথম ডাকেই সাড়া দিয়েন। রাগ থাকলেও। <short pause> কিছু ডাক একদিন থেমে যায়। তখন সাড়া দিতে চাইলেও আর দেওয়া যায় না।"
+  },
+  {
+   "id": "ব্লক ২৭৮",
+   "speaker": "Speaker 1",
+   "style": "মূল",
+   "text": "গল্পটা ভালো লাগলে সাবস্ক্রাইব করে রাখুন। আর কমেন্টে লিখুন, আপনার মা আপনাকে কী নামে ডাকেন।"
+  }
+ ]
 }
